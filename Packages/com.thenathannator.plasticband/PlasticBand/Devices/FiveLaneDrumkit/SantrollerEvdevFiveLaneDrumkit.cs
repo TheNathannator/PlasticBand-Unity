@@ -58,11 +58,13 @@ namespace PlasticBand.Devices
             out UInt7 orange, out UInt7 green, out UInt7 kick
         )
         {
-            ReadIndividualVelocities(
-                stateEvent,
-                out red, out yellow, out blue,
-                out orange, out green, out kick
-            );
+            // Santroller 1 had full 8-bit velocity axes, so scale them down
+            red = UInt7.Clamped(m_StateHandler.ReadAbs(stateEvent, s_RedPadVelocity) >> 1);
+            yellow = UInt7.Clamped(m_StateHandler.ReadAbs(stateEvent, s_YellowCymbalVelocity) >> 1);
+            blue = UInt7.Clamped(m_StateHandler.ReadAbs(stateEvent, s_BluePadVelocity) >> 1);
+            orange = UInt7.Clamped(m_StateHandler.ReadAbs(stateEvent, s_OrangeCymbalVelocity) >> 1);
+            green = UInt7.Clamped(m_StateHandler.ReadAbs(stateEvent, s_GreenPadVelocity) >> 1);
+            kick = UInt7.Clamped(m_StateHandler.ReadAbs(stateEvent, s_KickVelocity) >> 1);
         }
     }
 }

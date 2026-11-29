@@ -62,23 +62,7 @@ namespace PlasticBand.Devices
         }
 
         protected override unsafe void ReadStrum(StateEvent* stateEvent, out bool strumUp, out bool strumDown)
-        {
-            short strumBar = (short)~m_StateHandler.ReadAbs(stateEvent, s_StrumBar);
-            strumUp = strumBar > 0;
-            strumDown = strumBar < 0;
-        }
-
-        protected override unsafe byte ReadWhammy(StateEvent* stateEvent)
-        {
-            int rawValue = (short)~m_StateHandler.ReadAbs(stateEvent, s_Whammy);
-            return (byte)((short)~rawValue >> 7);
-        }
-
-        protected override unsafe sbyte ReadTilt(StateEvent* stateEvent)
-        {
-            short rawValue = (short)m_StateHandler.ReadAbs(stateEvent, s_Tilt);
-            return XInputDefinitions.GetAxisX(rawValue);
-        }
+            => ReadStrumBarAxis(stateEvent, out strumUp, out strumDown);
     }
 }
 #endif

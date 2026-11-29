@@ -11,10 +11,10 @@ namespace PlasticBand.Devices
     {
         static XoneEvdevFourLaneDrumkit()
         {
-            s_South = input_key_code_alt.BTN_A;
-            s_East = input_key_code_alt.BTN_B;
-            s_West = input_key_code_alt.BTN_X;
-            s_North = input_key_code_alt.BTN_Y;
+            s_South = input_key_code.BTN_SOUTH;
+            s_East = input_key_code.BTN_EAST;
+            s_West = input_key_code.BTN_WEST;
+            s_North = input_key_code.BTN_NORTH;
 
             s_Red = input_key_code.BTN_TRIGGER_HAPPY_3;
             s_Yellow = input_key_code.BTN_TRIGGER_HAPPY_4;

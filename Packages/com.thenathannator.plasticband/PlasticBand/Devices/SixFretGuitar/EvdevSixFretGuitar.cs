@@ -28,11 +28,13 @@ namespace PlasticBand.Devices
         protected static input_abs_code s_Whammy;
         protected static input_abs_code s_Tilt;
 
+        protected static EvdevAxisOption s_StrumBarOptions;
         protected static EvdevAxisOption s_WhammyOptions;
         protected static EvdevAxisOption s_TiltOptions;
 
         protected EvdevStateHandler m_StateHandler;
 
+        private input_absinfo m_StrumBarAbs;
         private input_absinfo m_WhammyAbs;
         private input_absinfo m_TiltAbs;
 
@@ -47,6 +49,10 @@ namespace PlasticBand.Devices
             for (int i = 0; i < capabilities.supportedAbs.Length; i++)
             {
                 var abs = capabilities.supportedAbs[i];
+                if (abs.code == s_StrumBar)
+                {
+                    m_StrumBarAbs = abs.info;
+                }
                 if (abs.code == s_Whammy)
                 {
                     m_WhammyAbs = abs.info;
@@ -108,6 +114,14 @@ namespace PlasticBand.Devices
         {
             strumUp = false;
             strumDown = false;
+        }
+
+        // Reads a strum bar reported on an axis (s_StrumBar).
+        protected unsafe void ReadStrumBarAxis(StateEvent* stateEvent, out bool strumUp, out bool strumDown)
+        {
+            float normStrum = m_StateHandler.ReadAbsNormalized(stateEvent, s_StrumBar, m_StrumBarAbs, s_StrumBarOptions);
+            strumUp = normStrum > 0.5f;
+            strumDown = normStrum < -0.5f;
         }
 
         protected virtual unsafe byte ReadWhammy(StateEvent* stateEvent)
