@@ -32,6 +32,10 @@ namespace PlasticBand.Devices
             s_YellowVelocity = input_abs_code.ABS_Y;
             s_BlueVelocity = input_abs_code.ABS_RX;
             s_GreenVelocity = input_abs_code.ABS_RY;
+
+            // xone inverts the Y axes
+            s_YellowVelocityOptions = EvdevAxisOption.Inverted;
+            s_GreenVelocityOptions = EvdevAxisOption.Inverted;
         }
 
         internal new static void Initialize()

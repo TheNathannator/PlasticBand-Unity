@@ -120,20 +120,6 @@ namespace PlasticBand.Devices
             red = yellow = blue = orange = green = kick = UInt7.MaxValue;
         }
 
-        protected unsafe void ReadIndividualVelocities(
-            StateEvent* stateEvent,
-            out UInt7 red, out UInt7 yellow, out UInt7 blue,
-            out UInt7 orange, out UInt7 green, out UInt7 kick
-        )
-        {
-            red = UInt7.Clamped(m_StateHandler.ReadAbs(stateEvent, s_RedPadVelocity));
-            yellow = UInt7.Clamped(m_StateHandler.ReadAbs(stateEvent, s_YellowCymbalVelocity));
-            blue = UInt7.Clamped(m_StateHandler.ReadAbs(stateEvent, s_BluePadVelocity));
-            orange = UInt7.Clamped(m_StateHandler.ReadAbs(stateEvent, s_OrangeCymbalVelocity));
-            green = UInt7.Clamped(m_StateHandler.ReadAbs(stateEvent, s_GreenPadVelocity));
-            kick = UInt7.Clamped(m_StateHandler.ReadAbs(stateEvent, s_KickVelocity));
-        }
-
         protected unsafe void ReadPackedVelocities(
             StateEvent* stateEvent,
             out UInt7 red, out UInt7 yellow, out UInt7 blue,

@@ -3,7 +3,6 @@ using HIDrogen.Devices.LowLevel;
 using HIDrogen.Imports.Linux;
 using PlasticBand.LowLevel;
 using UnityEngine.InputSystem.Layouts;
-using UnityEngine.InputSystem.LowLevel;
 
 namespace PlasticBand.Devices
 {
@@ -25,6 +24,8 @@ namespace PlasticBand.Devices
 
             s_Whammy = input_abs_code.ABS_RY;
             s_Tilt = input_abs_code.ABS_RX;
+
+            s_WhammyOptions = EvdevAxisOption.Inverted;
         }
 
         internal new static void Initialize()
@@ -47,18 +48,6 @@ namespace PlasticBand.Devices
                 mappings,
                 SantrollerLayoutFinder.GetEvdevMatcher(SantrollerDeviceType.LiveGuitar)
             );
-        }
-
-        protected override unsafe byte ReadWhammy(StateEvent* stateEvent)
-        {
-            short rawValue = (short)m_StateHandler.ReadAbs(stateEvent, s_Whammy);
-            return XInputDefinitions.GetAxisUnsignedY(rawValue);
-        }
-
-        protected override unsafe sbyte ReadTilt(StateEvent* stateEvent)
-        {
-            short rawValue = (short)m_StateHandler.ReadAbs(stateEvent, s_Tilt);
-            return XInputDefinitions.GetAxisX(rawValue);
         }
     }
 }

@@ -81,8 +81,8 @@ namespace PlasticBand.Devices
             out sbyte rightVelocity
         )
         {
-            leftVelocity = (sbyte)(m_StateHandler.ReadAbs(stateEvent, s_LeftVelocity) >> 8);
-            rightVelocity = (sbyte)~(m_StateHandler.ReadAbs(stateEvent, s_RightVelocity) >> 8);
+            leftVelocity = (sbyte)m_StateHandler.ReadAbs(stateEvent, s_LeftVelocity);
+            rightVelocity = (sbyte)~m_StateHandler.ReadAbs(stateEvent, s_RightVelocity);
         }
 
         protected override unsafe sbyte ReadCrossfader(StateEvent* stateEvent)

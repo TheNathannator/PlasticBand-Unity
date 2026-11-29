@@ -119,11 +119,10 @@ namespace PlasticBand.Devices
             set => dpadDown = value;
         }
 
-        // Same placement as XInput GHL guitars: tilt on right stick X, whammy on right stick Y
         public byte whammy
         {
-            get => XInputDefinitions.GetAxisUnsignedY(rightStickY);
-            set => rightStickY = XInputDefinitions.SetAxisUnsignedY(value);
+            get => (byte)(rightStickY >> 7);
+            set => rightStickY = (short)(value << 7);
         }
 
         public sbyte tilt

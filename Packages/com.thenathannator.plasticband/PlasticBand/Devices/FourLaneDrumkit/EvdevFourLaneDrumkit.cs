@@ -39,6 +39,8 @@ namespace PlasticBand.Devices
         protected static input_abs_code s_YellowCymbalVelocity;
         protected static input_abs_code s_BlueCymbalVelocity;
         protected static input_abs_code s_GreenCymbalVelocity;
+        protected static EvdevAxisOption s_YellowVelocityOptions;
+        protected static EvdevAxisOption s_GreenVelocityOptions;
 
         protected EvdevStateHandler m_StateHandler;
 
@@ -120,13 +122,14 @@ namespace PlasticBand.Devices
             ref TranslatedFourLaneState translated
         )
         {
-            translated.redPad = byte.MaxValue;
-            translated.yellowPad = byte.MaxValue;
-            translated.bluePad = byte.MaxValue;
-            translated.greenPad = byte.MaxValue;
-            translated.yellowCymbal = byte.MaxValue;
-            translated.blueCymbal = byte.MaxValue;
-            translated.greenCymbal = byte.MaxValue;
+            // No velocities available; every hit is at full strength
+            translated.redPad = (pads & FourLanePad.RedPad) != 0 ? byte.MaxValue : (byte)0;
+            translated.yellowPad = (pads & FourLanePad.YellowPad) != 0 ? byte.MaxValue : (byte)0;
+            translated.bluePad = (pads & FourLanePad.BluePad) != 0 ? byte.MaxValue : (byte)0;
+            translated.greenPad = (pads & FourLanePad.GreenPad) != 0 ? byte.MaxValue : (byte)0;
+            translated.yellowCymbal = (pads & FourLanePad.YellowCymbal) != 0 ? byte.MaxValue : (byte)0;
+            translated.blueCymbal = (pads & FourLanePad.BlueCymbal) != 0 ? byte.MaxValue : (byte)0;
+            translated.greenCymbal = (pads & FourLanePad.GreenCymbal) != 0 ? byte.MaxValue : (byte)0;
         }
 
         protected unsafe FourLanePad ReadPads_Flags(StateEvent* stateEvent)
@@ -176,7 +179,17 @@ namespace PlasticBand.Devices
 
             byte GetVelocity_Negative(short velocity)
             {
+                if (velocity == 0)
+                    return 255;
+
                 return (byte)(255 - (byte)((~velocity) >> 7));
+            }
+
+            // Reads the raw velocity axis value, applying inversion if necessary. Needed since xpad inverts the Y axis.
+            int ReadVelocityAxis(input_abs_code abs, EvdevAxisOption options)
+            {
+                int value = m_StateHandler.ReadAbs(stateEvent, abs);
+                return (options & EvdevAxisOption.Inverted) != 0 ? ~value : value;
             }
 
             // Pad+cymbal hits of the same color will put the cymbal hit's velocity onto the red velocity axis
@@ -190,9 +203,9 @@ namespace PlasticBand.Devices
             }
 
             byte redVel = GetVelocity_Positive((short)m_StateHandler.ReadAbs(stateEvent, s_RedVelocity));
-            byte yellowVel = GetVelocity_Negative((short)m_StateHandler.ReadAbs(stateEvent, s_YellowVelocity));
+            byte yellowVel = GetVelocity_Negative((short)ReadVelocityAxis(s_YellowVelocity, s_YellowVelocityOptions));
             byte blueVel = GetVelocity_Positive((short)m_StateHandler.ReadAbs(stateEvent, s_BlueVelocity));
-            byte greenVel = GetVelocity_Negative((short)m_StateHandler.ReadAbs(stateEvent, s_GreenVelocity));
+            byte greenVel = GetVelocity_Negative((short)ReadVelocityAxis(s_GreenVelocity, s_GreenVelocityOptions));
 
             FixCymbalVelocity(pads, FourLanePad.YellowPad | FourLanePad.YellowCymbal, ref redVel, ref yellowVel);
             FixCymbalVelocity(pads, FourLanePad.BluePad | FourLanePad.BlueCymbal, ref redVel, ref blueVel);
