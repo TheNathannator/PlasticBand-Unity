@@ -103,12 +103,6 @@ namespace PlasticBand.Devices
             set => buttons.SetBit(SantrollerV2Button.Select, value);
         }
 
-        public bool system
-        {
-            get => (buttons & SantrollerV2Button.System) != 0;
-            set => buttons.SetBit(SantrollerV2Button.System, value);
-        }
-
         public UInt7 greenVelocity
         {
             get => UInt7.Clamped(m_GreenVelocity);

@@ -127,12 +127,6 @@ namespace PlasticBand.Devices
             set => buttons.SetBit(GameInputButton.View, value);
         }
 
-        public bool system
-        {
-            get => false; // Not exposed through GameInput
-            set {}
-        }
-
         byte IFiveFretGuitarState.whammy
         {
             get => whammy;
@@ -162,7 +156,8 @@ namespace PlasticBand.Devices
     {
         public FourCC format => TranslatedRockBandGuitarState.Format;
 
-        [InputControl(name = "systemButton", layout = "Button", bit = (int)TranslatedRockBandGuitarButton.System, displayName = "Guide")]
+        [InputControl(name = "start", layout = "Button", bit = (int)TranslatedRockBandGuitarButton.Start, displayName = "Menu")]
+        [InputControl(name = "select", layout = "Button", bit = (int)TranslatedRockBandGuitarButton.Select, displayName = "View")]
         public TranslatedRockBandGuitarState state;
     }
 

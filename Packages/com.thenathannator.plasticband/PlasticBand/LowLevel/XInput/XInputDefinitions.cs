@@ -48,7 +48,6 @@ namespace PlasticBand.LowLevel
 
         [InputControl(name = "leftShoulder", layout = "Button", format = "BIT", bit = 8, displayName = "Left Bumper")]
         [InputControl(name = "rightShoulder", layout = "Button", format = "BIT", bit = 9, displayName = "Right Bumper")]
-        [InputControl(name = "systemButton", layout = "Button", format = "BIT", bit = 10, displayName = "Guide")]
 
         [InputControl(name = "buttonSouth", layout = "Button", format = "BIT", bit = 12, displayName = "A")]
         [InputControl(name = "buttonEast", layout = "Button", format = "BIT", bit = 13, displayName = "B")]
@@ -94,18 +93,6 @@ namespace PlasticBand.LowLevel
         {
             get => (buttons & XInputButton.Back) != 0;
             set => buttons.SetBit(XInputButton.Back, value);
-        }
-
-        public bool system
-        {
-            get => (buttons & XInputButton.Guide) != 0;
-            set => buttons.SetBit(XInputButton.Guide, value);
-        }
-
-        public bool share
-        {
-            get => false;
-            set { }
         }
 
         public bool south

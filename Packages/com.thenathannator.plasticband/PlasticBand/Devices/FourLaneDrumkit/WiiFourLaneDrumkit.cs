@@ -22,7 +22,6 @@ namespace PlasticBand.Devices
 
         [InputControl(name = "start", layout = "Button", bit = (int)TranslatedFourLaneButton.Start, displayName = "Plus", shortDisplayName = "+")]
         [InputControl(name = "select", layout = "Button", bit = (int)TranslatedFourLaneButton.Select, displayName = "Minus", shortDisplayName = "-")]
-        [InputControl(name = "systemButton", layout = "Button", bit = (int)TranslatedFourLaneButton.System, displayName = "System")]
         public TranslatedFourLaneState state;
     }
 

@@ -123,12 +123,6 @@ namespace PlasticBand.Devices
             set => buttons.SetBit(Button.GHTV, value);
         }
 
-        public bool system
-        {
-            get => (buttons & Button.System) != 0;
-            set => buttons.SetBit(Button.System, value);
-        }
-
         public bool strumUp
         {
             get => dpadUp;

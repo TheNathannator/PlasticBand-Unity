@@ -58,9 +58,6 @@ namespace PlasticBand.Devices
         [InputControl(name = "start", layout = "Button", bit = 9)]
         [InputControl(name = "leftStickPress", layout = "Button", bit = 10)]
         [InputControl(name = "rightStickPress", layout = "Button", bit = 11)]
-
-        [InputControl(name = "systemButton", layout = "Button", bit = 12)]
-        [InputControl(name = "shareButton", layout = "Button", bit = 13)]
         public Button buttons;
 
         [InputControl(name = "dpad", layout = "Dpad", format = "BIT", sizeInBits = 4, defaultState = 8)]
@@ -108,12 +105,6 @@ namespace PlasticBand.Devices
         {
             get => (buttons & Button.Select) != 0;
             set => buttons.SetBit(Button.Select, value);
-        }
-
-        public bool system
-        {
-            get => (buttons & Button.System) != 0;
-            set => buttons.SetBit(Button.System, value);
         }
 
         public bool share

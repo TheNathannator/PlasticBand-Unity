@@ -36,7 +36,6 @@ namespace PlasticBand.Devices
 
         bool start { get; set; }
         bool select { get; set; }
-        bool system { get; set; }
 
         byte whammy { get; set; }
         sbyte tilt { get; set; }

@@ -18,7 +18,6 @@ namespace PlasticBand.Devices
         Start = 4,
         Select = 5,
         GHTV = 6,
-        System = 7,
     }
 
     [Flags]
@@ -34,7 +33,6 @@ namespace PlasticBand.Devices
         Start = 1 << TranslatedSixFretButton.Start,
         Select = 1 << TranslatedSixFretButton.Select,
         GHTV = 1 << TranslatedSixFretButton.GHTV,
-        System = 1 << TranslatedSixFretButton.System,
     }
 
     /// <summary>
@@ -55,7 +53,6 @@ namespace PlasticBand.Devices
         [InputControl(name = "start", layout = "Button", bit = (int)TranslatedSixFretButton.Start)]
         [InputControl(name = "select", layout = "Button", bit = (int)TranslatedSixFretButton.Select)]
         [InputControl(name = "ghtvButton", layout = "Button", bit = (int)TranslatedSixFretButton.GHTV)]
-        [InputControl(name = "systemButton", layout = "Button", bit = (int)TranslatedSixFretButton.System, displayName = "D-pad Center")]
         public ushort buttons;
 
         [InputControl(name = "black1", layout = "Button", bit = 0)]
@@ -113,7 +110,6 @@ namespace PlasticBand.Devices
             if (state.start) buttons |= TranslatedSixFretButtonMask.Start;
             if (state.select) buttons |= TranslatedSixFretButtonMask.Select;
             if (state.ghtv) buttons |= TranslatedSixFretButtonMask.GHTV;
-            if (state.system) buttons |= TranslatedSixFretButtonMask.System;
 
             translated.buttons = (ushort)buttons;
 

@@ -95,12 +95,6 @@ namespace PlasticBand.Devices
             set => buttons.SetBit(PS3Button.Start, value);
         }
 
-        public bool system
-        {
-            get => (buttons & PS3Button.PlayStation) != 0;
-            set => buttons.SetBit(PS3Button.PlayStation, value);
-        }
-
         public byte whammy
         {
             get => m_Whammy;
@@ -142,23 +136,13 @@ namespace PlasticBand.Devices
 
         public bool start { get => state.start; set => state.start = value; }
         public bool select { get => state.select; set => state.select = value; }
-        public bool system { get => state.system; set => state.system = value; }
 
         public byte whammy { get => state.whammy; set => state.whammy = value; }
         public sbyte tilt { get => state.tilt; set => state.tilt = value; }
         public int pickupSwitch { get => state.pickupSwitch; set => state.pickupSwitch = value; }
     }
 
-    [StructLayout(LayoutKind.Sequential, Pack = 1)]
-    internal struct PS3RockBandGuitarLayout : IInputStateTypeInfo
-    {
-        public FourCC format => TranslatedRockBandGuitarState.Format;
-
-        [InputControl(name = "systemButton", layout = "Button", bit = (int)TranslatedRockBandGuitarButton.System, displayName = "PlayStation")]
-        public TranslatedRockBandGuitarState state;
-    }
-
-    [InputControlLayout(stateType = typeof(PS3RockBandGuitarLayout), displayName = "PlayStation 3 Rock Band Guitar")]
+    [InputControlLayout(stateType = typeof(TranslatedRockBandGuitarState), displayName = "PlayStation 3 Rock Band Guitar")]
     internal class PS3RockBandGuitar : TranslatingRockBandGuitar_Flags_NullState<PS3WiiRockBandGuitarState_NoReportId>
     {
         internal new static void Initialize()
@@ -168,6 +152,6 @@ namespace PlasticBand.Devices
         }
     }
 
-    [InputControlLayout(stateType = typeof(PS3RockBandGuitarLayout), displayName = "PlayStation 3 Rock Band Guitar", hideInUI = true)]
+    [InputControlLayout(stateType = typeof(TranslatedRockBandGuitarState), displayName = "PlayStation 3 Rock Band Guitar", hideInUI = true)]
     internal class PS3RockBandGuitar_ReportId : TranslatingRockBandGuitar_Flags_NullState<PS3WiiRockBandGuitarState_ReportId> { }
 }

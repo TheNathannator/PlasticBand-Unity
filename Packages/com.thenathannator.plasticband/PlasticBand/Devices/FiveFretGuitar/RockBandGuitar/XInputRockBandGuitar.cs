@@ -96,12 +96,6 @@ namespace PlasticBand.Devices
             set => buttons.SetBit(XInputButton.Back, value);
         }
 
-        public bool system
-        {
-            get => (buttons & XInputButton.Guide) != 0;
-            set => buttons.SetBit(XInputButton.Guide, value);
-        }
-
         // Ranges from -32768 to 32767
         public byte whammy
         {
@@ -128,7 +122,6 @@ namespace PlasticBand.Devices
         public FourCC format => TranslatedRockBandGuitarState.Format;
 
         [InputControl(name = "select", layout = "Button", bit = (int)TranslatedRockBandGuitarButton.Select, displayName = "Back")]
-        [InputControl(name = "systemButton", layout = "Button", bit = (int)TranslatedRockBandGuitarButton.System, displayName = "Guide")]
         public TranslatedRockBandGuitarState state;
     }
 

@@ -39,7 +39,6 @@ namespace PlasticBand.Devices
 
         bool start { get; set; }
         bool select { get; set; }
-        bool system { get; set; }
 
         UInt7 redVelocity { get; set; }
         UInt7 yellowVelocity { get; set; }

@@ -19,7 +19,6 @@ namespace PlasticBand.Devices
 
         Start = 5,
         Select = 6,
-        System = 7,
     }
 
     [Flags]
@@ -36,7 +35,6 @@ namespace PlasticBand.Devices
 
         Start = 1 << TranslatedGuitarHeroGuitarButton.Start,
         Select = 1 << TranslatedGuitarHeroGuitarButton.Select,
-        System = 1 << TranslatedGuitarHeroGuitarButton.System,
     }
 
     /// <summary>
@@ -60,7 +58,6 @@ namespace PlasticBand.Devices
 
         [InputControl(name = "start", layout = "Button", bit = (int)TranslatedGuitarHeroGuitarButton.Start)]
         [InputControl(name = "select", layout = "Button", bit = (int)TranslatedGuitarHeroGuitarButton.Select)]
-        [InputControl(name = "systemButton", layout = "Button", bit = (int)TranslatedGuitarHeroGuitarButton.System, displayName = "System")]
         public TranslatedGuitarHeroGuitarButtonMask buttons;
 
         [InputControl(name = "greenFret", layout = "Button", bit = 0)]
@@ -182,10 +179,9 @@ namespace PlasticBand.Devices
             if (state.dpadLeft) buttons |= TranslatedGuitarHeroGuitarButtonMask.DpadLeft;
             if (state.dpadRight) buttons |= TranslatedGuitarHeroGuitarButtonMask.DpadRight;
 
-            // Menu/system
+            // Menu
             if (state.start) buttons |= TranslatedGuitarHeroGuitarButtonMask.Start;
             if (state.select) buttons |= TranslatedGuitarHeroGuitarButtonMask.Select;
-            if (state.system) buttons |= TranslatedGuitarHeroGuitarButtonMask.System;
 
             // Misc.
             if (state.spPedal) buttons |= TranslatedGuitarHeroGuitarButtonMask.Pedal;

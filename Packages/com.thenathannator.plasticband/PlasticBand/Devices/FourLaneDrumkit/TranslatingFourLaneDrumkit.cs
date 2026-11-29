@@ -22,10 +22,9 @@ namespace PlasticBand.Devices
 
         Start = 8,
         Select = 9,
-        System = 10,
 
-        Kick1 = 12,
-        Kick2 = 13,
+        Kick1 = 10,
+        Kick2 = 11,
     }
 
     [Flags]
@@ -45,7 +44,6 @@ namespace PlasticBand.Devices
 
         Start = 1 << TranslatedFourLaneButton.Start,
         Select = 1 << TranslatedFourLaneButton.Select,
-        System = 1 << TranslatedFourLaneButton.System,
 
         Kick1 = 1 << TranslatedFourLaneButton.Kick1,
         Kick2 = 1 << TranslatedFourLaneButton.Kick2,
@@ -75,7 +73,6 @@ namespace PlasticBand.Devices
 
         [InputControl(name = "start", layout = "Button", bit = (int)TranslatedFourLaneButton.Start)]
         [InputControl(name = "select", layout = "Button", bit = (int)TranslatedFourLaneButton.Select)]
-        [InputControl(name = "systemButton", layout = "Button", bit = (int)TranslatedFourLaneButton.System)]
 
         [InputControl(name = "kick1", layout = "Button", bit = (int)TranslatedFourLaneButton.Kick1)]
         [InputControl(name = "kick2", layout = "Button", bit = (int)TranslatedFourLaneButton.Kick2)]
@@ -248,7 +245,6 @@ namespace PlasticBand.Devices
 
             if (state.start) buttons |= TranslatedFourLaneButtonMask.Start;
             if (state.select) buttons |= TranslatedFourLaneButtonMask.Select;
-            if (state.system) buttons |= TranslatedFourLaneButtonMask.System;
 
             if (state.kick1) buttons |= TranslatedFourLaneButtonMask.Kick1;
             if (state.kick2) buttons |= TranslatedFourLaneButtonMask.Kick2;

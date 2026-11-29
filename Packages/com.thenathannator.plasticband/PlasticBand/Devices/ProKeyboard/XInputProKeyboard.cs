@@ -129,12 +129,6 @@ namespace PlasticBand.Devices
             set => buttons.SetBit(XInputButton.Back, value);
         }
 
-        public bool system
-        {
-            get => (buttons & XInputButton.Guide) != 0;
-            set => buttons.SetBit(XInputButton.Guide, value);
-        }
-
         public bool dpadUp
         {
             get => (buttons & XInputButton.DpadUp) != 0;

@@ -21,8 +21,6 @@ namespace PlasticBand.Devices
 
         [InputControl(name = "select", layout = "Button", bit = 8, displayName = "Minus", shortDisplayName = "-")]
         [InputControl(name = "start", layout = "Button", bit = 9, displayName = "Plus", shortDisplayName = "+")]
-
-        [InputControl(name = "systemButton", layout = "Button", bit = 12, displayName = "System")]
         public PS3ProKeyboardState_NoReportId state;
 
         public bool south { get => state.south; set => state.south = value; }
@@ -37,7 +35,6 @@ namespace PlasticBand.Devices
 
         public bool start { get => state.start; set => state.start = value; }
         public bool select { get => state.select; set => state.select = value; }
-        public bool system { get => state.system; set => state.system = value; }
 
         public bool key1 { get => state.key1; set => state.key1 = value; }
         public bool key2 { get => state.key2; set => state.key2 = value; }
@@ -91,7 +88,6 @@ namespace PlasticBand.Devices
 
         public bool start { get => state.start; set => state.start = value; }
         public bool select { get => state.select; set => state.select = value; }
-        public bool system { get => state.system; set => state.system = value; }
 
         public bool key1 { get => state.key1; set => state.key1 = value; }
         public bool key2 { get => state.key2; set => state.key2 = value; }

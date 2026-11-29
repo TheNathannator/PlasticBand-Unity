@@ -92,12 +92,6 @@ namespace PlasticBand.Devices
             set => buttons.SetBit(Button.Start, value);
         }
 
-        public bool system
-        {
-            get => (buttons & Button.System) != 0;
-            set => buttons.SetBit(Button.System, value);
-        }
-
         public bool dpadUp
         {
             get => dpad.IsUp();

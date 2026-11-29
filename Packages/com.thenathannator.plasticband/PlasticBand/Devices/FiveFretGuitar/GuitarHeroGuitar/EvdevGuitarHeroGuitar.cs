@@ -73,10 +73,9 @@ namespace PlasticBand.Devices
             if ((hat & EvdevHatValue.Left) != 0) buttons |= TranslatedGuitarHeroGuitarButtonMask.DpadLeft;
             if ((hat & EvdevHatValue.Right) != 0) buttons |= TranslatedGuitarHeroGuitarButtonMask.DpadRight;
 
-            // Menu/system
+            // Menu
             if (m_StateHandler.ReadKey(stateEvent, input_key_code.BTN_START)) buttons |= TranslatedGuitarHeroGuitarButtonMask.Start;
             if (m_StateHandler.ReadKey(stateEvent, input_key_code.BTN_SELECT)) buttons |= TranslatedGuitarHeroGuitarButtonMask.Select;
-            if (m_StateHandler.ReadKey(stateEvent, input_key_code.BTN_MODE)) buttons |= TranslatedGuitarHeroGuitarButtonMask.System;
 
             // Misc.
             if (m_StateHandler.ReadKey(stateEvent, s_SpPedal)) buttons |= TranslatedGuitarHeroGuitarButtonMask.Pedal;

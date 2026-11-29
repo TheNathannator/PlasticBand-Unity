@@ -86,12 +86,6 @@ namespace PlasticBand.Devices
             set => buttons.SetBit(GameInputButton.View, value);
         }
 
-        public bool system
-        {
-            get => false; // Not exposed through GameInput
-            set {}
-        }
-
         public bool dpadUp
         {
             get => (buttons & GameInputButton.DpadUp) != 0;
@@ -204,7 +198,8 @@ namespace PlasticBand.Devices
     {
         public FourCC format => TranslatedFourLaneState.Format;
 
-        [InputControl(name = "systemButton", layout = "Button", bit = (int)TranslatedFourLaneButton.System, displayName = "Guide")]
+        [InputControl(name = "start", layout = "Button", bit = (int)TranslatedFourLaneButton.Start, displayName = "Menu")]
+        [InputControl(name = "select", layout = "Button", bit = (int)TranslatedFourLaneButton.Select, displayName = "View")]
         public TranslatedFourLaneState state;
     }
 

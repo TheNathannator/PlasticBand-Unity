@@ -6,8 +6,6 @@ namespace PlasticBand.Devices
     {
         bool start { get; set; }
         bool select { get; set; }
-        bool system { get; set; }
-        bool share { get; set; }
 
         bool south { get; set; }
         bool east { get; set; }

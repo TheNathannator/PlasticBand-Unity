@@ -22,8 +22,6 @@ namespace PlasticBand.Devices
 
         [InputControl(name = "select", layout = "Button", bit = 8)]
         [InputControl(name = "start", layout = "Button", bit = 9)]
-
-        [InputControl(name = "systemButton", layout = "Button", bit = 12, displayName = "PlayStation")]
         public PS3Button buttons;
 
         [InputControl(name = "dpad", layout = "Dpad", format = "BIT", sizeInBits = 4, defaultState = 8)]
@@ -158,12 +156,6 @@ namespace PlasticBand.Devices
             set => buttons.SetBit(PS3Button.Select, value);
         }
 
-        public bool system
-        {
-            get => (buttons & PS3Button.PlayStation) != 0;
-            set => buttons.SetBit(PS3Button.PlayStation, value);
-        }
-
         public bool key1 { get => (m_KeyMask1 & (1 << 7)) != 0; set => m_KeyMask1.SetBit(1 << 7, value); }
         public bool key2 { get => (m_KeyMask1 & (1 << 6)) != 0; set => m_KeyMask1.SetBit(1 << 6, value); }
         public bool key3 { get => (m_KeyMask1 & (1 << 5)) != 0; set => m_KeyMask1.SetBit(1 << 5, value); }
@@ -235,7 +227,6 @@ namespace PlasticBand.Devices
 
         public bool start { get => state.start; set => state.start = value; }
         public bool select { get => state.select; set => state.select = value; }
-        public bool system { get => state.system; set => state.system = value; }
 
         public bool key1 { get => state.key1; set => state.key1 = value; }
         public bool key2 { get => state.key2; set => state.key2 = value; }

@@ -99,12 +99,6 @@ namespace PlasticBand.Devices
             set => buttons.SetBit(PS3Button.Start, value);
         }
 
-        public bool system
-        {
-            get => (buttons & PS3Button.PlayStation) != 0;
-            set => buttons.SetBit(PS3Button.PlayStation, value);
-        }
-
         public byte whammy
         {
             get => (byte) Math.Max((m_Whammy - 0x80) * 2, 0);
@@ -150,23 +144,13 @@ namespace PlasticBand.Devices
         public bool dpadRight { get => state.dpadRight; set => state.dpadRight = value; }
         public bool start { get => state.start; set => state.start = value; }
         public bool select { get => state.select; set => state.select = value; }
-        public bool system { get => state.system; set => state.system = value; }
         public byte whammy { get => state.whammy; set => state.whammy = value; }
         public sbyte tilt { get => state.tilt; set => state.tilt = value; }
         public bool spPedal { get => state.spPedal; set => state.spPedal = value; }
         public byte rawTouchBar { get => state.rawTouchBar; set => state.rawTouchBar = value; }
     }
 
-    [StructLayout(LayoutKind.Sequential, Pack = 1)]
-    internal struct PS3GuitarHeroGuitarLayout : IInputStateTypeInfo
-    {
-        public FourCC format => TranslatedGuitarHeroGuitarState.Format;
-
-        [InputControl(name = "systemButton", layout = "Button", bit = (int)TranslatedGuitarHeroGuitarButton.System, displayName = "PlayStation")]
-        public TranslatedGuitarHeroGuitarState state;
-    }
-
-    [InputControlLayout(stateType = typeof(PS3GuitarHeroGuitarLayout), displayName = "PlayStation 3 Guitar Hero Guitar")]
+    [InputControlLayout(stateType = typeof(TranslatedGuitarHeroGuitarState), displayName = "PlayStation 3 Guitar Hero Guitar")]
     internal class PS3GuitarHeroGuitar : TranslatingGuitarHeroGuitar_Ranges<PS3GuitarHeroGuitarState_NoReportId>
     {
         internal new static void Initialize()
@@ -182,12 +166,12 @@ namespace PlasticBand.Devices
         }
     }
 
-    [InputControlLayout(stateType = typeof(PS3GuitarHeroGuitarLayout), displayName = "PlayStation 3 Guitar Hero Guitar", hideInUI = true)]
+    [InputControlLayout(stateType = typeof(TranslatedGuitarHeroGuitarState), displayName = "PlayStation 3 Guitar Hero Guitar", hideInUI = true)]
     internal class PS3GuitarHeroGuitar_ReportId : TranslatingGuitarHeroGuitar_Ranges<PS3GuitarHeroGuitarState_ReportId> { }
 
-    [InputControlLayout(stateType = typeof(PS3GuitarHeroGuitarLayout), displayName = "PlayStation 3 Guitar Hero Guitar", hideInUI = true)]
+    [InputControlLayout(stateType = typeof(TranslatedGuitarHeroGuitarState), displayName = "PlayStation 3 Guitar Hero Guitar", hideInUI = true)]
     internal class PS3GuitarHeroGuitar_GH5 : TranslatingGuitarHeroGuitar_Discrete<PS3GuitarHeroGuitarState_NoReportId> { }
 
-    [InputControlLayout(stateType = typeof(PS3GuitarHeroGuitarLayout), displayName = "PlayStation 3 Guitar Hero Guitar", hideInUI = true)]
+    [InputControlLayout(stateType = typeof(TranslatedGuitarHeroGuitarState), displayName = "PlayStation 3 Guitar Hero Guitar", hideInUI = true)]
     internal class PS3GuitarHeroGuitar_GH5_ReportId : TranslatingGuitarHeroGuitar_Discrete<PS3GuitarHeroGuitarState_ReportId> { }
 }

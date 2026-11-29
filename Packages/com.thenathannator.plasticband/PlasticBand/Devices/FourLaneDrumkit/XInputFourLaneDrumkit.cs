@@ -73,12 +73,6 @@ namespace PlasticBand.Devices
             set => buttons.SetBit(XInputButton.Back, value);
         }
 
-        public bool system
-        {
-            get => (buttons & XInputButton.Guide) != 0;
-            set => buttons.SetBit(XInputButton.Guide, value);
-        }
-
         public bool pad
         {
             get => (buttons & XInputButton.RightThumb) != 0;
@@ -169,7 +163,6 @@ namespace PlasticBand.Devices
         [InputControl(name = "buttonNorth", layout = "Button", bit = (int)TranslatedFourLaneButton.North, displayName = "Y")]
 
         [InputControl(name = "select", layout = "Button", bit = (int)TranslatedFourLaneButton.Select, displayName = "Back")]
-        [InputControl(name = "systemButton", layout = "Button", bit = (int)TranslatedFourLaneButton.System, displayName = "Guide")]
         public TranslatedFourLaneState state;
     }
 

@@ -125,12 +125,6 @@ namespace PlasticBand.Devices
             set => SetBit(ref buttons, GuitarPraiseButton.Select, value);
         }
 
-        public bool system
-        {
-            get => false;
-            set { }
-        }
-
         public byte whammy
         {
             get => (byte)(byte.MaxValue - m_Whammy);
@@ -183,7 +177,6 @@ namespace PlasticBand.Devices
 
         public bool start { get => state.start; set => state.start = value; }
         public bool select { get => state.select; set => state.select = value; }
-        public bool system { get => state.system; set => state.system = value; }
 
         public byte whammy { get => state.whammy; set => state.whammy = value; }
         public sbyte tilt { get => state.tilt; set => state.tilt = value; }

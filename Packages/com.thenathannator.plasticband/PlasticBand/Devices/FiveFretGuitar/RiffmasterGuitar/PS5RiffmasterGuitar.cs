@@ -150,12 +150,6 @@ namespace PlasticBand.Devices
             set => buttons1.SetBit(PS4Button1.Start, value);
         }
 
-        public bool system
-        {
-            get => (buttons2 & PS4Button2.PlayStation) != 0;
-            set => buttons2.SetBit(PS4Button2.PlayStation, value);
-        }
-
         public bool p1
         {
             get => (buttons2 & PS4Button2.Touchpad) != 0;
@@ -250,7 +244,6 @@ namespace PlasticBand.Devices
 
         public bool start { get => state.start; set => state.start = value; }
         public bool select { get => state.select; set => state.select = value; }
-        public bool system { get => state.system; set => state.system = value; }
 
         public bool p1 { get => state.p1; set => state.p1 = value; }
 

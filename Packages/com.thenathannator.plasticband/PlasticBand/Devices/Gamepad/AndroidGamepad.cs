@@ -101,18 +101,6 @@ namespace PlasticBand.Devices
             set => buttons2.SetBit(AndroidGamepadButtons2.Select, value);
         }
 
-        public bool system
-        {
-            get => (buttons2 & AndroidGamepadButtons2.System) != 0;
-            set => buttons2.SetBit(AndroidGamepadButtons2.System, value);
-        }
-
-        public bool share
-        {
-            get => false;
-            set { }
-        }
-
         public bool south
         {
             get => (buttons1 & AndroidGamepadButtons1.South) != 0;
@@ -271,8 +259,6 @@ namespace PlasticBand.Devices
 
         public bool start { get => state.start; set => state.start = value; }
         public bool select { get => state.select; set => state.select = value; }
-        public bool system { get => state.system; set => state.system = value; }
-        public bool share { get => state.share; set => state.share = value; }
 
         public bool south { get => state.south; set => state.south = value; }
         public bool east { get => state.east; set => state.east = value; }

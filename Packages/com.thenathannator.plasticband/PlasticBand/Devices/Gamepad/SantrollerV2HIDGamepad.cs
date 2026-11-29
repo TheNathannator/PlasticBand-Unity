@@ -39,8 +39,6 @@ namespace PlasticBand.Devices
 
         [InputControl(name = "leftShoulder", layout = "Button", bit = 8)]
         [InputControl(name = "rightShoulder", layout = "Button", bit = 9)]
-        [InputControl(name = "systemButton", layout = "Button", bit = 10)]
-        [InputControl(name = "shareButton", layout = "Button", bit = 11)]
 
         [InputControl(name = "buttonSouth", layout = "Button", bit = 12)]
         [InputControl(name = "buttonEast", layout = "Button", bit = 13)]
@@ -86,18 +84,6 @@ namespace PlasticBand.Devices
         {
             get => (buttons & SantrollerV2Button.Select) != 0;
             set => buttons.SetBit(SantrollerV2Button.Select, value);
-        }
-
-        public bool system
-        {
-            get => (buttons & SantrollerV2Button.System) != 0;
-            set => buttons.SetBit(SantrollerV2Button.System, value);
-        }
-
-        public bool share
-        {
-            get => (buttons & SantrollerV2Button.Share) != 0;
-            set => buttons.SetBit(SantrollerV2Button.Share, value);
         }
 
         public bool south

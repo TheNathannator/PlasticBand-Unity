@@ -43,7 +43,6 @@ namespace PlasticBand.Devices
 
         public bool start { get => baseState.start; set => baseState.start = value; }
         public bool select { get => baseState.select; set => baseState.select = value; }
-        public bool system { get => baseState.system; set => baseState.system = value; }
 
         // Not available here
         public bool p1
@@ -101,7 +100,8 @@ namespace PlasticBand.Devices
     {
         public FourCC format => TranslatedRiffmasterGuitarState.Format;
 
-        [InputControl(name = "systemButton", layout = "Button", bit = (int)TranslatedRiffmasterGuitarButton.System, displayName = "Guide")]
+        [InputControl(name = "start", layout = "Button", bit = (int)TranslatedRiffmasterGuitarButton.Start, displayName = "Menu")]
+        [InputControl(name = "select", layout = "Button", bit = (int)TranslatedRiffmasterGuitarButton.Select, displayName = "View")]
         public TranslatedRiffmasterGuitarState state;
     }
 

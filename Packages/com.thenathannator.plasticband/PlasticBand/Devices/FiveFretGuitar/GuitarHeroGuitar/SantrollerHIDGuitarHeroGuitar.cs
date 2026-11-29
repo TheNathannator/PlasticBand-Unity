@@ -112,12 +112,6 @@ namespace PlasticBand.Devices
             set => buttons.SetBit(Button.Select, value);
         }
 
-        public bool system
-        {
-            get => (buttons & Button.System) != 0;
-            set => buttons.SetBit(Button.System, value);
-        }
-
         public byte whammy
         {
             get => m_Whammy;

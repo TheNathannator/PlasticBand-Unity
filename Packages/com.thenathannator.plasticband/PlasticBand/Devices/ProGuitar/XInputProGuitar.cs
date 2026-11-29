@@ -87,12 +87,6 @@ namespace PlasticBand.Devices
             set => buttons.SetBit(XInputButton.Back, value);
         }
 
-        public bool system
-        {
-            get => (buttons & XInputButton.Guide) != 0;
-            set => buttons.SetBit(XInputButton.Guide, value);
-        }
-
         public bool green
         {
             get => (m_Velocity1 & 0x80) != 0;
@@ -229,7 +223,6 @@ namespace PlasticBand.Devices
         [InputControl(name = "buttonNorth", layout = "Button", bit = (int)TranslatedProGuitarButton.North, displayName = "Y")]
 
         [InputControl(name = "select", layout = "Button", bit = (int)TranslatedProGuitarButton.Select, displayName = "Back")]
-        [InputControl(name = "systemButton", layout = "Button", bit = (int)TranslatedProGuitarButton.System, displayName = "Guide")]
         public TranslatedProGuitarState state;
     }
 

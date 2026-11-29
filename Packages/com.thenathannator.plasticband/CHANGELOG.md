@@ -41,6 +41,10 @@ Dates are relative to UTC.
 - PS3/Wii U Guitar Hero Live guitars now report their full tilt range, instead of only ever reading as tilted down.
 - Various minor issues with axis normalization have been addressed.
 
+### Removed
+
+- The `systemButton` control has been removed from all device layouts that had it. This control was never exposed as part of the public API, but would still have been accessible through rebinding or the control binding editor inside input action assets.
+
 ## [0.10.0] - 2026/09/07
 
 ### Fixed

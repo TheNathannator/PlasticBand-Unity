@@ -62,11 +62,6 @@ namespace PlasticBand.Tests.Devices
             state.select = (buttons & MenuButton.Select) != 0;
         }
 
-        protected void SetShareButton(ref TState state, bool pressed)
-        {
-            state.share = pressed;
-        }
-
         protected void SetShoulderButtons(ref TState state, HorizontalSide buttons)
         {
             state.leftShoulder = (buttons & HorizontalSide.Left) != 0;
@@ -106,30 +101,6 @@ namespace PlasticBand.Tests.Devices
             state.rightStickX = DeviceHandling.DenormalizeSByte(x);
             state.rightStickY = DeviceHandling.DenormalizeSByte(y);
         }
-
-        [Test]
-        public void RecognizesShareButton() => CreateAndRun((gamepad) =>
-        {
-            var state = CreateState();
-
-            var shareButton = gamepad.TryGetChildControl<ButtonControl>("shareButton");
-            if (shareButton == null) shareButton = gamepad.TryGetChildControl<ButtonControl>("share");
-            if (shareButton == null) shareButton = gamepad.TryGetChildControl<ButtonControl>("captureButton");
-            if (shareButton == null) shareButton = gamepad.TryGetChildControl<ButtonControl>("capture");
-            if (shareButton == null || !hasShareButton)
-            {
-                Assert.Pass("Device has no share button to test.");
-                return;
-            }
-
-            AssertButtonPress(gamepad, state);
-
-            SetShareButton(ref state, true);
-            AssertButtonPress(gamepad, state, shareButton);
-
-            SetShareButton(ref state, false);
-            AssertButtonPress(gamepad, state);
-        });
 
         [Test]
         public void RecognizesShoulderButtons() => CreateAndRun((gamepad) =>

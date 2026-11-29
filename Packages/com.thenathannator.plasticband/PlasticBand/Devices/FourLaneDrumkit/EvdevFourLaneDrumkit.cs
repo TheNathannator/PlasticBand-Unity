@@ -96,10 +96,9 @@ namespace PlasticBand.Devices
             if ((hat & EvdevHatValue.Left) != 0) buttons |= TranslatedFourLaneButtonMask.DpadLeft;
             if ((hat & EvdevHatValue.Right) != 0) buttons |= TranslatedFourLaneButtonMask.DpadRight;
 
-            // Menu/system
+            // Menu
             if (m_StateHandler.ReadKey(stateEvent, input_key_code.BTN_START)) buttons |= TranslatedFourLaneButtonMask.Start;
             if (m_StateHandler.ReadKey(stateEvent, input_key_code.BTN_SELECT)) buttons |= TranslatedFourLaneButtonMask.Select;
-            if (m_StateHandler.ReadKey(stateEvent, input_key_code.BTN_MODE)) buttons |= TranslatedFourLaneButtonMask.System;
 
             // Kicks
             if (m_StateHandler.ReadKey(stateEvent, s_Kick1)) buttons |= TranslatedFourLaneButtonMask.Kick1;

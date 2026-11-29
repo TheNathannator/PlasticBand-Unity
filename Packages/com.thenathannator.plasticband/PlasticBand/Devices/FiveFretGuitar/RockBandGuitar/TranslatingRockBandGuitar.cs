@@ -17,7 +17,6 @@ namespace PlasticBand.Devices
 
         Start = 5,
         Select = 6,
-        System = 7,
     }
 
     [Flags]
@@ -32,7 +31,6 @@ namespace PlasticBand.Devices
 
         Start = 1 << TranslatedRockBandGuitarButton.Start,
         Select = 1 << TranslatedRockBandGuitarButton.Select,
-        System = 1 << TranslatedRockBandGuitarButton.System,
     }
 
     /// <summary>
@@ -54,7 +52,6 @@ namespace PlasticBand.Devices
 
         [InputControl(name = "start", layout = "Button", bit = (int)TranslatedRockBandGuitarButton.Start)]
         [InputControl(name = "select", layout = "Button", bit = (int)TranslatedRockBandGuitarButton.Select)]
-        [InputControl(name = "systemButton", layout = "Button", bit = (int)TranslatedRockBandGuitarButton.System)]
         public ushort buttons;
 
         [InputControl(name = "greenFret", layout = "Button", bit = 0)]
@@ -94,10 +91,9 @@ namespace PlasticBand.Devices
             if (state.dpadLeft) buttons |= TranslatedRockBandGuitarButtonMask.DpadLeft;
             if (state.dpadRight) buttons |= TranslatedRockBandGuitarButtonMask.DpadRight;
 
-            // Menu/system
+            // Menu
             if (state.start) buttons |= TranslatedRockBandGuitarButtonMask.Start;
             if (state.select) buttons |= TranslatedRockBandGuitarButtonMask.Select;
-            if (state.system) buttons |= TranslatedRockBandGuitarButtonMask.System;
 
             return buttons;
         }

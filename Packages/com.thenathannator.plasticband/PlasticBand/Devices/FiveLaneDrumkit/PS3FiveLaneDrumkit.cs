@@ -79,12 +79,6 @@ namespace PlasticBand.Devices
             set => buttons.SetBit(PS3Button.Start, value);
         }
 
-        public bool system
-        {
-            get => (buttons & PS3Button.PlayStation) != 0;
-            set => buttons.SetBit(PS3Button.PlayStation, value);
-        }
-
         public bool dpadUp
         {
             get => dpad.IsUp();
@@ -163,7 +157,6 @@ namespace PlasticBand.Devices
 
         public bool select { get => state.select; set => state.select = value; }
         public bool start { get => state.start; set => state.start = value; }
-        public bool system { get => state.system; set => state.system = value; }
 
         public bool dpadUp { get => state.dpadUp; set => state.dpadUp = value; }
         public bool dpadDown { get => state.dpadDown; set => state.dpadDown = value; }
@@ -187,8 +180,6 @@ namespace PlasticBand.Devices
         [InputControl(name = "buttonEast", layout = "Button", bit = (int)TranslatedFiveLaneButton.East, displayName = "Circle")]
         [InputControl(name = "buttonWest", layout = "Button", bit = (int)TranslatedFiveLaneButton.West, displayName = "Square")]
         [InputControl(name = "buttonNorth", layout = "Button", bit = (int)TranslatedFiveLaneButton.North, displayName = "Triangle")]
-
-        [InputControl(name = "systemButton", layout = "Button", bit = (int)TranslatedFiveLaneButton.System, displayName = "PlayStation")]
         public TranslatedFiveLaneState state;
     }
 

@@ -87,10 +87,9 @@ namespace PlasticBand.Devices
             if ((hat & EvdevHatValue.Left) != 0) buttons |= TranslatedFiveLaneButtonMask.DpadLeft;
             if ((hat & EvdevHatValue.Right) != 0) buttons |= TranslatedFiveLaneButtonMask.DpadRight;
 
-            // Menu/system
+            // Menu
             if (m_StateHandler.ReadKey(stateEvent, input_key_code.BTN_START)) buttons |= TranslatedFiveLaneButtonMask.Start;
             if (m_StateHandler.ReadKey(stateEvent, input_key_code.BTN_SELECT)) buttons |= TranslatedFiveLaneButtonMask.Select;
-            if (m_StateHandler.ReadKey(stateEvent, input_key_code.BTN_MODE)) buttons |= TranslatedFiveLaneButtonMask.System;
 
             translated.buttons = (ushort)buttons;
             return translated;

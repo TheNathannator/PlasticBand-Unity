@@ -35,7 +35,6 @@ namespace PlasticBand.Devices
 
         bool start { get; set; }
         bool select { get; set; }
-        bool system { get; set; }
 
         bool leftGreen { get; set; }
         bool leftRed { get; set; }

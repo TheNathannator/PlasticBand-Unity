@@ -37,7 +37,6 @@ namespace PlasticBand.Devices
         public bool select { get => baseState.select; set => baseState.select = value; }
         public bool start { get => baseState.start; set => baseState.start = value; }
         public bool ghtv { get => baseState.ghtv; set => baseState.ghtv = value; }
-        public bool system { get => baseState.system; set => baseState.system = value; }
 
         public bool strumUp { get => baseState.strumUp; set => baseState.strumUp = value; }
         public bool strumDown { get => baseState.strumDown; set => baseState.strumDown = value; }
@@ -51,7 +50,7 @@ namespace PlasticBand.Devices
     {
         public FourCC format => TranslatedSixFretState.Format;
 
-        [InputControl(name = "systemButton", layout = "Button", bit = (int)TranslatedSixFretButton.System, displayName = "Guide")]
+        [InputControl(name = "start", layout = "Button", bit = (int)TranslatedSixFretButton.Start, displayName = "Menu")]
         public TranslatedSixFretState state;
     }
 

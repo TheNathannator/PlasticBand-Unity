@@ -22,7 +22,6 @@ namespace PlasticBand.Devices
 
         Start = 8,
         Select = 9,
-        System = 10,
     }
 
     [Flags]
@@ -42,7 +41,6 @@ namespace PlasticBand.Devices
 
         Start = 1 << TranslatedTurntableButton.Start,
         Select = 1 << TranslatedTurntableButton.Select,
-        System = 1 << TranslatedTurntableButton.System,
     }
 
     /// <summary>
@@ -67,7 +65,6 @@ namespace PlasticBand.Devices
 
         [InputControl(name = "start", layout = "Button", bit = (int)TranslatedTurntableButton.Start)]
         [InputControl(name = "select", layout = "Button", bit = (int)TranslatedTurntableButton.Select)]
-        [InputControl(name = "systemButton", layout = "Button", bit = (int)TranslatedTurntableButton.System)]
         public ushort buttons;
 
         [InputControl(name = "leftTableGreen", layout = "Button", bit = 0)]
@@ -155,7 +152,6 @@ namespace PlasticBand.Devices
 
             if (state.start) buttons |= TranslatedTurntableButtonMask.Start;
             if (state.select) buttons |= TranslatedTurntableButtonMask.Select;
-            if (state.system) buttons |= TranslatedTurntableButtonMask.System;
 
             translated.buttons = (ushort)buttons;
 

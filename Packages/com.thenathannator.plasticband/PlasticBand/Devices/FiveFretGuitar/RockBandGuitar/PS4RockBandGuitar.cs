@@ -133,12 +133,6 @@ namespace PlasticBand.Devices
             set => buttons1.SetBit(PS4Button1.Start, value);
         }
 
-        public bool system
-        {
-            get => (buttons2 & PS4Button2.PlayStation) != 0;
-            set => buttons2.SetBit(PS4Button2.PlayStation, value);
-        }
-
         byte IFiveFretGuitarState.whammy
         {
             get => whammy;
@@ -189,7 +183,6 @@ namespace PlasticBand.Devices
 
         public bool start { get => state.start; set => state.start = value; }
         public bool select { get => state.select; set => state.select = value; }
-        public bool system { get => state.system; set => state.system = value; }
 
         public byte whammy { get => state.whammy; set => state.whammy = value; }
         public sbyte tilt { get => state.tilt; set => state.tilt = value; }
@@ -203,7 +196,6 @@ namespace PlasticBand.Devices
 
         [InputControl(name = "start", layout = "Button", bit = (int)TranslatedRockBandGuitarButton.Start, displayName = "Options")]
         [InputControl(name = "select", layout = "Button", bit = (int)TranslatedRockBandGuitarButton.Select, displayName = "Share")]
-        [InputControl(name = "systemButton", layout = "Button", bit = (int)TranslatedRockBandGuitarButton.System, displayName = "PlayStation")]
         public TranslatedRockBandGuitarState state;
     }
 

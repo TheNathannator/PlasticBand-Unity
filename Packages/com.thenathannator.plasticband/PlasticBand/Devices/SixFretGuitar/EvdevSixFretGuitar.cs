@@ -78,10 +78,9 @@ namespace PlasticBand.Devices
             if ((hat & EvdevHatValue.Left) != 0) buttons |= TranslatedSixFretButtonMask.DpadLeft;
             if ((hat & EvdevHatValue.Right) != 0) buttons |= TranslatedSixFretButtonMask.DpadRight;
 
-            // Menu/system
+            // Menu
             if (m_StateHandler.ReadKey(stateEvent, input_key_code.BTN_START)) buttons |= TranslatedSixFretButtonMask.Start;
             if (m_StateHandler.ReadKey(stateEvent, s_Select)) buttons |= TranslatedSixFretButtonMask.Select;
-            if (m_StateHandler.ReadKey(stateEvent, input_key_code.BTN_MODE)) buttons |= TranslatedSixFretButtonMask.System;
 
             // Other
             if (m_StateHandler.ReadKey(stateEvent, s_Ghtv)) buttons |= TranslatedSixFretButtonMask.GHTV;

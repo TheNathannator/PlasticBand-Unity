@@ -87,12 +87,6 @@ namespace PlasticBand.Devices
             set => buttons.SetBit(XInputButton.Back, value);
         }
 
-        public bool system
-        {
-            get => (buttons & XInputButton.Guide) != 0;
-            set => buttons.SetBit(XInputButton.Guide, value);
-        }
-
         public bool leftGreen
         {
             get => (leftTableButtons & 0x01) != 0;
@@ -165,8 +159,6 @@ namespace PlasticBand.Devices
         [InputControl(name = "buttonEast", layout = "Button", bit = (int)TranslatedTurntableButton.East, displayName = "B")]
         [InputControl(name = "buttonWest", layout = "Button", bit = (int)TranslatedTurntableButton.West, displayName = "X")]
         [InputControl(name = "buttonNorth", layout = "Button", bit = (int)TranslatedTurntableButton.North_Euphoria, displayName = "Y / Euphoria")]
-
-        [InputControl(name = "systemButton", layout = "Button", bit = (int)TranslatedTurntableButton.System, displayName = "Guide")]
         public TranslatedTurntableState state;
     }
 

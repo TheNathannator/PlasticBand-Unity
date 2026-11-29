@@ -92,12 +92,6 @@ namespace PlasticBand.Devices
             set => buttons.SetBit(XInputButton.Back, value);
         }
 
-        public bool system
-        {
-            get => (buttons & XInputButton.Guide) != 0;
-            set => buttons.SetBit(XInputButton.Guide, value);
-        }
-
         // Ranges from -32768 to 32767
         public byte whammy
         {
@@ -143,7 +137,6 @@ namespace PlasticBand.Devices
         public bool dpadRight { get => state.dpadRight; set => state.dpadRight = value; }
         public bool start { get => state.start; set => state.start = value; }
         public bool select { get => state.select; set => state.select = value; }
-        public bool system { get => state.system; set => state.system = value; }
         public byte whammy { get => state.whammy; set => state.whammy = value; }
         public sbyte tilt { get => state.tilt; set => state.tilt = value; }
         public bool spPedal { get => state.spPedal; set => state.spPedal = value; }
@@ -161,7 +154,6 @@ namespace PlasticBand.Devices
         public FourCC format => TranslatedGuitarHeroGuitarState.Format;
 
         [InputControl(name = "select", layout = "Button", bit = (int)TranslatedGuitarHeroGuitarButton.Select, displayName = "Back")]
-        [InputControl(name = "systemButton", layout = "Button", bit = (int)TranslatedGuitarHeroGuitarButton.System, displayName = "Guide")]
         public TranslatedGuitarHeroGuitarState state;
     }
 

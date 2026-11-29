@@ -104,12 +104,6 @@ namespace PlasticBand.Devices
             set => buttons.SetBit(PS3Button.Start, value);
         }
 
-        public bool system
-        {
-            get => (buttons & PS3Button.PlayStation) != 0;
-            set => buttons.SetBit(PS3Button.PlayStation, value);
-        }
-
         public bool ghtv
         {
             get => (buttons & PS3Button.L3) != 0;
@@ -169,7 +163,6 @@ namespace PlasticBand.Devices
         public bool select { get => state.select; set => state.select = value; }
         public bool start { get => state.start; set => state.start = value; }
         public bool ghtv { get => state.ghtv; set => state.ghtv = value; }
-        public bool system { get => state.system; set => state.system = value; }
 
         public bool strumUp { get => state.strumUp; set => state.strumUp = value; }
         public bool strumDown { get => state.strumDown; set => state.strumDown = value; }

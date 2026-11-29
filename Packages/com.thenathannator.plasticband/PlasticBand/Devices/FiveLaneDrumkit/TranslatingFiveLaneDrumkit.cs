@@ -22,7 +22,6 @@ namespace PlasticBand.Devices
 
         Start = 8,
         Select = 9,
-        System = 10,
     }
 
     [Flags]
@@ -42,7 +41,6 @@ namespace PlasticBand.Devices
 
         Start = 1 << TranslatedFiveLaneButton.Start,
         Select = 1 << TranslatedFiveLaneButton.Select,
-        System = 1 << TranslatedFiveLaneButton.System,
     }
 
     /// <summary>
@@ -67,7 +65,6 @@ namespace PlasticBand.Devices
 
         [InputControl(name = "start", layout = "Button", bit = (int)TranslatedFiveLaneButton.Start)]
         [InputControl(name = "select", layout = "Button", bit = (int)TranslatedFiveLaneButton.Select)]
-        [InputControl(name = "systemButton", layout = "Button", bit = (int)TranslatedFiveLaneButton.System)]
         public ushort buttons;
 
         private const string kPadParameters = "minValue=0,maxValue=127,intPressPoint=1";
@@ -146,7 +143,6 @@ namespace PlasticBand.Devices
 
             if (state.start) buttons |= TranslatedFiveLaneButtonMask.Start;
             if (state.select) buttons |= TranslatedFiveLaneButtonMask.Select;
-            if (state.system) buttons |= TranslatedFiveLaneButtonMask.System;
 
             translated.buttons = (ushort)buttons;
             return translated;

@@ -23,7 +23,6 @@ namespace PlasticBand.Devices
 
         Start = 8,
         Select = 9,
-        System = 10,
 
         Tilt = 11,
 
@@ -64,7 +63,6 @@ namespace PlasticBand.Devices
 
         Start = 1 << TranslatedProGuitarButton.Start,
         Select = 1 << TranslatedProGuitarButton.Select,
-        System = 1 << TranslatedProGuitarButton.System,
 
         Tilt = 1 << TranslatedProGuitarButton.Tilt,
 
@@ -110,7 +108,6 @@ namespace PlasticBand.Devices
 
         [InputControl(name = "start", layout = "Button", bit = (int)TranslatedProGuitarButton.Start)]
         [InputControl(name = "select", layout = "Button", bit = (int)TranslatedProGuitarButton.Select)]
-        [InputControl(name = "systemButton", layout = "Button", bit = (int)TranslatedProGuitarButton.System)]
 
         [InputControl(name = "tilt", layout = "Button", bit = (int)TranslatedProGuitarButton.Tilt, noisy = true)]
 
@@ -213,7 +210,6 @@ namespace PlasticBand.Devices
 
             if (state.start) buttons |= TranslatedProGuitarButtonMask.Start;
             if (state.select) buttons |= TranslatedProGuitarButtonMask.Select;
-            if (state.system) buttons |= TranslatedProGuitarButtonMask.System;
 
             // Strings
             byte velocity1 = state.velocity1;

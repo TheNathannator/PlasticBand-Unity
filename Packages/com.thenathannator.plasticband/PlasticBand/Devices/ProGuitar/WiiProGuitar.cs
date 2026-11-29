@@ -22,7 +22,6 @@ namespace PlasticBand.Devices
 
         [InputControl(name = "start", layout = "Button", bit = (int)TranslatedProGuitarButton.Start, displayName = "Plus", shortDisplayName = "+")]
         [InputControl(name = "select", layout = "Button", bit = (int)TranslatedProGuitarButton.Select, displayName = "Minus", shortDisplayName = "-")]
-        [InputControl(name = "systemButton", layout = "Button", bit = (int)TranslatedProGuitarButton.System, displayName = "System")]
         public TranslatedProGuitarState state;
     }
 

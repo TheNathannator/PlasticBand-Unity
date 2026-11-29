@@ -21,7 +21,6 @@ namespace PlasticBand.Devices
 
         Start = 7,
         Select = 8,
-        System = 9,
     }
 
     [Flags]
@@ -40,7 +39,6 @@ namespace PlasticBand.Devices
 
         Start = 1 << TranslatedRiffmasterGuitarButton.Start,
         Select = 1 << TranslatedRiffmasterGuitarButton.Select,
-        System = 1 << TranslatedRiffmasterGuitarButton.System,
     }
 
     /// <summary>
@@ -65,7 +63,6 @@ namespace PlasticBand.Devices
 
         [InputControl(name = "start", layout = "Button", bit = (int)TranslatedRiffmasterGuitarButton.Start)]
         [InputControl(name = "select", layout = "Button", bit = (int)TranslatedRiffmasterGuitarButton.Select)]
-        [InputControl(name = "systemButton", layout = "Button", bit = (int)TranslatedRiffmasterGuitarButton.System)]
         public ushort buttons;
 
         [InputControl(name = "greenFret", layout = "Button", bit = 0)]
@@ -150,10 +147,9 @@ namespace PlasticBand.Devices
             if (state.rightStickPress) buttons |= TranslatedRiffmasterGuitarButtonMask.RightStickPress;
             if (state.p1) buttons |= TranslatedRiffmasterGuitarButtonMask.P1;
 
-            // Menu/system
+            // Menu
             if (state.start) buttons |= TranslatedRiffmasterGuitarButtonMask.Start;
             if (state.select) buttons |= TranslatedRiffmasterGuitarButtonMask.Select;
-            if (state.system) buttons |= TranslatedRiffmasterGuitarButtonMask.System;
 
             return new TranslatedRiffmasterGuitarState()
             {

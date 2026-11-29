@@ -107,10 +107,9 @@ namespace PlasticBand.Devices
             if ((hat & EvdevHatValue.Left) != 0) buttons |= TranslatedTurntableButtonMask.DpadLeft;
             if ((hat & EvdevHatValue.Right) != 0) buttons |= TranslatedTurntableButtonMask.DpadRight;
 
-            // Menu/system
+            // Menu
             if (m_StateHandler.ReadKey(stateEvent, input_key_code.BTN_START)) buttons |= TranslatedTurntableButtonMask.Start;
             if (m_StateHandler.ReadKey(stateEvent, input_key_code.BTN_SELECT)) buttons |= TranslatedTurntableButtonMask.Select;
-            if (m_StateHandler.ReadKey(stateEvent, input_key_code.BTN_MODE)) buttons |= TranslatedTurntableButtonMask.System;
 
             ReadTableVelocity(stateEvent, out sbyte leftVelocity, out sbyte rightVelocity);
 

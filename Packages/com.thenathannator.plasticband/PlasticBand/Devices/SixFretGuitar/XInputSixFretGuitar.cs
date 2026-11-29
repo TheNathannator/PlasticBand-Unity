@@ -100,12 +100,6 @@ namespace PlasticBand.Devices
             set => buttons.SetBit(XInputButton.LeftThumb, value);
         }
 
-        public bool system
-        {
-            get => (buttons & XInputButton.Guide) != 0;
-            set => buttons.SetBit(XInputButton.Guide, value);
-        }
-
         public bool strumUp
         {
             get => strumBar > 0;
