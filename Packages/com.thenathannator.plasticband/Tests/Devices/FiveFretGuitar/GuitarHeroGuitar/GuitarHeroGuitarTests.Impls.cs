@@ -22,7 +22,7 @@ namespace PlasticBand.Tests.Devices
     }
 
     internal class XInputGuitarHeroGuitarTests_GH5
-        : GuitarHeroGuitarTests<XInputGuitarHeroGuitar_GH5, XInputGuitarHeroGuitarState_GH5>
+        : GuitarHeroGuitarTests_GH5<XInputGuitarHeroGuitar_GH5, XInputGuitarHeroGuitarState_GH5>
     {
         protected override XInputGuitarHeroGuitarState_GH5 CreateState()
             => new XInputGuitarHeroGuitarState_GH5()
@@ -44,10 +44,10 @@ namespace PlasticBand.Tests.Devices
     }
 
     internal class SantrollerXInputGuitarHeroGuitarTests
-        : GuitarHeroGuitarTests<SantrollerXInputGuitarHeroGuitar, XInputGuitarHeroGuitarState>
+        : GuitarHeroGuitarTests_GH5<SantrollerXInputGuitarHeroGuitar, XInputGuitarHeroGuitarState_GH5>
     {
-        protected override XInputGuitarHeroGuitarState CreateState()
-            => new XInputGuitarHeroGuitarState()
+        protected override XInputGuitarHeroGuitarState_GH5 CreateState()
+            => new XInputGuitarHeroGuitarState_GH5()
         {
             // The default value for this property is not 0, so we must set it explicitly
             whammy = 0,
@@ -107,7 +107,7 @@ namespace PlasticBand.Tests.Devices
     }
 
     internal class PS3GuitarHeroGuitarTests_GH5_NoReportId
-        : GuitarHeroGuitarTests<PS3GuitarHeroGuitar_GH5, PS3GuitarHeroGuitarState_NoReportId>
+        : GuitarHeroGuitarTests_GH5<PS3GuitarHeroGuitar_GH5, PS3GuitarHeroGuitarState_NoReportId>
     {
         protected override PS3GuitarHeroGuitarState_NoReportId CreateState()
             => new PS3GuitarHeroGuitarState_NoReportId()
@@ -131,7 +131,7 @@ namespace PlasticBand.Tests.Devices
     }
 
     internal class PS3GuitarHeroGuitarTests_GH5_ReportId
-        : GuitarHeroGuitarTests<PS3GuitarHeroGuitar_GH5_ReportId, PS3GuitarHeroGuitarState_ReportId>
+        : GuitarHeroGuitarTests_GH5<PS3GuitarHeroGuitar_GH5_ReportId, PS3GuitarHeroGuitarState_ReportId>
     {
         protected override PS3GuitarHeroGuitarState_ReportId CreateState()
             => new PS3GuitarHeroGuitarState_ReportId()
@@ -199,7 +199,7 @@ namespace PlasticBand.Tests.Devices
     }
 
     internal class SantrollerHIDGuitarHeroGuitarTests
-        : GuitarHeroGuitarTests<SantrollerHIDGuitarHeroGuitar, SantrollerHIDGuitarHeroGuitarState>
+        : GuitarHeroGuitarTests_GH5<SantrollerHIDGuitarHeroGuitar, SantrollerHIDGuitarHeroGuitarState>
     {
         protected override SantrollerHIDGuitarHeroGuitarState CreateState()
             => new SantrollerHIDGuitarHeroGuitarState()
@@ -218,7 +218,7 @@ namespace PlasticBand.Tests.Devices
     }
 
     internal class SantrollerV2HIDGuitarHeroGuitarTests
-        : GuitarHeroGuitarTests<SantrollerV2HIDGuitarHeroGuitar, SantrollerV2HIDGuitarHeroGuitarState>
+        : GuitarHeroGuitarTests_GH5<SantrollerV2HIDGuitarHeroGuitar, SantrollerV2HIDGuitarHeroGuitarState>
     {
         protected override SantrollerV2HIDGuitarHeroGuitarState CreateState()
             => new SantrollerV2HIDGuitarHeroGuitarState()

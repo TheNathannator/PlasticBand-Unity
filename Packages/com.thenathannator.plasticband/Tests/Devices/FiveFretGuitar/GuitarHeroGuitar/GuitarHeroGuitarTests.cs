@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using NUnit.Framework;
 using PlasticBand.Devices;
@@ -30,47 +29,6 @@ namespace PlasticBand.Tests.Devices
         {
             FiveFretGuitarTests._GetFretThrowsCorrectly(guitar.GetTouchFret, guitar.GetTouchFret);
         }
-
-        public static void HandlesTouchBar<TState>(GuitarHeroGuitar device, TState state,
-            List<(byte value, FiveFret frets)> touchValues)
-            where TState : unmanaged, IGuitarHeroGuitarState
-        {
-            const byte sliderDefault = 0x80;
-
-            // Set initial state; no buttons should be pressed at this point
-            state.rawTouchBar = sliderDefault;
-            AssertButtonPress(device, state);
-
-            var fretMap = new List<(FiveFret fret, ButtonControl control)>()
-            {
-                (FiveFret.Green, device.touchGreen),
-                (FiveFret.Red, device.touchRed),
-                (FiveFret.Yellow, device.touchYellow),
-                (FiveFret.Blue, device.touchBlue),
-                (FiveFret.Orange, device.touchOrange),
-            };
-
-            // Run through each value in the lookup
-            var fretList = new List<ButtonControl>(fretMap.Count);
-            foreach (var pair in touchValues)
-            {
-                var (value, frets) = (pair.value, pair.frets);
-                state.rawTouchBar = value;
-
-                foreach (var (fret, control) in fretMap)
-                {
-                    if ((frets & fret) != 0)
-                        fretList.Add(control);
-                }
-
-                AssertButtonPress(device, state, fretList.ToArray());
-                fretList.Clear();
-            }
-
-            // Reset to default; no buttons should be pressed at this point
-            state.rawTouchBar = sliderDefault;
-            AssertButtonPress(device, state);
-        }
     }
 
     internal abstract class GuitarHeroGuitarTests<TGuitar, TState> : FiveFretGuitarTests<TGuitar, TState>
@@ -79,6 +37,8 @@ namespace PlasticBand.Tests.Devices
     {
         protected override AxisMode tiltMode => AxisMode.Signed;
 
+        protected virtual FiveFret[] GetTouchValues() => TranslatingGuitarHeroGuitar.s_WtTouchFrets;
+
         [Test]
         public void GetTouchFretReturnsCorrectFrets()
             => CreateAndRun(GuitarHeroGuitarTests._GetTouchFretReturnsCorrectFrets);
@@ -86,39 +46,48 @@ namespace PlasticBand.Tests.Devices
         [Test]
         public void GetTouchFretThrowsCorrectly()
             => CreateAndRun(GuitarHeroGuitarTests._GetTouchFretThrowsCorrectly);
-    }
 
-    internal abstract class GuitarHeroGuitarTests_WT<TGuitar, TState> : FiveFretGuitarTests<TGuitar, TState>
-        where TGuitar : GuitarHeroGuitar
-        where TState : unmanaged, IGuitarHeroGuitarState
-    {
         [Test]
         public void HandlesTouchBar() => CreateAndRun((guitar) =>
         {
-            var touchValues = new List<(byte value, FiveFret frets)>();
-            for (int index = 0; index < TranslatingGuitarHeroGuitar.s_WtTouchFrets.Length; index++)
+            const byte sliderNeutral = 0x80;
+
+            var state = CreateState();
+
+            // Set initial state; no buttons should be pressed at this point
+            state.rawTouchBar = sliderNeutral;
+            AssertButtonPress(guitar, state);
+
+            // Run through each value in the lookup
+            var fretList = new List<ButtonControl>(5);
+            var touchValues = GetTouchValues();
+            for (int i = 0; i < 256; i++)
             {
-                touchValues.Add(((byte)index, TranslatingGuitarHeroGuitar.s_WtTouchFrets[index]));
+                byte value = (byte)i;
+                var frets = touchValues[i];
+
+                state.rawTouchBar = value;
+
+                if ((frets & FiveFret.Green) != 0) fretList.Add(guitar.touchGreen);
+                if ((frets & FiveFret.Red) != 0) fretList.Add(guitar.touchRed);
+                if ((frets & FiveFret.Yellow) != 0) fretList.Add(guitar.touchYellow);
+                if ((frets & FiveFret.Blue) != 0) fretList.Add(guitar.touchBlue);
+                if ((frets & FiveFret.Orange) != 0) fretList.Add(guitar.touchOrange);
+
+                AssertButtonPress(guitar, state, fretList.ToArray());
+                fretList.Clear();
             }
 
-            GuitarHeroGuitarTests.HandlesTouchBar(guitar, CreateState(), touchValues);
+            // Reset to default; no buttons should be pressed at this point
+            state.rawTouchBar = sliderNeutral;
+            AssertButtonPress(guitar, state);
         });
     }
 
-    internal abstract class GuitarHeroGuitarTests_GH5<TGuitar, TState> : FiveFretGuitarTests<TGuitar, TState>
+    internal abstract class GuitarHeroGuitarTests_GH5<TGuitar, TState> : GuitarHeroGuitarTests<TGuitar, TState>
         where TGuitar : GuitarHeroGuitar
         where TState : unmanaged, IGuitarHeroGuitarState
     {
-        [Test]
-        public void HandlesTouchBar() => CreateAndRun((guitar) =>
-        {
-            var touchValues = new List<(byte value, FiveFret frets)>();
-            for (int index = 0; index < TranslatingGuitarHeroGuitar.s_Gh5TouchFrets.Length; index++)
-            {
-                touchValues.Add(((byte)index, TranslatingGuitarHeroGuitar.s_WtTouchFrets[index]));
-            }
-
-            GuitarHeroGuitarTests.HandlesTouchBar(guitar, CreateState(), touchValues);
-        });
+        protected override FiveFret[] GetTouchValues() => TranslatingGuitarHeroGuitar.s_Gh5TouchFrets;
     }
 }
