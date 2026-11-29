@@ -44,15 +44,13 @@ namespace PlasticBand.Devices
             for (int i = 0; i < capabilities.supportedAbs.Length; i++)
             {
                 var abs = capabilities.supportedAbs[i];
-                if (abs == m_Whammy)
+                if (abs.code == m_Whammy)
                 {
-                    var absInfo = capabilities.absInfo[i];
-                    m_WhammyAbs = absInfo;
+                    m_WhammyAbs = abs.info;
                 }
-                else if (abs == m_Tilt)
+                else if (abs.code == m_Tilt)
                 {
-                    var absInfo = capabilities.absInfo[i];
-                    m_TiltAbs = absInfo;
+                    m_TiltAbs = abs.info;
                 }
             }
         }

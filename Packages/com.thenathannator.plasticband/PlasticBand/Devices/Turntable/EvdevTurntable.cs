@@ -53,25 +53,21 @@ namespace PlasticBand.Devices
             for (int i = 0; i < capabilities.supportedAbs.Length; i++)
             {
                 var abs = capabilities.supportedAbs[i];
-                if (abs == m_LeftVelocity)
+                if (abs.code == m_LeftVelocity)
                 {
-                    var absInfo = capabilities.absInfo[i];
-                    m_LeftVelocityAbs = absInfo;
+                    m_LeftVelocityAbs = abs.info;
                 }
-                else if (abs == m_RightVelocity)
+                else if (abs.code == m_RightVelocity)
                 {
-                    var absInfo = capabilities.absInfo[i];
-                    m_RightVelocityAbs = absInfo;
+                    m_RightVelocityAbs = abs.info;
                 }
-                else if (abs == m_Crossfader)
+                else if (abs.code == m_Crossfader)
                 {
-                    var absInfo = capabilities.absInfo[i];
-                    m_CrossfaderAbs = absInfo;
+                    m_CrossfaderAbs = abs.info;
                 }
-                else if (abs == m_EffectsDial)
+                else if (abs.code == m_EffectsDial)
                 {
-                    var absInfo = capabilities.absInfo[i];
-                    m_EffectsDialAbs = absInfo;
+                    m_EffectsDialAbs = abs.info;
                 }
             }
         }
