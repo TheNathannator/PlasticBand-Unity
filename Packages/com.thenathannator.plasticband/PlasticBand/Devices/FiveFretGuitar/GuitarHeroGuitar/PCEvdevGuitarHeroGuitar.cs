@@ -13,16 +13,16 @@ namespace PlasticBand.Devices
             var mappings = new EvdevDeviceMapping()
                 .WithKey(input_key_code.BTN_START, "start")
                 .WithKey(input_key_code.BTN_SELECT, "select")
-                .WithKey(input_key_code.BTN_SOUTH, "greenFret")
-                .WithKey(input_key_code.BTN_EAST, "redFret")
-                .WithKey(input_key_code.BTN_WEST, "yellowFret")
-                .WithKey(input_key_code.BTN_NORTH, "blueFret")
-                .WithKey(input_key_code.BTN_TL, "orangeFret")
-                .WithKey(input_key_code.BTN_TR, "spPedal")
+                .WithKey(s_GreenFret, "greenFret")
+                .WithKey(s_RedFret, "redFret")
+                .WithKey(s_YellowFret, "yellowFret")
+                .WithKey(s_BlueFret, "blueFret")
+                .WithKey(s_OrangeFret, "orangeFret")
+                .WithKey(s_SpPedal, "spPedal")
                 .WithHat(0, "dpad")
-                .WithAbs(input_abs_code.ABS_Z, "whammy")
-                .WithAbs(input_abs_code.ABS_RY, "tilt")
-                .WithAbs(input_abs_code.ABS_RZ, "touchFrets");
+                .WithAbs(s_Whammy, "whammy")
+                .WithAbs(s_Tilt, "tilt")
+                .WithAbs(s_TouchFrets, "touchFrets");
 
             // RedOctane Guitar Hero World Tour Guitar for PC
             EvdevLayoutFinder.RegisterStaticLayout<PCEvdevGuitarHeroGuitar>(
