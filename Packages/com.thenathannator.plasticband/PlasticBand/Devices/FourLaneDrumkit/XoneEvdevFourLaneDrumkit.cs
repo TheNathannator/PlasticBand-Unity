@@ -11,10 +11,13 @@ namespace PlasticBand.Devices
     {
         static XoneEvdevFourLaneDrumkit()
         {
-            s_South = input_key_code.BTN_SOUTH;
-            s_East = input_key_code.BTN_EAST;
-            s_West = input_key_code.BTN_WEST;
-            s_North = input_key_code.BTN_NORTH;
+            s_South = input_key_code_alt.BTN_A;
+            s_East = input_key_code_alt.BTN_B;
+            // the drumkit driver swaps X and Y for no reason...
+            // this is just outright wrong but we gotta put up with it
+            // https://github.com/dlundqvist/xone/blob/62b42ed95944578c5c52912436259eec57b490e7/driver/madcatz_glam.c#L18
+            s_West = input_key_code_alt.BTN_Y;
+            s_North = input_key_code_alt.BTN_X;
 
             s_Red = input_key_code.BTN_TRIGGER_HAPPY_3;
             s_Yellow = input_key_code.BTN_TRIGGER_HAPPY_4;
