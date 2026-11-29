@@ -93,30 +93,35 @@ namespace PlasticBand.Devices
         private const FiveFret B = FiveFret.Blue;
         private const FiveFret O = FiveFret.Orange;
 
-        internal static readonly FiveFret[] s_WtTouchFrets =
-        {
-            /* 0 */ G,
-            /* 1 */ G,
-            /* 2 */ G,
-            /* 3 */ G | R,
-            /* 4 */     R,
-            /* 5 */     R,
-            /* 6 */     R | Y,
-            /* 7 */ FiveFret.None,
-            /* 8 */ FiveFret.None,
-            /* 9 */         Y,
-            /* A */         Y | B,
-            /* B */             B,
-            /* C */             B,
-            /* D */             B | O,
-            /* E */             B | O,
-            /* F */                 O,
-        };
-
+        internal static readonly FiveFret[] s_WtTouchFrets;
         internal static readonly FiveFret[] s_Gh5TouchFrets;
 
         static TranslatingGuitarHeroGuitar()
         {
+            s_WtTouchFrets = new FiveFret[256];
+            for (int i = 0; i < s_WtTouchFrets.Length; i++)
+            {
+                switch (i / 16)
+                {
+                    case 0x0: s_WtTouchFrets[i] = G;                 break;
+                    case 0x1: s_WtTouchFrets[i] = G;                 break;
+                    case 0x2: s_WtTouchFrets[i] = G;                 break;
+                    case 0x3: s_WtTouchFrets[i] = G | R;             break;
+                    case 0x4: s_WtTouchFrets[i] =     R;             break;
+                    case 0x5: s_WtTouchFrets[i] =     R;             break;
+                    case 0x6: s_WtTouchFrets[i] =     R | Y;         break;
+                    case 0x7: s_WtTouchFrets[i] = FiveFret.None;     break;
+                    case 0x8: s_WtTouchFrets[i] = FiveFret.None;     break;
+                    case 0x9: s_WtTouchFrets[i] =         Y;         break;
+                    case 0xA: s_WtTouchFrets[i] =         Y | B;     break;
+                    case 0xB: s_WtTouchFrets[i] =             B;     break;
+                    case 0xC: s_WtTouchFrets[i] =             B;     break;
+                    case 0xD: s_WtTouchFrets[i] =             B | O; break;
+                    case 0xE: s_WtTouchFrets[i] =             B | O; break;
+                    case 0xF: s_WtTouchFrets[i] =                 O; break;
+                }
+            }
+
             s_Gh5TouchFrets = new FiveFret[256];
             for (int i = 0; i < s_Gh5TouchFrets.Length; i++)
             {
@@ -233,7 +238,7 @@ namespace PlasticBand.Devices
                 buttons = TranslatingGuitarHeroGuitar.TranslateButtons(ref state),
 
                 frets = TranslatingGuitarHeroGuitar.TranslateFrets(ref state),
-                touchFrets = TranslatingGuitarHeroGuitar.s_WtTouchFrets[(state.rawTouchBar & 0xF0) >> 4],
+                touchFrets = TranslatingGuitarHeroGuitar.s_WtTouchFrets[state.rawTouchBar],
 
                 whammy = state.whammy,
                 tilt = state.tilt,

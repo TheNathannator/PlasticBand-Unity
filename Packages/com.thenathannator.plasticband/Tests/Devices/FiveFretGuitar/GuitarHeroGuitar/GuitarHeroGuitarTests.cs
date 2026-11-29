@@ -98,11 +98,7 @@ namespace PlasticBand.Tests.Devices
             var touchValues = new List<(byte value, FiveFret frets)>();
             for (int index = 0; index < TranslatingGuitarHeroGuitar.s_WtTouchFrets.Length; index++)
             {
-                var frets = TranslatingGuitarHeroGuitar.s_WtTouchFrets[index];
-                for (int n = 0; n < 0x0F; n++)
-                {
-                    touchValues.Add(((byte)((index << 4) + n), frets));
-                }
+                touchValues.Add(((byte)index, TranslatingGuitarHeroGuitar.s_WtTouchFrets[index]));
             }
 
             GuitarHeroGuitarTests.HandlesTouchBar(guitar, CreateState(), touchValues);

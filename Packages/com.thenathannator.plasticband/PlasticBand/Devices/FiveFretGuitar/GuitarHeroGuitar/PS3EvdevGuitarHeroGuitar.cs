@@ -73,7 +73,7 @@ namespace PlasticBand.Devices
         protected override unsafe FiveFret ReadTouchFrets(StateEvent* stateEvent)
         {
             byte touchBar = (byte)m_StateHandler.ReadAbs(stateEvent, s_TouchFrets);
-            return TranslatingGuitarHeroGuitar.s_WtTouchFrets[(touchBar & 0xF0) >> 4];
+            return TranslatingGuitarHeroGuitar.s_WtTouchFrets[touchBar];
         }
     }
 

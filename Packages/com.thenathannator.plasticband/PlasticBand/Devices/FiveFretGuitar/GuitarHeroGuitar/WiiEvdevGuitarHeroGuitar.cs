@@ -71,7 +71,7 @@ namespace PlasticBand.Devices
             int touchBar = m_StateHandler.ReadAbs(stateEvent, s_TouchFrets);
             // wiimote driver sends raw value, so we have to map
             byte rawTouchBar = (byte)((touchBar & 0x1F) << 3);
-            return TranslatingGuitarHeroGuitar.s_WtTouchFrets[(rawTouchBar & 0xF0) >> 4];
+            return TranslatingGuitarHeroGuitar.s_WtTouchFrets[rawTouchBar];
         }
     }
 }
