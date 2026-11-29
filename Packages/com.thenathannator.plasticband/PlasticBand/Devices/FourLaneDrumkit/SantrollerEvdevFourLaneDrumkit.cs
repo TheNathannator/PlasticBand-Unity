@@ -10,36 +10,54 @@ namespace PlasticBand.Devices
     [InputControlLayout(stateType = typeof(TranslatedFourLaneState), displayName = "Santroller Rock Band Drumkit", hideInUI = true)]
     internal class SantrollerEvdevFourLaneDrumkit : EvdevFourLaneDrumkit<SantrollerEvdevFourLaneDrumkit>
     {
+        static SantrollerEvdevFourLaneDrumkit()
+        {
+            s_South = input_key_code_alt.BTN_A;
+            s_East = input_key_code_alt.BTN_B;
+            s_West = input_key_code_alt.BTN_X;
+            s_North = input_key_code_alt.BTN_Y;
+
+            s_Red = input_key_code_alt.BTN_B;
+            s_Yellow = input_key_code_alt.BTN_Y;
+            s_Blue = input_key_code_alt.BTN_X;
+            s_Green = input_key_code_alt.BTN_A;
+
+            s_PadFlag = input_key_code.BTN_THUMB_R;
+            s_CymbalFlag = input_key_code.BTN_TR;
+
+            s_Kick1 = input_key_code.BTN_TL;
+            s_Kick2 = input_key_code.BTN_THUMB_L;
+
+            s_RedVelocity = input_abs_code.ABS_Y;
+            s_YellowVelocity = input_abs_code.ABS_RX;
+            s_BlueVelocity = input_abs_code.ABS_RY;
+            s_GreenVelocity = input_abs_code.ABS_X;
+            s_YellowCymbalVelocity = input_abs_code.ABS_RZ;
+            s_BlueCymbalVelocity = input_abs_code.ABS_THROTTLE;
+            s_GreenCymbalVelocity = input_abs_code.ABS_Z;
+        }
+
         internal new static void Initialize()
         {
-            m_Red = input_key_code_alt.BTN_B;
-            m_Yellow = input_key_code_alt.BTN_Y;
-            m_Blue = input_key_code_alt.BTN_X;
-            m_Green = input_key_code_alt.BTN_A;
-            m_PadFlag = input_key_code.BTN_THUMB_R;
-            m_CymbalFlag = input_key_code.BTN_TR;
-            m_Kick1 = input_key_code.BTN_TL;
-            m_Kick2 = input_key_code.BTN_THUMB_L;
-
             var mappings = new EvdevDeviceMapping()
                 .WithKey(input_key_code.BTN_START, "start")
                 .WithKey(input_key_code.BTN_SELECT, "select")
                 .WithHat(0, "dpad")
-                .WithKey(input_key_code_alt.BTN_A, "buttonSouth")
-                .WithKey(input_key_code_alt.BTN_B, "buttonEast")
-                .WithKey(input_key_code_alt.BTN_X, "buttonWest")
-                .WithKey(input_key_code_alt.BTN_Y, "buttonNorth")
-                .WithKey(input_key_code.BTN_THUMB_R, "padFlag")
-                .WithKey(input_key_code.BTN_TR, "cymbalFlag")
-                .WithKey(input_key_code.BTN_TL, "kick1")
-                .WithKey(input_key_code.BTN_THUMB_L, "kick2")
-                .WithAbs(input_abs_code.ABS_Y, "redPadVelocity")
-                .WithAbs(input_abs_code.ABS_RX, "yellowPadVelocity")
-                .WithAbs(input_abs_code.ABS_RY, "bluePadVelocity")
-                .WithAbs(input_abs_code.ABS_X, "greenPadVelocity")
-                .WithAbs(input_abs_code.ABS_RZ, "yellowCymbalVelocity")
-                .WithAbs(input_abs_code.ABS_THROTTLE, "blueCymbalVelocity")
-                .WithAbs(input_abs_code.ABS_Z, "greenCymbalVelocity");
+                .WithKey(s_South, "buttonSouth")
+                .WithKey(s_East, "buttonEast")
+                .WithKey(s_West, "buttonWest")
+                .WithKey(s_North, "buttonNorth")
+                .WithKey(s_PadFlag, "padFlag")
+                .WithKey(s_CymbalFlag, "cymbalFlag")
+                .WithKey(s_Kick1, "kick1")
+                .WithKey(s_Kick2, "kick2")
+                .WithAbs(s_RedVelocity, "redPadVelocity")
+                .WithAbs(s_YellowVelocity, "yellowPadVelocity")
+                .WithAbs(s_BlueVelocity, "bluePadVelocity")
+                .WithAbs(s_GreenVelocity, "greenPadVelocity")
+                .WithAbs(s_YellowCymbalVelocity, "yellowCymbalVelocity")
+                .WithAbs(s_BlueCymbalVelocity, "blueCymbalVelocity")
+                .WithAbs(s_GreenCymbalVelocity, "greenCymbalVelocity");
 
             EvdevLayoutFinder.RegisterStaticLayout<SantrollerEvdevFourLaneDrumkit>(
                 mappings,
@@ -47,17 +65,12 @@ namespace PlasticBand.Devices
             );
         }
 
+        protected override unsafe FourLanePad ReadPads(StateEvent* stateEvent)
+            => ReadPads_Flags(stateEvent);
+
         // Santroller V1 kits report each pad and cymbal's velocity separately
         protected override unsafe void ReadVelocities(StateEvent* stateEvent, FourLanePad pads, ref TranslatedFourLaneState translated)
-        {
-            translated.redPad = (byte)m_StateHandler.ReadAbs(stateEvent, input_abs_code.ABS_Y);
-            translated.yellowPad = (byte)m_StateHandler.ReadAbs(stateEvent, input_abs_code.ABS_RX);
-            translated.bluePad = (byte)m_StateHandler.ReadAbs(stateEvent, input_abs_code.ABS_RY);
-            translated.greenPad = (byte)m_StateHandler.ReadAbs(stateEvent, input_abs_code.ABS_X);
-            translated.yellowCymbal = (byte)m_StateHandler.ReadAbs(stateEvent, input_abs_code.ABS_RZ);
-            translated.blueCymbal = (byte)m_StateHandler.ReadAbs(stateEvent, input_abs_code.ABS_THROTTLE);
-            translated.greenCymbal = (byte)m_StateHandler.ReadAbs(stateEvent, input_abs_code.ABS_Z);
-        }
+            => ReadVelocity_Individual(stateEvent, pads, ref translated);
     }
 }
 #endif

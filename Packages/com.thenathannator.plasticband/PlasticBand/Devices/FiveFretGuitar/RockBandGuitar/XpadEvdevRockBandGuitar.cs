@@ -3,41 +3,46 @@ using HIDrogen.Devices.LowLevel;
 using HIDrogen.Imports.Linux;
 using PlasticBand.LowLevel;
 using UnityEngine.InputSystem.Layouts;
+using UnityEngine.InputSystem.LowLevel;
 
 namespace PlasticBand.Devices
 {
     [InputControlLayout(stateType = typeof(TranslatedRockBandGuitarState), displayName = "Rock Band Guitar for Xbox 360", hideInUI = true)]
     internal class XpadEvdevRockBandGuitar : EvdevRockBandGuitar<XpadEvdevRockBandGuitar>
     {
+        static XpadEvdevRockBandGuitar()
+        {
+            s_GreenFret = input_key_code_alt.BTN_A;
+            s_RedFret = input_key_code_alt.BTN_B;
+            s_YellowFret = input_key_code_alt.BTN_Y;
+            s_BlueFret = input_key_code_alt.BTN_X;
+            s_OrangeFret = input_key_code.BTN_TL;
+            s_SoloFlag = input_key_code.BTN_THUMB_L;
+
+            s_TiltAbs = input_abs_code.ABS_RY;
+
+            s_Whammy = input_abs_code.ABS_RX;
+            s_PickupSwitch = input_abs_code.ABS_Z;
+
+            s_WhammyOptions = EvdevAxisOption.Unsigned;
+            s_TiltOptions = EvdevAxisOption.None;
+        }
+
         internal new static void Initialize()
         {
-            m_GreenFret = input_key_code_alt.BTN_A;
-            m_RedFret = input_key_code_alt.BTN_B;
-            m_YellowFret = input_key_code_alt.BTN_Y;
-            m_BlueFret = input_key_code_alt.BTN_X;
-            m_OrangeFret = input_key_code.BTN_TL;
-            m_Solo = input_key_code.BTN_THUMB_L;
-
-            m_Whammy = input_abs_code.ABS_RX;
-            m_Tilt = input_abs_code.ABS_RY;
-            m_PickupSwitch = input_abs_code.ABS_Z;
-
-            m_WhammyOptions = EvdevAxisOption.Unsigned;
-            m_TiltOptions = EvdevAxisOption.None;
-
             var xpadMappings = new EvdevDeviceMapping()
                 .WithKey(input_key_code.BTN_START, "start")
                 .WithKey(input_key_code.BTN_SELECT, "select")
-                .WithKey(input_key_code_alt.BTN_A, "greenFret")
-                .WithKey(input_key_code_alt.BTN_B, "redFret")
-                .WithKey(input_key_code_alt.BTN_Y, "yellowFret")
-                .WithKey(input_key_code_alt.BTN_X, "blueFret")
-                .WithKey(input_key_code.BTN_TL, "orangeFret")
-                .WithKey(input_key_code.BTN_THUMB_L, "solo")
+                .WithKey(s_GreenFret, "greenFret")
+                .WithKey(s_RedFret, "redFret")
+                .WithKey(s_YellowFret, "yellowFret")
+                .WithKey(s_BlueFret, "blueFret")
+                .WithKey(s_OrangeFret, "orangeFret")
+                .WithKey(s_SoloFlag, "solo")
                 .WithHat(0, "dpad")
-                .WithAbs(input_abs_code.ABS_RX, "whammy", EvdevAxisOption.Unsigned)
-                .WithAbs(input_abs_code.ABS_RY, "tilt")
-                .WithAbs(input_abs_code.ABS_Z, "pickupSwitch", EvdevAxisOption.Unsigned);
+                .WithAbs(s_TiltAbs, "tilt")
+                .WithAbs(s_Whammy, "whammy")
+                .WithAbs(s_PickupSwitch, "pickupSwitch");
 
             // Rock Band guitars for Xbox 360
             EvdevLayoutFinder.RegisterStaticLayout<XpadEvdevRockBandGuitar>(
@@ -63,6 +68,9 @@ namespace PlasticBand.Devices
                 SantrollerLayoutFinder.GetEvdevXpadMatcher(XInputDeviceSubType.GuitarBass, SantrollerDeviceType.RockBandGuitar)
             );
         }
+
+        protected override unsafe sbyte ReadTilt(StateEvent* stateEvent)
+            => ReadTiltAbs(stateEvent);
     }
 }
 #endif

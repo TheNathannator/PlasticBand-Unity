@@ -9,34 +9,40 @@ namespace PlasticBand.Devices
     [InputControlLayout(stateType = typeof(TranslatedSixFretState), displayName = "Guitar Hero Live Guitar for PS4", hideInUI = true)]
     internal class PS4EvdevSixFretGuitar : EvdevSixFretGuitar<PS4EvdevSixFretGuitar>
     {
+        static PS4EvdevSixFretGuitar()
+        {
+            s_Select = input_key_code.BTN_THUMB_R; // Hero Power
+
+            s_Black1 = input_key_code_alt.BTN_A;
+            s_Black2 = input_key_code_alt.BTN_B;
+            s_Black3 = input_key_code_alt.BTN_X;
+            s_White1 = input_key_code_alt.BTN_Y;
+            s_White2 = input_key_code.BTN_TL;
+            s_White3 = input_key_code.BTN_TR;
+
+            s_Ghtv = input_key_code.BTN_THUMB_L;
+
+            s_StrumBar = input_abs_code.ABS_Y;
+            s_Whammy = input_abs_code.ABS_Z;
+            s_Tilt = input_abs_code.ABS_RZ;
+        }
+
         internal new static void Initialize()
         {
-            m_Black1 = input_key_code_alt.BTN_A;
-            m_Black2 = input_key_code_alt.BTN_B;
-            m_Black3 = input_key_code_alt.BTN_X;
-            m_White1 = input_key_code_alt.BTN_Y;
-            m_White2 = input_key_code.BTN_TL;
-            m_White3 = input_key_code.BTN_TR;
-            m_Ghtv = input_key_code.BTN_THUMB_L;
-            m_Select = input_key_code.BTN_THUMB_R; // Hero Power, as in the HID layout
-
-            m_Whammy = input_abs_code.ABS_Z;
-            m_Tilt = input_abs_code.ABS_RZ;
-
             var mappings = new EvdevDeviceMapping()
                 .WithKey(input_key_code.BTN_START, "start")
-                .WithKey(input_key_code.BTN_THUMB_R, "select") // Hero Power
-                .WithKey(input_key_code_alt.BTN_A, "black1")
-                .WithKey(input_key_code_alt.BTN_B, "black2")
-                .WithKey(input_key_code_alt.BTN_X, "black3")
-                .WithKey(input_key_code_alt.BTN_Y, "white1")
-                .WithKey(input_key_code.BTN_TL, "white2")
-                .WithKey(input_key_code.BTN_TR, "white3")
-                .WithKey(input_key_code.BTN_THUMB_L, "ghtvButton")
+                .WithKey(s_Select, "select")
+                .WithKey(s_Black1, "black1")
+                .WithKey(s_Black2, "black2")
+                .WithKey(s_Black3, "black3")
+                .WithKey(s_White1, "white1")
+                .WithKey(s_White2, "white2")
+                .WithKey(s_White3, "white3")
+                .WithKey(s_Ghtv, "ghtvButton")
                 .WithHat(0, "dpad")
-                .WithAbs(input_abs_code.ABS_Y, "strumBar")
-                .WithAbs(input_abs_code.ABS_Z, "whammy")
-                .WithAbs(input_abs_code.ABS_RZ, "tilt");
+                .WithAbs(s_StrumBar, "strumBar")
+                .WithAbs(s_Whammy, "whammy")
+                .WithAbs(s_Tilt, "tilt");
 
             // Activision Guitar Hero Live dongle for PS4
             EvdevLayoutFinder.RegisterStaticLayout<PS4EvdevSixFretGuitar>(
@@ -45,21 +51,25 @@ namespace PlasticBand.Devices
             );
         }
 
-        // Same as the HID layout: 0x00 = up, 0x80 = center, 0xFF = down
         protected override unsafe void ReadStrum(StateEvent* stateEvent, out bool strumUp, out bool strumDown)
         {
-            int strumBar = m_StateHandler.ReadAbs(stateEvent, input_abs_code.ABS_Y);
+            int strumBar = m_StateHandler.ReadAbs(stateEvent, s_StrumBar);
             strumUp = strumBar < 0x80;
             strumDown = strumBar > 0x80;
         }
 
-        // Rests at the center of its axis, with only the upper half being used;
-        // this matches the HID layout's (whammy - 0x80) * 2
+        // Rests at the center of its axis, with only the upper half being used
         protected override unsafe byte ReadWhammy(StateEvent* stateEvent)
-            => (byte)((m_StateHandler.ReadAbs(stateEvent, m_Whammy) - 0x80) * 2);
+        {
+            int rawValue = m_StateHandler.ReadAbs(stateEvent, s_Whammy);
+            return (byte)((rawValue - 0x80) * 2);
+        }
 
         protected override unsafe sbyte ReadTilt(StateEvent* stateEvent)
-            => (sbyte)(m_StateHandler.ReadAbs(stateEvent, m_Tilt) - 0x80);
+        {
+            int rawValue = m_StateHandler.ReadAbs(stateEvent, s_Tilt);
+            return (sbyte)(rawValue - 0x80);
+        }
     }
 }
 #endif

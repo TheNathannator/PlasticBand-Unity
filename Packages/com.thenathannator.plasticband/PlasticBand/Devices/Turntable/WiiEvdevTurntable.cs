@@ -9,39 +9,42 @@ namespace PlasticBand.Devices
     [InputControlLayout(stateType = typeof(TranslatedTurntableState), displayName = "DJ Hero Turntable for Wii", hideInUI = true)]
     internal class WiiEvdevTurntable : EvdevTurntable<WiiEvdevTurntable>
     {
+        static WiiEvdevTurntable()
+        {
+            s_SouthButton = default; // No face buttons
+            s_EastButton = default;
+            s_WestButton = default;
+            s_NorthButton = input_key_code.BTN_7; // Euphoria
+
+            s_LeftGreen = input_key_code.BTN_4;
+            s_LeftRed = input_key_code.BTN_5;
+            s_LeftBlue = input_key_code.BTN_6;
+            s_RightGreen = input_key_code.BTN_1;
+            s_RightRed = input_key_code.BTN_2;
+            s_RightBlue = input_key_code.BTN_3;
+
+            s_LeftVelocity = input_abs_code.ABS_HAT1X;
+            s_RightVelocity = input_abs_code.ABS_HAT0X;
+            s_Crossfader = input_abs_code.ABS_HAT2X;
+            s_EffectsDial = input_abs_code.ABS_HAT3X;
+        }
+
         internal new static void Initialize()
         {
-            m_SouthButton = default; // No face buttons
-            m_EastButton = default;
-            m_WestButton = default;
-            m_NorthButton = input_key_code.BTN_7; // Euphoria
-
-            m_LeftGreen = input_key_code.BTN_4;
-            m_LeftRed = input_key_code.BTN_5;
-            m_LeftBlue = input_key_code.BTN_6;
-            m_RightGreen = input_key_code.BTN_1;
-            m_RightRed = input_key_code.BTN_2;
-            m_RightBlue = input_key_code.BTN_3;
-
-            m_LeftVelocity = input_abs_code.ABS_HAT1X;
-            m_RightVelocity = input_abs_code.ABS_HAT0X;
-            m_Crossfader = input_abs_code.ABS_HAT2X;
-            m_EffectsDial = input_abs_code.ABS_HAT3X;
-
             var mappings = new EvdevDeviceMapping()
                 .WithKey(input_key_code.BTN_START, "start")
                 .WithKey(input_key_code.BTN_SELECT, "select")
-                .WithKey(input_key_code.BTN_1, "rightTableGreen")
-                .WithKey(input_key_code.BTN_2, "rightTableRed")
-                .WithKey(input_key_code.BTN_3, "rightTableBlue")
-                .WithKey(input_key_code.BTN_4, "leftTableGreen")
-                .WithKey(input_key_code.BTN_5, "leftTableRed")
-                .WithKey(input_key_code.BTN_6, "leftTableBlue")
-                .WithKey(input_key_code.BTN_7, "buttonNorth") // Euphoria
-                .WithAbs(input_abs_code.ABS_HAT0X, "rightTableVelocity")
-                .WithAbs(input_abs_code.ABS_HAT1X, "leftTableVelocity")
-                .WithAbs(input_abs_code.ABS_HAT2X, "crossfader")
-                .WithAbs(input_abs_code.ABS_HAT3X, "effectsDial");
+                .WithKey(s_NorthButton, "buttonNorth")
+                .WithKey(s_LeftGreen, "leftTableGreen")
+                .WithKey(s_LeftRed, "leftTableRed")
+                .WithKey(s_LeftBlue, "leftTableBlue")
+                .WithKey(s_RightGreen, "rightTableGreen")
+                .WithKey(s_RightRed, "rightTableRed")
+                .WithKey(s_RightBlue, "rightTableBlue")
+                .WithAbs(s_LeftVelocity, "leftTableVelocity")
+                .WithAbs(s_RightVelocity, "rightTableVelocity")
+                .WithAbs(s_Crossfader, "crossfader")
+                .WithAbs(s_EffectsDial, "effectsDial");
 
             // All Wii Remote extensions share the Wii Remote's IDs, so they're told apart by hid-wiimote's device name
 
@@ -66,21 +69,29 @@ namespace PlasticBand.Devices
         protected override unsafe EvdevHatValue ReadDpad(StateEvent* stateEvent) => EvdevHatValue.None;
 
         // 6-bit two's complement, scaled up to 8 bits
-        private static sbyte FromVelocityField(int raw) => (sbyte)(((raw << 26) >> 26) << 2);
+        protected override unsafe void ReadTableVelocity(
+            StateEvent* stateEvent,
+            out sbyte leftVelocity,
+            out sbyte rightVelocity
+        )
+        {
+            leftVelocity = (sbyte)(m_StateHandler.ReadAbs(stateEvent, s_LeftVelocity) * 4);
+            rightVelocity = (sbyte)(m_StateHandler.ReadAbs(stateEvent, s_RightVelocity) * 4);
+        }
 
-        protected override unsafe sbyte ReadLeftVelocity(StateEvent* stateEvent)
-            => FromVelocityField(m_StateHandler.ReadAbs(stateEvent, m_LeftVelocity));
-
-        protected override unsafe sbyte ReadRightVelocity(StateEvent* stateEvent)
-            => FromVelocityField(m_StateHandler.ReadAbs(stateEvent, m_RightVelocity));
-
-        // The 4-bit field (reported doubled), scaled up to 8 bits and centred on 0
+        // 4-bit (reported shifted up one bit), scaled up to 8 bits and centred on 0
         protected override unsafe sbyte ReadCrossfader(StateEvent* stateEvent)
-            => (sbyte)((((m_StateHandler.ReadAbs(stateEvent, m_Crossfader) >> 1) & 0x0F) << 4) - 0x80);
+        {
+            int rawValue = m_StateHandler.ReadAbs(stateEvent, s_Crossfader);
+            return (sbyte)((rawValue << 3) - 0x80);
+        }
 
-        // The low 3 bits of the dial, scaled up to 16 bits; wraps like the full dial does
+        // 3-bit, scaled up to 16 bits; wraps like the full dial does
         protected override unsafe ushort ReadEffectsDial(StateEvent* stateEvent)
-            => (ushort)((m_StateHandler.ReadAbs(stateEvent, m_EffectsDial) & 0x07) << 13);
+        {
+            int rawValue = m_StateHandler.ReadAbs(stateEvent, s_EffectsDial);
+            return (ushort)((rawValue & 0x07) << 13);
+        }
     }
 }
 #endif

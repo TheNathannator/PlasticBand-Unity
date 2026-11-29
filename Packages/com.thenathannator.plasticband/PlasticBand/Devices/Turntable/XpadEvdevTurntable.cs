@@ -10,32 +10,38 @@ namespace PlasticBand.Devices
     [InputControlLayout(stateType = typeof(TranslatedTurntableState), displayName = "DJ Hero Turntable for Xbox 360", hideInUI = true)]
     internal class XpadEvdevTurntable : EvdevTurntable<XpadEvdevTurntable>
     {
+        static XpadEvdevTurntable()
+        {
+            s_SouthButton = input_key_code_alt.BTN_A;
+            s_EastButton = input_key_code_alt.BTN_B;
+            s_WestButton = input_key_code_alt.BTN_X;
+            s_NorthButton = input_key_code_alt.BTN_Y;
+
+            s_LeftButtons = input_abs_code.ABS_Z;
+            s_RightButtons = input_abs_code.ABS_RZ;
+
+            s_LeftVelocity = input_abs_code.ABS_X;
+            s_RightVelocity = input_abs_code.ABS_Y;
+            s_Crossfader = input_abs_code.ABS_RY;
+            s_EffectsDial = input_abs_code.ABS_RX;
+        }
+
         internal new static void Initialize()
         {
-            m_SouthButton = input_key_code_alt.BTN_A;
-            m_EastButton = input_key_code_alt.BTN_B;
-            m_WestButton = input_key_code_alt.BTN_X;
-            m_NorthButton = input_key_code_alt.BTN_Y;
-
-            m_LeftVelocity = input_abs_code.ABS_X;
-            m_RightVelocity = input_abs_code.ABS_Y;
-            m_Crossfader = input_abs_code.ABS_RY;
-            m_EffectsDial = input_abs_code.ABS_RX;
-
             var xpadMappings = new EvdevDeviceMapping()
                 .WithKey(input_key_code.BTN_START, "start")
                 .WithKey(input_key_code.BTN_SELECT, "select")
-                .WithKey(input_key_code_alt.BTN_A, "buttonSouth")
-                .WithKey(input_key_code_alt.BTN_B, "buttonEast")
-                .WithKey(input_key_code_alt.BTN_X, "buttonWest")
-                .WithKey(input_key_code_alt.BTN_Y, "buttonNorth")
+                .WithKey(s_SouthButton, "buttonSouth")
+                .WithKey(s_EastButton, "buttonEast")
+                .WithKey(s_WestButton, "buttonWest")
+                .WithKey(s_NorthButton, "buttonNorth")
                 .WithHat(0, "dpad")
-                .WithAbs(input_abs_code.ABS_X, "leftTableVelocity")
-                .WithAbs(input_abs_code.ABS_Y, "rightTableVelocity")
-                .WithAbs(input_abs_code.ABS_RX, "effectsDial")
-                .WithAbs(input_abs_code.ABS_RY, "crossfader")
-                .WithAbs(input_abs_code.ABS_Z, "leftTableButtons")
-                .WithAbs(input_abs_code.ABS_RZ, "rightTableButtons");
+                .WithAbs(s_LeftButtons, "leftTableButtons")
+                .WithAbs(s_RightButtons, "rightTableButtons")
+                .WithAbs(s_LeftVelocity, "leftTableVelocity")
+                .WithAbs(s_RightVelocity, "rightTableVelocity")
+                .WithAbs(s_Crossfader, "crossfader")
+                .WithAbs(s_EffectsDial, "effectsDial");
 
             // Activision DJ Hero turntable for Xbox 360
             EvdevLayoutFinder.RegisterStaticLayout<XpadEvdevTurntable>(
@@ -52,24 +58,43 @@ namespace PlasticBand.Devices
             );
         }
 
-        protected override unsafe TurntableButton ReadLeftTableButtons(StateEvent* stateEvent)
-            => ReadPlatterBitmask(stateEvent, input_abs_code.ABS_Z);
+        protected override unsafe void ReadTableButtons(
+            StateEvent* stateEvent,
+            out TurntableButton leftButtons,
+            out TurntableButton rightButtons
+        )
+        {
+            leftButtons = ReadPlatterBitmask(stateEvent, s_LeftButtons);
+            if (m_StateHandler.ReadKey(stateEvent, s_LeftGreen)) leftButtons |= TurntableButton.Green;
+            if (m_StateHandler.ReadKey(stateEvent, s_LeftRed)) leftButtons |= TurntableButton.Red;
+            if (m_StateHandler.ReadKey(stateEvent, s_LeftBlue)) leftButtons |= TurntableButton.Blue;
 
-        protected override unsafe TurntableButton ReadRightTableButtons(StateEvent* stateEvent)
-            => ReadPlatterBitmask(stateEvent, input_abs_code.ABS_RZ);
+            rightButtons = ReadPlatterBitmask(stateEvent, s_RightButtons);
+            if (m_StateHandler.ReadKey(stateEvent, s_RightGreen)) rightButtons |= TurntableButton.Green;
+            if (m_StateHandler.ReadKey(stateEvent, s_RightRed)) rightButtons |= TurntableButton.Red;
+            if (m_StateHandler.ReadKey(stateEvent, s_RightBlue)) rightButtons |= TurntableButton.Blue;
+        }
 
-        protected override unsafe sbyte ReadLeftVelocity(StateEvent* stateEvent)
-            => (sbyte)m_StateHandler.ReadAbs(stateEvent, m_LeftVelocity);
-
-        protected override unsafe sbyte ReadRightVelocity(StateEvent* stateEvent)
-            => (sbyte)~m_StateHandler.ReadAbs(stateEvent, m_RightVelocity);
+        protected override unsafe void ReadTableVelocity(
+            StateEvent* stateEvent,
+            out sbyte leftVelocity,
+            out sbyte rightVelocity
+        )
+        {
+            leftVelocity = (sbyte)(m_StateHandler.ReadAbs(stateEvent, s_LeftVelocity) >> 8);
+            rightVelocity = (sbyte)~(m_StateHandler.ReadAbs(stateEvent, s_RightVelocity) >> 8);
+        }
 
         protected override unsafe sbyte ReadCrossfader(StateEvent* stateEvent)
-            => (sbyte)((short)~m_StateHandler.ReadAbs(stateEvent, m_Crossfader) >> 8);
+        {
+            return (sbyte)((short)~m_StateHandler.ReadAbs(stateEvent, s_Crossfader) >> 8);
+        }
 
-        // The raw signed 16-bit value; the dial wraps, so it's reinterpreted as unsigned like XInputTurntableState does
+        // 16-bit; the dial wraps around, so it's reinterpreted as unsigned
         protected override unsafe ushort ReadEffectsDial(StateEvent* stateEvent)
-            => (ushort)m_StateHandler.ReadAbs(stateEvent, m_EffectsDial);
+        {
+            return (ushort)m_StateHandler.ReadAbs(stateEvent, s_EffectsDial);
+        }
     }
 }
 #endif

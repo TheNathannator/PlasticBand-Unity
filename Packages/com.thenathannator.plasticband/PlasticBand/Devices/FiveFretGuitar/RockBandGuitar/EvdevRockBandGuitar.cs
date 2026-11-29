@@ -13,19 +13,28 @@ namespace PlasticBand.Devices
         IStateTranslator<TranslatedRockBandGuitarState>
         where TSelf : EvdevRockBandGuitar<TSelf>
     {
-        protected static input_key_code m_GreenFret;
-        protected static input_key_code m_RedFret;
-        protected static input_key_code m_YellowFret;
-        protected static input_key_code m_BlueFret;
-        protected static input_key_code m_OrangeFret;
-        protected static input_key_code m_Solo;
+        protected static input_key_code s_GreenFret;
+        protected static input_key_code s_RedFret;
+        protected static input_key_code s_YellowFret;
+        protected static input_key_code s_BlueFret;
+        protected static input_key_code s_OrangeFret;
 
-        protected static input_abs_code m_Whammy;
-        protected static input_abs_code m_Tilt;
-        protected static input_abs_code m_PickupSwitch;
+        protected static input_key_code s_SoloFlag;
 
-        protected static EvdevAxisOption m_WhammyOptions;
-        protected static EvdevAxisOption m_TiltOptions;
+        protected static input_key_code s_SoloGreen;
+        protected static input_key_code s_SoloRed;
+        protected static input_key_code s_SoloYellow;
+        protected static input_key_code s_SoloBlue;
+        protected static input_key_code s_SoloOrange;
+
+        protected static input_key_code s_TiltKey;
+        protected static input_abs_code s_TiltAbs;
+
+        protected static input_abs_code s_Whammy;
+        protected static input_abs_code s_PickupSwitch;
+
+        protected static EvdevAxisOption s_WhammyOptions;
+        protected static EvdevAxisOption s_TiltOptions;
 
         protected EvdevStateHandler m_StateHandler;
 
@@ -43,11 +52,11 @@ namespace PlasticBand.Devices
             for (int i = 0; i < capabilities.supportedAbs.Length; i++)
             {
                 var abs = capabilities.supportedAbs[i];
-                if (abs.code == m_Whammy)
+                if (abs.code == s_Whammy)
                 {
                     m_WhammyAbs = abs.info;
                 }
-                else if (abs.code == m_Tilt)
+                else if (abs.code == s_TiltAbs)
                 {
                     m_TiltAbs = abs.info;
                 }
@@ -79,15 +88,15 @@ namespace PlasticBand.Devices
             if (m_StateHandler.ReadKey(stateEvent, input_key_code.BTN_MODE)) buttons |= TranslatedRockBandGuitarButtonMask.System;
 
             var frets = FiveFret.None;
-            if (m_StateHandler.ReadKey(stateEvent, m_GreenFret)) frets |= FiveFret.Green;
-            if (m_StateHandler.ReadKey(stateEvent, m_RedFret)) frets |= FiveFret.Red;
-            if (m_StateHandler.ReadKey(stateEvent, m_YellowFret)) frets |= FiveFret.Yellow;
-            if (m_StateHandler.ReadKey(stateEvent, m_BlueFret)) frets |= FiveFret.Blue;
-            if (m_StateHandler.ReadKey(stateEvent, m_OrangeFret)) frets |= FiveFret.Orange;
+            if (m_StateHandler.ReadKey(stateEvent, s_GreenFret)) frets |= FiveFret.Green;
+            if (m_StateHandler.ReadKey(stateEvent, s_RedFret)) frets |= FiveFret.Red;
+            if (m_StateHandler.ReadKey(stateEvent, s_YellowFret)) frets |= FiveFret.Yellow;
+            if (m_StateHandler.ReadKey(stateEvent, s_BlueFret)) frets |= FiveFret.Blue;
+            if (m_StateHandler.ReadKey(stateEvent, s_OrangeFret)) frets |= FiveFret.Orange;
 
             // The solo flag moves the fret presses to the solo frets; only one set is active at a time
             var soloFrets = ReadSoloFrets(stateEvent);
-            if (m_StateHandler.ReadKey(stateEvent, m_Solo))
+            if (m_StateHandler.ReadKey(stateEvent, s_SoloFlag))
             {
                 soloFrets |= frets;
                 frets = FiveFret.None;
@@ -111,18 +120,38 @@ namespace PlasticBand.Devices
 
         protected virtual unsafe byte ReadWhammy(StateEvent* stateEvent)
         {
-            float normWhammy = m_StateHandler.ReadAbsNormalized(stateEvent, m_Whammy, m_WhammyAbs, m_WhammyOptions);
+            float normWhammy = m_StateHandler.ReadAbsNormalized(stateEvent, s_Whammy, m_WhammyAbs, s_WhammyOptions);
             return (byte)IntegerAxisControl.Denormalize(normWhammy, byte.MinValue, byte.MaxValue, byte.MinValue);
         }
 
-        protected virtual unsafe sbyte ReadTilt(StateEvent* stateEvent)
+        protected abstract unsafe sbyte ReadTilt(StateEvent* stateEvent);
+
+        protected virtual unsafe int ReadPickupSwitch(StateEvent* stateEvent)
         {
-            float normTilt = m_StateHandler.ReadAbsNormalized(stateEvent, m_Tilt, m_TiltAbs, m_TiltOptions);
+            return RockBandGuitarState.GetPickupSwitchNotch((byte)m_StateHandler.ReadAbs(stateEvent, s_PickupSwitch));
+        }
+
+        protected unsafe sbyte ReadTiltKey(StateEvent* stateEvent)
+        {
+            return m_StateHandler.ReadKey(stateEvent, s_TiltKey) ? sbyte.MaxValue : (sbyte)0;
+        }
+
+        protected unsafe sbyte ReadTiltAbs(StateEvent* stateEvent)
+        {
+            float normTilt = m_StateHandler.ReadAbsNormalized(stateEvent, s_TiltAbs, m_TiltAbs, s_TiltOptions);
             return (sbyte)IntegerAxisControl.Denormalize(normTilt, sbyte.MinValue, sbyte.MaxValue, 0);
         }
 
-        protected virtual unsafe int ReadPickupSwitch(StateEvent* stateEvent)
-            => RockBandGuitarState.GetPickupSwitchNotch((byte)m_StateHandler.ReadAbs(stateEvent, m_PickupSwitch));
+        protected unsafe FiveFret ReadIndividualSoloFrets(StateEvent* stateEvent)
+        {
+            var soloFrets = FiveFret.None;
+            if (m_StateHandler.ReadKey(stateEvent, s_SoloGreen)) soloFrets |= FiveFret.Green;
+            if (m_StateHandler.ReadKey(stateEvent, s_SoloRed)) soloFrets |= FiveFret.Red;
+            if (m_StateHandler.ReadKey(stateEvent, s_SoloYellow)) soloFrets |= FiveFret.Yellow;
+            if (m_StateHandler.ReadKey(stateEvent, s_SoloBlue)) soloFrets |= FiveFret.Blue;
+            if (m_StateHandler.ReadKey(stateEvent, s_SoloOrange)) soloFrets |= FiveFret.Orange;
+            return soloFrets;
+        }
     }
 }
 #endif

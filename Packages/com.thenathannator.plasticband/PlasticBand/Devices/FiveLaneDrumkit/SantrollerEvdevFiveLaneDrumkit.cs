@@ -10,31 +10,41 @@ namespace PlasticBand.Devices
     [InputControlLayout(stateType = typeof(TranslatedFiveLaneState), displayName = "Santroller Guitar Hero Drumkit", hideInUI = true)]
     internal class SantrollerEvdevFiveLaneDrumkit : EvdevFiveLaneDrumkit<SantrollerEvdevFiveLaneDrumkit>
     {
+        static SantrollerEvdevFiveLaneDrumkit()
+        {
+            s_RedPad = input_key_code_alt.BTN_B;
+            s_YellowCymbal = input_key_code_alt.BTN_Y;
+            s_BluePad = input_key_code_alt.BTN_X;
+            s_OrangeCymbal = input_key_code.BTN_TL;
+            s_GreenPad = input_key_code_alt.BTN_A;
+            s_Kick = input_key_code.BTN_TR;
+
+            s_RedPadVelocity = input_abs_code.ABS_Y;
+            s_YellowCymbalVelocity = input_abs_code.ABS_RX;
+            s_BluePadVelocity = input_abs_code.ABS_RY;
+            s_OrangeCymbalVelocity = input_abs_code.ABS_Z;
+            s_GreenPadVelocity = input_abs_code.ABS_X;
+            s_KickVelocity = input_abs_code.ABS_RZ;
+        }
+
         internal new static void Initialize()
         {
-            m_RedPad = input_key_code_alt.BTN_B;
-            m_YellowCymbal = input_key_code_alt.BTN_Y;
-            m_BluePad = input_key_code_alt.BTN_X;
-            m_OrangeCymbal = input_key_code.BTN_TL;
-            m_GreenPad = input_key_code_alt.BTN_A;
-            m_Kick = input_key_code.BTN_TR;
-
             var mappings = new EvdevDeviceMapping()
                 .WithKey(input_key_code.BTN_START, "start")
                 .WithKey(input_key_code.BTN_SELECT, "select")
-                .WithKey(input_key_code_alt.BTN_B, "redPad")
-                .WithKey(input_key_code_alt.BTN_Y, "yellowCymbal")
-                .WithKey(input_key_code_alt.BTN_X, "bluePad")
-                .WithKey(input_key_code.BTN_TL, "orangeCymbal")
-                .WithKey(input_key_code_alt.BTN_A, "greenPad")
-                .WithKey(input_key_code.BTN_TR, "kick")
+                .WithKey(s_RedPad, "redPad")
+                .WithKey(s_YellowCymbal, "yellowCymbal")
+                .WithKey(s_BluePad, "bluePad")
+                .WithKey(s_OrangeCymbal, "orangeCymbal")
+                .WithKey(s_GreenPad, "greenPad")
+                .WithKey(s_Kick, "kick")
                 .WithHat(0, "dpad")
-                .WithAbs(input_abs_code.ABS_Y, "redPadVelocity")
-                .WithAbs(input_abs_code.ABS_RX, "yellowCymbalVelocity")
-                .WithAbs(input_abs_code.ABS_RY, "bluePadVelocity")
-                .WithAbs(input_abs_code.ABS_Z, "orangeCymbalVelocity")
-                .WithAbs(input_abs_code.ABS_X, "greenPadVelocity")
-                .WithAbs(input_abs_code.ABS_RZ, "kickVelocity");
+                .WithAbs(s_RedPadVelocity, "redPadVelocity")
+                .WithAbs(s_YellowCymbalVelocity, "yellowCymbalVelocity")
+                .WithAbs(s_BluePadVelocity, "bluePadVelocity")
+                .WithAbs(s_OrangeCymbalVelocity, "orangeCymbalVelocity")
+                .WithAbs(s_GreenPadVelocity, "greenPadVelocity")
+                .WithAbs(s_KickVelocity, "kickVelocity");
 
             EvdevLayoutFinder.RegisterStaticLayout<SantrollerEvdevFiveLaneDrumkit>(
                 mappings,
@@ -48,12 +58,11 @@ namespace PlasticBand.Devices
             out UInt7 orange, out UInt7 green, out UInt7 kick
         )
         {
-            red = UInt7.Clamped(m_StateHandler.ReadAbs(stateEvent, input_abs_code.ABS_Y));
-            yellow = UInt7.Clamped(m_StateHandler.ReadAbs(stateEvent, input_abs_code.ABS_RX));
-            blue = UInt7.Clamped(m_StateHandler.ReadAbs(stateEvent, input_abs_code.ABS_RY));
-            orange = UInt7.Clamped(m_StateHandler.ReadAbs(stateEvent, input_abs_code.ABS_Z));
-            green = UInt7.Clamped(m_StateHandler.ReadAbs(stateEvent, input_abs_code.ABS_X));
-            kick = UInt7.Clamped(m_StateHandler.ReadAbs(stateEvent, input_abs_code.ABS_RZ));
+            ReadIndividualVelocities(
+                stateEvent,
+                out red, out yellow, out blue,
+                out orange, out green, out kick
+            );
         }
     }
 }

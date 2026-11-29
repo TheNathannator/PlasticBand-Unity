@@ -11,31 +11,35 @@ namespace PlasticBand.Devices
     [InputControlLayout(stateType = typeof(TranslatedGuitarHeroGuitarState), displayName = "Guitar Hero Guitar for PS3", hideInUI = true)]
     internal class PS3EvdevGuitarHeroGuitar : EvdevGuitarHeroGuitar<PS3EvdevGuitarHeroGuitar>
     {
+        static PS3EvdevGuitarHeroGuitar()
+        {
+            s_GreenFret = input_key_code.BTN_SOUTH;
+            s_RedFret = input_key_code.BTN_EAST;
+            s_YellowFret = input_key_code.BTN_WEST;
+            s_BlueFret = input_key_code.BTN_NORTH;
+            s_OrangeFret = input_key_code.BTN_TL;
+            s_SpPedal = input_key_code.BTN_TR;
+
+            s_Whammy = input_abs_code.ABS_Z;
+            s_Tilt = input_abs_code.ABS_RY;
+            s_TouchFrets = input_abs_code.ABS_RZ;
+        }
+
         internal new static void Initialize()
         {
-            m_GreenFret = input_key_code_alt.BTN_A;
-            m_RedFret = input_key_code_alt.BTN_B;
-            m_YellowFret = input_key_code_alt.BTN_Y;
-            m_BlueFret = input_key_code_alt.BTN_X;
-            m_OrangeFret = input_key_code.BTN_TL;
-            m_SpPedal = input_key_code.BTN_TR;
-
-            m_Whammy = input_abs_code.ABS_Z;
-            m_Tilt = input_abs_code.ABS_RY;
-
             var mappings = new EvdevDeviceMapping()
                 .WithKey(input_key_code.BTN_START, "start")
                 .WithKey(input_key_code.BTN_SELECT, "select")
-                .WithKey(input_key_code_alt.BTN_A, "greenFret")
-                .WithKey(input_key_code_alt.BTN_B, "redFret")
-                .WithKey(input_key_code_alt.BTN_Y, "yellowFret")
-                .WithKey(input_key_code_alt.BTN_X, "blueFret")
-                .WithKey(input_key_code.BTN_TL, "orangeFret")
-                .WithKey(input_key_code.BTN_TR, "spPedal")
+                .WithKey(s_GreenFret, "greenFret")
+                .WithKey(s_RedFret, "redFret")
+                .WithKey(s_YellowFret, "yellowFret")
+                .WithKey(s_BlueFret, "blueFret")
+                .WithKey(s_OrangeFret, "orangeFret")
+                .WithKey(s_SpPedal, "spPedal")
                 .WithHat(0, "dpad")
-                .WithAbs(input_abs_code.ABS_Z, "whammy")
-                .WithAbs(input_abs_code.ABS_RY, "tilt")
-                .WithAbs(input_abs_code.ABS_RZ, "touchFrets");
+                .WithAbs(s_Whammy, "whammy")
+                .WithAbs(s_Tilt, "tilt")
+                .WithAbs(s_TouchFrets, "touchFrets");
 
             // RedOctane Guitar Hero Guitar for PS3 (all models)
             EvdevLayoutFinder.RegisterStaticLayout<PS3EvdevGuitarHeroGuitar>(
@@ -55,20 +59,20 @@ namespace PlasticBand.Devices
 
         protected override unsafe byte ReadWhammy(StateEvent* stateEvent)
         {
-            int whammy = m_StateHandler.ReadAbs(stateEvent, m_Whammy);
+            int whammy = m_StateHandler.ReadAbs(stateEvent, s_Whammy);
             return (byte)Math.Min(Math.Max((whammy - 0x80) * 2, 0), byte.MaxValue);
         }
 
         protected override unsafe sbyte ReadTilt(StateEvent* stateEvent)
         {
             // The accelerometer reads below 0x200 when the guitar is pointed up, so the range is reversed
-            int tilt = m_StateHandler.ReadAbs(stateEvent, m_Tilt);
+            int tilt = m_StateHandler.ReadAbs(stateEvent, s_Tilt);
             return (sbyte)IntegerAxisControl.Convert(tilt, 0x280, 0x180, 0x200, sbyte.MinValue, sbyte.MaxValue, 0);
         }
 
         protected override unsafe FiveFret ReadTouchFrets(StateEvent* stateEvent)
         {
-            byte touchBar = (byte)m_StateHandler.ReadAbs(stateEvent, input_abs_code.ABS_RZ);
+            byte touchBar = (byte)m_StateHandler.ReadAbs(stateEvent, s_TouchFrets);
             return TranslatingGuitarHeroGuitar.s_WtTouchFrets[(touchBar & 0xF0) >> 4];
         }
     }
@@ -78,7 +82,7 @@ namespace PlasticBand.Devices
     {
         protected override unsafe FiveFret ReadTouchFrets(StateEvent* stateEvent)
         {
-            byte touchBar = (byte)m_StateHandler.ReadAbs(stateEvent, input_abs_code.ABS_RZ);
+            byte touchBar = (byte)m_StateHandler.ReadAbs(stateEvent, s_TouchFrets);
             return TranslatingGuitarHeroGuitar.s_Gh5TouchFrets[touchBar];
         }
     }

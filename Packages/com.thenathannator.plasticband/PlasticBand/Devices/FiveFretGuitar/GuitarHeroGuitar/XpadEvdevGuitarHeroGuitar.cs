@@ -10,34 +10,38 @@ namespace PlasticBand.Devices
     [InputControlLayout(stateType = typeof(TranslatedGuitarHeroGuitarState), displayName = "Guitar Hero Guitar for Xbox 360", hideInUI = true)]
     internal class XpadEvdevGuitarHeroGuitar : EvdevGuitarHeroGuitar<XpadEvdevGuitarHeroGuitar>
     {
+        static XpadEvdevGuitarHeroGuitar()
+        {
+            s_GreenFret = input_key_code_alt.BTN_A;
+            s_RedFret = input_key_code_alt.BTN_B;
+            s_YellowFret = input_key_code_alt.BTN_Y;
+            s_BlueFret = input_key_code_alt.BTN_X;
+            s_OrangeFret = input_key_code.BTN_TL;
+            s_SpPedal = input_key_code.BTN_TR;
+
+            s_Whammy = input_abs_code.ABS_RX;
+            s_Tilt = input_abs_code.ABS_RY;
+            s_TouchFrets = input_abs_code.ABS_X;
+
+            s_WhammyOptions = EvdevAxisOption.Unsigned;
+            s_TiltOptions = EvdevAxisOption.None;
+        }
+
         internal new static void Initialize()
         {
-            m_GreenFret = input_key_code_alt.BTN_A;
-            m_RedFret = input_key_code_alt.BTN_B;
-            m_YellowFret = input_key_code_alt.BTN_Y;
-            m_BlueFret = input_key_code_alt.BTN_X;
-            m_OrangeFret = input_key_code.BTN_TL;
-            m_SpPedal = input_key_code.BTN_TR;
-
-            m_Whammy = input_abs_code.ABS_RX;
-            m_Tilt = input_abs_code.ABS_RY;
-
-            m_WhammyOptions = EvdevAxisOption.Unsigned;
-            m_TiltOptions = EvdevAxisOption.None;
-
             var mappings = new EvdevDeviceMapping()
                 .WithKey(input_key_code.BTN_START, "start")
                 .WithKey(input_key_code.BTN_SELECT, "select")
-                .WithKey(input_key_code_alt.BTN_A, "greenFret")
-                .WithKey(input_key_code_alt.BTN_B, "redFret")
-                .WithKey(input_key_code_alt.BTN_Y, "yellowFret")
-                .WithKey(input_key_code_alt.BTN_X, "blueFret")
-                .WithKey(input_key_code.BTN_TL, "orangeFret")
-                .WithKey(input_key_code.BTN_TR, "spPedal")
+                .WithKey(s_GreenFret, "greenFret")
+                .WithKey(s_RedFret, "redFret")
+                .WithKey(s_YellowFret, "yellowFret")
+                .WithKey(s_BlueFret, "blueFret")
+                .WithKey(s_OrangeFret, "orangeFret")
+                .WithKey(s_SpPedal, "spPedal")
                 .WithHat(0, "dpad")
-                .WithAbs(input_abs_code.ABS_RX, "whammy", EvdevAxisOption.Unsigned)
-                .WithAbs(input_abs_code.ABS_RY, "tilt")
-                .WithAbs(input_abs_code.ABS_X, "touchFrets");
+                .WithAbs(s_Whammy, "whammy")
+                .WithAbs(s_Tilt, "tilt")
+                .WithAbs(s_TouchFrets, "touchFrets");
 
             // RedOctane Guitar Hero Guitar for Xbox 360 (all models)
             EvdevLayoutFinder.RegisterStaticLayout<XpadEvdevGuitarHeroGuitar>(
@@ -70,8 +74,7 @@ namespace PlasticBand.Devices
 
         protected override unsafe FiveFret ReadTouchFrets(StateEvent* stateEvent)
         {
-            int touchBar = m_StateHandler.ReadAbs(stateEvent, input_abs_code.ABS_X);
-            byte rawTouchBar = (byte)((touchBar >> 8) ^ 0x80);
+            byte rawTouchBar = (byte)((m_StateHandler.ReadAbs(stateEvent, s_TouchFrets) >> 8) ^ 0x80);
             return TranslatingGuitarHeroGuitar.s_WtTouchFrets[(rawTouchBar & 0xF0) >> 4];
         }
     }
@@ -81,7 +84,7 @@ namespace PlasticBand.Devices
     {
         protected override unsafe FiveFret ReadTouchFrets(StateEvent* stateEvent)
         {
-            int touchBar = m_StateHandler.ReadAbs(stateEvent, input_abs_code.ABS_X);
+            int touchBar = m_StateHandler.ReadAbs(stateEvent, s_TouchFrets);
             return TranslatingGuitarHeroGuitar.s_Gh5TouchFrets[(byte)(touchBar ^ 0x80)];
         }
     }

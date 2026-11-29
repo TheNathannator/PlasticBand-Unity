@@ -10,28 +10,35 @@ namespace PlasticBand.Devices
     [InputControlLayout(stateType = typeof(TranslatedFiveLaneState), displayName = "Santroller V2 Guitar Hero Drumkit", hideInUI = true)]
     internal class SantrollerV2EvdevFiveLaneDrumkit : EvdevFiveLaneDrumkit<SantrollerV2EvdevFiveLaneDrumkit>
     {
+        static SantrollerV2EvdevFiveLaneDrumkit()
+        {
+            s_RedPad = input_key_code_alt.BTN_B;
+            s_YellowCymbal = input_key_code_alt.BTN_Y;
+            s_BluePad = input_key_code_alt.BTN_X;
+            s_OrangeCymbal = input_key_code.BTN_TR;
+            s_GreenPad = input_key_code_alt.BTN_A;
+            s_Kick = input_key_code.BTN_TL;
+
+            s_PackedVelocity_GreenRed = input_abs_code.ABS_Y;
+            s_Packed_YellowBlue = input_abs_code.ABS_RX;
+            s_Packed_OrangeKick = input_abs_code.ABS_RY;
+        }
+
         internal new static void Initialize()
         {
-            m_RedPad = input_key_code_alt.BTN_B;
-            m_YellowCymbal = input_key_code_alt.BTN_Y;
-            m_BluePad = input_key_code_alt.BTN_X;
-            m_OrangeCymbal = input_key_code.BTN_TR;
-            m_GreenPad = input_key_code_alt.BTN_A;
-            m_Kick = input_key_code.BTN_TL;
-
             var mappings = new EvdevDeviceMapping()
                 .WithKey(input_key_code.BTN_START, "start")
                 .WithKey(input_key_code.BTN_SELECT, "select")
-                .WithKey(input_key_code_alt.BTN_B, "redPad")
-                .WithKey(input_key_code_alt.BTN_Y, "yellowCymbal")
-                .WithKey(input_key_code_alt.BTN_X, "bluePad")
-                .WithKey(input_key_code.BTN_TR, "orangeCymbal")
-                .WithKey(input_key_code_alt.BTN_A, "greenPad")
-                .WithKey(input_key_code.BTN_TL, "kick")
+                .WithKey(s_RedPad, "redPad")
+                .WithKey(s_YellowCymbal, "yellowCymbal")
+                .WithKey(s_BluePad, "bluePad")
+                .WithKey(s_OrangeCymbal, "orangeCymbal")
+                .WithKey(s_GreenPad, "greenPad")
+                .WithKey(s_Kick, "kick")
                 .WithHat(0, "dpad")
-                .WithAbs(input_abs_code.ABS_Y, "velocity1")
-                .WithAbs(input_abs_code.ABS_RX, "velocity2")
-                .WithAbs(input_abs_code.ABS_RY, "velocity3");
+                .WithAbs(s_PackedVelocity_GreenRed, "velocityGR")
+                .WithAbs(s_Packed_YellowBlue, "velocityYB")
+                .WithAbs(s_Packed_OrangeKick, "velocityOK");
 
             EvdevLayoutFinder.RegisterStaticLayout<SantrollerV2EvdevFiveLaneDrumkit>(
                 mappings,
@@ -45,16 +52,11 @@ namespace PlasticBand.Devices
             out UInt7 orange, out UInt7 green, out UInt7 kick
         )
         {
-            int leftStickY = m_StateHandler.ReadAbs(stateEvent, input_abs_code.ABS_Y);
-            int rightStickX = m_StateHandler.ReadAbs(stateEvent, input_abs_code.ABS_RX);
-            int rightStickY = m_StateHandler.ReadAbs(stateEvent, input_abs_code.ABS_RY);
-
-            red = UInt7.Clamped((leftStickY >> 8) & 0xFF);
-            yellow = UInt7.Clamped(rightStickX & 0xFF);
-            blue = UInt7.Clamped((rightStickX >> 8) & 0xFF);
-            orange = UInt7.Clamped(rightStickY & 0xFF);
-            green = UInt7.Clamped(leftStickY & 0xFF);
-            kick = UInt7.Clamped((rightStickY >> 8) & 0xFF);
+            ReadPackedVelocities(
+                stateEvent,
+                out red, out yellow, out blue,
+                out orange, out green, out kick
+            );
         }
     }
 }

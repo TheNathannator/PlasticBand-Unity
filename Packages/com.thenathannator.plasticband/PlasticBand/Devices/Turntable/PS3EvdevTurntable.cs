@@ -10,43 +10,46 @@ namespace PlasticBand.Devices
     [InputControlLayout(stateType = typeof(TranslatedTurntableState), displayName = "DJ Hero Turntable for PS3", hideInUI = true)]
     internal class PS3EvdevTurntable : EvdevTurntable<PS3EvdevTurntable>
     {
+        static PS3EvdevTurntable()
+        {
+            s_SouthButton = input_key_code_alt.BTN_A;
+            s_EastButton = input_key_code_alt.BTN_B;
+            s_WestButton = input_key_code_alt.BTN_Y;
+            s_NorthButton = input_key_code_alt.BTN_X;
+
+            s_LeftGreen = input_key_code.BTN_TRIGGER_HAPPY_1;
+            s_LeftRed = input_key_code.BTN_TRIGGER_HAPPY_2;
+            s_LeftBlue = input_key_code.BTN_TRIGGER_HAPPY_3;
+            s_RightGreen = input_key_code.BTN_TRIGGER_HAPPY_4;
+            s_RightRed = input_key_code.BTN_TRIGGER_HAPPY_5;
+            s_RightBlue = input_key_code.BTN_TRIGGER_HAPPY_6;
+
+            s_LeftVelocity = input_abs_code.ABS_X;
+            s_RightVelocity = input_abs_code.ABS_Y;
+            s_Crossfader = input_abs_code.ABS_RX;
+            s_EffectsDial = input_abs_code.ABS_RY;
+        }
+
         internal new static void Initialize()
         {
-            m_SouthButton = input_key_code_alt.BTN_A;
-            m_EastButton = input_key_code_alt.BTN_B;
-            m_WestButton = input_key_code_alt.BTN_Y;
-            m_NorthButton = input_key_code_alt.BTN_X;
-
-            m_LeftGreen = input_key_code.BTN_TRIGGER_HAPPY_1;
-            m_LeftRed = input_key_code.BTN_TRIGGER_HAPPY_2;
-            m_LeftBlue = input_key_code.BTN_TRIGGER_HAPPY_3;
-            m_RightGreen = input_key_code.BTN_TRIGGER_HAPPY_4;
-            m_RightRed = input_key_code.BTN_TRIGGER_HAPPY_5;
-            m_RightBlue = input_key_code.BTN_TRIGGER_HAPPY_6;
-
-            m_LeftVelocity = input_abs_code.ABS_X;
-            m_RightVelocity = input_abs_code.ABS_Y;
-            m_Crossfader = input_abs_code.ABS_RX;
-            m_EffectsDial = input_abs_code.ABS_RY;
-
             var mappings = new EvdevDeviceMapping()
                 .WithKey(input_key_code.BTN_START, "start")
                 .WithKey(input_key_code.BTN_SELECT, "select")
-                .WithKey(input_key_code_alt.BTN_A, "buttonSouth")
-                .WithKey(input_key_code_alt.BTN_B, "buttonEast")
-                .WithKey(input_key_code_alt.BTN_Y, "buttonWest")
-                .WithKey(input_key_code_alt.BTN_X, "buttonNorth")
+                .WithKey(s_SouthButton, "buttonSouth")
+                .WithKey(s_EastButton, "buttonEast")
+                .WithKey(s_WestButton, "buttonWest")
+                .WithKey(s_NorthButton, "buttonNorth")
                 .WithHat(0, "dpad")
-                .WithKey(input_key_code.BTN_TRIGGER_HAPPY_1, "leftTableGreen")
-                .WithKey(input_key_code.BTN_TRIGGER_HAPPY_2, "leftTableRed")
-                .WithKey(input_key_code.BTN_TRIGGER_HAPPY_3, "leftTableBlue")
-                .WithKey(input_key_code.BTN_TRIGGER_HAPPY_4, "rightTableGreen")
-                .WithKey(input_key_code.BTN_TRIGGER_HAPPY_5, "rightTableRed")
-                .WithKey(input_key_code.BTN_TRIGGER_HAPPY_6, "rightTableBlue")
-                .WithAbs(input_abs_code.ABS_X, "leftTableVelocity")
-                .WithAbs(input_abs_code.ABS_Y, "rightTableVelocity")
-                .WithAbs(input_abs_code.ABS_RX, "crossfader")
-                .WithAbs(input_abs_code.ABS_RY, "effectsDial");
+                .WithKey(s_LeftGreen, "leftTableGreen")
+                .WithKey(s_LeftRed, "leftTableRed")
+                .WithKey(s_LeftBlue, "leftTableBlue")
+                .WithKey(s_RightGreen, "rightTableGreen")
+                .WithKey(s_RightRed, "rightTableRed")
+                .WithKey(s_RightBlue, "rightTableBlue")
+                .WithAbs(s_LeftVelocity, "leftTableVelocity")
+                .WithAbs(s_RightVelocity, "rightTableVelocity")
+                .WithAbs(s_Crossfader, "crossfader")
+                .WithAbs(s_EffectsDial, "effectsDial");
 
             // Activision DJ Hero turntable for PS3
             EvdevLayoutFinder.RegisterStaticLayout<PS3EvdevTurntable>(
@@ -56,18 +59,26 @@ namespace PlasticBand.Devices
         }
 
         // 8-bit, centered on 0x80
-        protected override unsafe sbyte ReadLeftVelocity(StateEvent* stateEvent)
-            => (sbyte)(m_StateHandler.ReadAbs(stateEvent, m_LeftVelocity) - 0x80);
-
-        protected override unsafe sbyte ReadRightVelocity(StateEvent* stateEvent)
-            => (sbyte)(m_StateHandler.ReadAbs(stateEvent, m_RightVelocity) - 0x80);
+        protected override unsafe void ReadTableVelocity(
+            StateEvent* stateEvent,
+            out sbyte leftVelocity,
+            out sbyte rightVelocity
+        )
+        {
+            leftVelocity = (sbyte)(m_StateHandler.ReadAbs(stateEvent, s_LeftVelocity) - 0x80);
+            rightVelocity = (sbyte)(m_StateHandler.ReadAbs(stateEvent, s_RightVelocity) - 0x80);
+        }
 
         // 10-bit
         protected override unsafe sbyte ReadCrossfader(StateEvent* stateEvent)
-            => (sbyte)((m_StateHandler.ReadAbs(stateEvent, m_Crossfader) >> 2) - 0x80);
+        {
+            return (sbyte)((m_StateHandler.ReadAbs(stateEvent, s_Crossfader) >> 2) - 0x80);
+        }
 
         protected override unsafe ushort ReadEffectsDial(StateEvent* stateEvent)
-            => (ushort)(m_StateHandler.ReadAbs(stateEvent, m_EffectsDial) << 6);
+        {
+            return (ushort)(m_StateHandler.ReadAbs(stateEvent, s_EffectsDial) << 6);
+        }
     }
 }
 #endif

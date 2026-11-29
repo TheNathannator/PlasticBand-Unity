@@ -8,24 +8,27 @@ namespace PlasticBand.Devices
     [InputControlLayout(stateType = typeof(TranslatedFiveLaneState), displayName = "Guitar Hero Drumkit for PS3", hideInUI = true)]
     internal class PS3EvdevFiveLaneDrumkit : EvdevFiveLaneDrumkit<PS3EvdevFiveLaneDrumkit>
     {
+        static PS3EvdevFiveLaneDrumkit()
+        {
+            s_RedPad = input_key_code.BTN_EAST;
+            s_YellowCymbal = input_key_code.BTN_NORTH;
+            s_BluePad = input_key_code.BTN_WEST;
+            s_OrangeCymbal = input_key_code.BTN_TR;
+            s_GreenPad = input_key_code.BTN_SOUTH;
+            s_Kick = input_key_code.BTN_TL;
+        }
+
         internal new static void Initialize()
         {
-            m_RedPad = input_key_code_alt.BTN_B;
-            m_YellowCymbal = input_key_code_alt.BTN_X;
-            m_BluePad = input_key_code_alt.BTN_Y;
-            m_OrangeCymbal = input_key_code.BTN_TR;
-            m_GreenPad = input_key_code_alt.BTN_A;
-            m_Kick = input_key_code.BTN_TL;
-
             var mappings = new EvdevDeviceMapping()
                 .WithKey(input_key_code.BTN_START, "start")
                 .WithKey(input_key_code.BTN_SELECT, "select")
-                .WithKey(input_key_code_alt.BTN_B, "redPad")
-                .WithKey(input_key_code_alt.BTN_X, "yellowCymbal")
-                .WithKey(input_key_code_alt.BTN_Y, "bluePad")
-                .WithKey(input_key_code.BTN_TR, "orangeCymbal")
-                .WithKey(input_key_code_alt.BTN_A, "greenPad")
-                .WithKey(input_key_code.BTN_TL, "kick")
+                .WithKey(s_RedPad, "redPad")
+                .WithKey(s_YellowCymbal, "yellowCymbal")
+                .WithKey(s_BluePad, "bluePad")
+                .WithKey(s_OrangeCymbal, "orangeCymbal")
+                .WithKey(s_GreenPad, "greenPad")
+                .WithKey(s_Kick, "kick")
                 .WithHat(0, "dpad");
 
             // RedOctane Guitar Hero drumkit dongle for PS3

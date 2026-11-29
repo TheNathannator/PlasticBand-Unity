@@ -10,33 +10,38 @@ namespace PlasticBand.Devices
     [InputControlLayout(stateType = typeof(TranslatedSixFretState), displayName = "Santroller V2 Guitar Hero Live Guitar", hideInUI = true)]
     internal class SantrollerV2EvdevSixFretGuitar : EvdevSixFretGuitar<SantrollerV2EvdevSixFretGuitar>
     {
+        static SantrollerV2EvdevSixFretGuitar()
+        {
+            s_Select = input_key_code.BTN_SELECT;
+
+            s_Black1 = input_key_code_alt.BTN_A;
+            s_Black2 = input_key_code_alt.BTN_B;
+            s_Black3 = input_key_code_alt.BTN_Y;
+            s_White1 = input_key_code_alt.BTN_X;
+            s_White2 = input_key_code.BTN_TL;
+            s_White3 = input_key_code.BTN_TR;
+
+            s_Ghtv = input_key_code.BTN_THUMB_L;
+
+            s_Whammy = input_abs_code.ABS_RY;
+            s_Tilt = input_abs_code.ABS_RX;
+        }
+
         internal new static void Initialize()
         {
-            m_Black1 = input_key_code_alt.BTN_A;
-            m_Black2 = input_key_code_alt.BTN_B;
-            m_Black3 = input_key_code_alt.BTN_Y;
-            m_White1 = input_key_code_alt.BTN_X;
-            m_White2 = input_key_code.BTN_TL;
-            m_White3 = input_key_code.BTN_TR;
-            m_Ghtv = input_key_code.BTN_THUMB_L;
-            m_Select = input_key_code.BTN_SELECT;
-
-            m_Whammy = input_abs_code.ABS_RY;
-            m_Tilt = input_abs_code.ABS_RX;
-
             var mappings = new EvdevDeviceMapping()
                 .WithKey(input_key_code.BTN_START, "start")
-                .WithKey(input_key_code.BTN_SELECT, "select")
-                .WithKey(input_key_code_alt.BTN_A, "black1")
-                .WithKey(input_key_code_alt.BTN_B, "black2")
-                .WithKey(input_key_code_alt.BTN_Y, "black3")
-                .WithKey(input_key_code_alt.BTN_X, "white1")
-                .WithKey(input_key_code.BTN_TL, "white2")
-                .WithKey(input_key_code.BTN_TR, "white3")
-                .WithKey(input_key_code.BTN_THUMB_L, "ghtvButton")
+                .WithKey(s_Select, "select")
+                .WithKey(s_Black1, "black1")
+                .WithKey(s_Black2, "black2")
+                .WithKey(s_Black3, "black3")
+                .WithKey(s_White1, "white1")
+                .WithKey(s_White2, "white2")
+                .WithKey(s_White3, "white3")
+                .WithKey(s_Ghtv, "ghtvButton")
                 .WithHat(0, "dpad")
-                .WithAbs(input_abs_code.ABS_RY, "whammy", EvdevAxisOption.Unsigned | EvdevAxisOption.Inverted)
-                .WithAbs(input_abs_code.ABS_RX, "tilt");
+                .WithAbs(s_Whammy, "whammy")
+                .WithAbs(s_Tilt, "tilt");
 
             EvdevLayoutFinder.RegisterStaticLayout<SantrollerV2EvdevSixFretGuitar>(
                 mappings,
@@ -45,10 +50,16 @@ namespace PlasticBand.Devices
         }
 
         protected override unsafe byte ReadWhammy(StateEvent* stateEvent)
-            => XInputDefinitions.GetAxisUnsignedY((short)m_StateHandler.ReadAbs(stateEvent, m_Whammy));
+        {
+            short rawValue = (short)m_StateHandler.ReadAbs(stateEvent, s_Whammy);
+            return XInputDefinitions.GetAxisUnsignedY(rawValue);
+        }
 
         protected override unsafe sbyte ReadTilt(StateEvent* stateEvent)
-            => XInputDefinitions.GetAxisX((short)m_StateHandler.ReadAbs(stateEvent, m_Tilt));
+        {
+            short rawValue = (short)m_StateHandler.ReadAbs(stateEvent, s_Tilt);
+            return XInputDefinitions.GetAxisX(rawValue);
+        }
     }
 }
 #endif

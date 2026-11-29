@@ -12,31 +12,36 @@ namespace PlasticBand.Devices
         private byte m_LastWhammy;
         private int m_LastPickupSwitch;
 
+        static PS3EvdevRockBandGuitar()
+        {
+            s_GreenFret = input_key_code.BTN_SOUTH;
+            s_RedFret = input_key_code.BTN_EAST;
+            s_YellowFret = input_key_code.BTN_NORTH;
+            s_BlueFret = input_key_code.BTN_WEST;
+            s_OrangeFret = input_key_code.BTN_TL;
+            s_SoloFlag = input_key_code.BTN_TL_2;
+
+            s_TiltKey = input_key_code.BTN_TR;
+
+            s_Whammy = input_abs_code.ABS_Z;
+            s_PickupSwitch = input_abs_code.ABS_RZ;
+        }
+
         internal new static void Initialize()
         {
-            m_GreenFret = input_key_code_alt.BTN_A;
-            m_RedFret = input_key_code_alt.BTN_B;
-            m_YellowFret = input_key_code_alt.BTN_X;
-            m_BlueFret = input_key_code_alt.BTN_Y;
-            m_OrangeFret = input_key_code.BTN_TL;
-            m_Solo = input_key_code.BTN_TL_2;
-
-            m_Whammy = input_abs_code.ABS_Z;
-            m_PickupSwitch = input_abs_code.ABS_RZ;
-
             var mappings = new EvdevDeviceMapping()
                 .WithKey(input_key_code.BTN_START, "start")
                 .WithKey(input_key_code.BTN_SELECT, "select")
-                .WithKey(input_key_code_alt.BTN_A, "greenFret")
-                .WithKey(input_key_code_alt.BTN_B, "redFret")
-                .WithKey(input_key_code_alt.BTN_X, "yellowFret")
-                .WithKey(input_key_code_alt.BTN_Y, "blueFret")
-                .WithKey(input_key_code.BTN_TL, "orangeFret")
-                .WithKey(input_key_code.BTN_TR, "tilt")
-                .WithKey(input_key_code.BTN_TL_2, "solo")
+                .WithKey(s_GreenFret, "greenFret")
+                .WithKey(s_RedFret, "redFret")
+                .WithKey(s_YellowFret, "yellowFret")
+                .WithKey(s_BlueFret, "blueFret")
+                .WithKey(s_OrangeFret, "orangeFret")
+                .WithKey(s_SoloFlag, "solo")
                 .WithHat(0, "dpad")
-                .WithAbs(input_abs_code.ABS_Z, "whammy", EvdevAxisOption.Unsigned)
-                .WithAbs(input_abs_code.ABS_RZ, "pickupSwitch", EvdevAxisOption.Unsigned);
+                .WithKey(s_TiltKey, "tilt")
+                .WithAbs(s_Whammy, "whammy")
+                .WithAbs(s_PickupSwitch, "pickupSwitch");
 
             // Harmonix Rock Band guitar for PS3
             EvdevLayoutFinder.RegisterStaticLayout<PS3EvdevRockBandGuitar>(
@@ -48,18 +53,19 @@ namespace PlasticBand.Devices
         // Whammy and pickup switch have a null value (0x80), which reads as the last non-null value
         protected override unsafe byte ReadWhammy(StateEvent* stateEvent)
         {
-            byte whammy = (byte)m_StateHandler.ReadAbs(stateEvent, m_Whammy);
+            byte whammy = (byte)m_StateHandler.ReadAbs(stateEvent, s_Whammy);
             if (whammy != RockBandGuitarState.kNullValue)
                 m_LastWhammy = whammy;
             return m_LastWhammy;
         }
 
         protected override unsafe sbyte ReadTilt(StateEvent* stateEvent)
-            => m_StateHandler.ReadKey(stateEvent, input_key_code.BTN_TR) ? sbyte.MaxValue : (sbyte)0;
+            => ReadTiltKey(stateEvent);
 
         protected override unsafe int ReadPickupSwitch(StateEvent* stateEvent)
         {
-            int pickupSwitch = RockBandGuitarState.GetPickupSwitchNotch_NullState((byte)m_StateHandler.ReadAbs(stateEvent, m_PickupSwitch));
+            byte rawValue = (byte)m_StateHandler.ReadAbs(stateEvent, s_PickupSwitch);
+            int pickupSwitch = RockBandGuitarState.GetPickupSwitchNotch_NullState(rawValue);
             if (pickupSwitch >= 0)
                 m_LastPickupSwitch = pickupSwitch;
             return m_LastPickupSwitch;

@@ -13,14 +13,32 @@ namespace PlasticBand.Devices
         IStateTranslator<TranslatedFourLaneState>
         where TSelf : EvdevFourLaneDrumkit<TSelf>
     {
-        protected static input_key_code m_Red;
-        protected static input_key_code m_Yellow;
-        protected static input_key_code m_Blue;
-        protected static input_key_code m_Green;
-        protected static input_key_code m_PadFlag;
-        protected static input_key_code m_CymbalFlag;
-        protected static input_key_code m_Kick1;
-        protected static input_key_code m_Kick2;
+        protected static input_key_code s_South;
+        protected static input_key_code s_East;
+        protected static input_key_code s_West;
+        protected static input_key_code s_North;
+
+        protected static input_key_code s_Red;
+        protected static input_key_code s_Yellow;
+        protected static input_key_code s_Blue;
+        protected static input_key_code s_Green;
+        protected static input_key_code s_YellowCymbal;
+        protected static input_key_code s_BlueCymbal;
+        protected static input_key_code s_GreenCymbal;
+
+        protected static input_key_code s_PadFlag;
+        protected static input_key_code s_CymbalFlag;
+
+        protected static input_key_code s_Kick1;
+        protected static input_key_code s_Kick2;
+
+        protected static input_abs_code s_RedVelocity;
+        protected static input_abs_code s_YellowVelocity;
+        protected static input_abs_code s_BlueVelocity;
+        protected static input_abs_code s_GreenVelocity;
+        protected static input_abs_code s_YellowCymbalVelocity;
+        protected static input_abs_code s_BlueCymbalVelocity;
+        protected static input_abs_code s_GreenCymbalVelocity;
 
         protected EvdevStateHandler m_StateHandler;
 
@@ -45,27 +63,27 @@ namespace PlasticBand.Devices
 
         public unsafe TranslatedFourLaneState TranslateStateEvent(StateEvent* stateEvent)
         {
-            bool red = m_StateHandler.ReadKey(stateEvent, m_Red);
-            bool yellow = m_StateHandler.ReadKey(stateEvent, m_Yellow);
-            bool blue = m_StateHandler.ReadKey(stateEvent, m_Blue);
-            bool green = m_StateHandler.ReadKey(stateEvent, m_Green);
+            bool south = m_StateHandler.ReadKey(stateEvent, s_South);
+            bool east = m_StateHandler.ReadKey(stateEvent, s_East);
+            bool west = m_StateHandler.ReadKey(stateEvent, s_West);
+            bool north = m_StateHandler.ReadKey(stateEvent, s_North);
 
             var hat = m_StateHandler.ReadHat(stateEvent, 0);
             bool dpadUp = (hat & EvdevHatValue.Up) != 0;
             bool dpadDown = (hat & EvdevHatValue.Down) != 0;
 
-            var pads = ReadPads(stateEvent, red, yellow, blue, green, dpadUp, dpadDown);
+            var pads = ReadPads(stateEvent);
 
             var buttons = TranslatedFourLaneButtonMask.None;
 
             // Face buttons; these are ignored if the corresponding pad/cymbal is also active
-            if ((pads & (FourLanePad.GreenPad | FourLanePad.GreenCymbal)) == 0 && green)
+            if ((pads & (FourLanePad.GreenPad | FourLanePad.GreenCymbal)) == 0 && south)
                 buttons |= TranslatedFourLaneButtonMask.South;
-            if ((pads & FourLanePad.RedPad) == 0 && red)
+            if ((pads & FourLanePad.RedPad) == 0 && east)
                 buttons |= TranslatedFourLaneButtonMask.East;
-            if ((pads & (FourLanePad.BluePad | FourLanePad.BlueCymbal)) == 0 && blue)
+            if ((pads & (FourLanePad.BluePad | FourLanePad.BlueCymbal)) == 0 && west)
                 buttons |= TranslatedFourLaneButtonMask.West;
-            if ((pads & (FourLanePad.YellowPad | FourLanePad.YellowCymbal)) == 0 && yellow)
+            if ((pads & (FourLanePad.YellowPad | FourLanePad.YellowCymbal)) == 0 && north)
                 buttons |= TranslatedFourLaneButtonMask.North;
 
             // D-pad
@@ -84,8 +102,8 @@ namespace PlasticBand.Devices
             if (m_StateHandler.ReadKey(stateEvent, input_key_code.BTN_MODE)) buttons |= TranslatedFourLaneButtonMask.System;
 
             // Kicks
-            if (m_StateHandler.ReadKey(stateEvent, m_Kick1)) buttons |= TranslatedFourLaneButtonMask.Kick1;
-            if (m_StateHandler.ReadKey(stateEvent, m_Kick2)) buttons |= TranslatedFourLaneButtonMask.Kick2;
+            if (m_StateHandler.ReadKey(stateEvent, s_Kick1)) buttons |= TranslatedFourLaneButtonMask.Kick1;
+            if (m_StateHandler.ReadKey(stateEvent, s_Kick2)) buttons |= TranslatedFourLaneButtonMask.Kick2;
 
             var translated = new TranslatedFourLaneState()
             {
@@ -95,67 +113,115 @@ namespace PlasticBand.Devices
             return translated;
         }
 
-        protected virtual unsafe FourLanePad ReadPads(StateEvent* stateEvent,
-            bool red, bool yellow, bool blue, bool green, bool dpadUp, bool dpadDown)
+        protected abstract unsafe FourLanePad ReadPads(StateEvent* stateEvent);
+
+        protected virtual unsafe void ReadVelocities(
+            StateEvent* stateEvent,
+            FourLanePad pads,
+            ref TranslatedFourLaneState translated
+        )
         {
-            bool pad = m_StateHandler.ReadKey(stateEvent, m_PadFlag);
-            bool cymbal = m_StateHandler.ReadKey(stateEvent, m_CymbalFlag);
+            translated.redPad = byte.MaxValue;
+            translated.yellowPad = byte.MaxValue;
+            translated.bluePad = byte.MaxValue;
+            translated.greenPad = byte.MaxValue;
+            translated.yellowCymbal = byte.MaxValue;
+            translated.blueCymbal = byte.MaxValue;
+            translated.greenCymbal = byte.MaxValue;
+        }
+
+        protected unsafe FourLanePad ReadPads_Flags(StateEvent* stateEvent)
+        {
+            bool redFlag = m_StateHandler.ReadKey(stateEvent, s_Red);
+            bool yellowFlag = m_StateHandler.ReadKey(stateEvent, s_Yellow);
+            bool blueFlag = m_StateHandler.ReadKey(stateEvent, s_Blue);
+            bool greenFlag = m_StateHandler.ReadKey(stateEvent, s_Green);
+
+            var hat = m_StateHandler.ReadHat(stateEvent, 0);
+            bool dpadUp = (hat & EvdevHatValue.Up) != 0;
+            bool dpadDown = (hat & EvdevHatValue.Down) != 0;
+
+            bool padFlag = m_StateHandler.ReadKey(stateEvent, s_PadFlag);
+            bool cymbalFlag = m_StateHandler.ReadKey(stateEvent, s_CymbalFlag);
 
             return TranslatingFourLaneDrumkit.TranslatePadFlags(
-                red, yellow, blue, green,
-                pad, cymbal, dpadUp, dpadDown,
+                redFlag, yellowFlag, blueFlag, greenFlag,
+                padFlag, cymbalFlag, dpadUp, dpadDown,
                 ref m_HasFlags
             );
         }
 
-        protected virtual unsafe void ReadVelocities(StateEvent* stateEvent, FourLanePad pads, ref TranslatedFourLaneState translated)
+        protected unsafe FourLanePad ReadPads_Individual(StateEvent* stateEvent)
         {
-            byte redPad = ReadRedVelocity(stateEvent);
-            byte yellowPad = ReadYellowVelocity(stateEvent);
-            byte bluePad = ReadBlueVelocity(stateEvent);
-            byte greenPad = ReadGreenVelocity(stateEvent);
-            byte yellowCymbal = yellowPad;
-            byte blueCymbal = bluePad;
-            byte greenCymbal = greenPad;
+            var pads = FourLanePad.None;
+            if (m_StateHandler.ReadKey(stateEvent, s_Red)) pads |= FourLanePad.RedPad;
+            if (m_StateHandler.ReadKey(stateEvent, s_Yellow)) pads |= FourLanePad.YellowPad;
+            if (m_StateHandler.ReadKey(stateEvent, s_Blue)) pads |= FourLanePad.BluePad;
+            if (m_StateHandler.ReadKey(stateEvent, s_Green)) pads |= FourLanePad.GreenPad;
+            if (m_StateHandler.ReadKey(stateEvent, s_YellowCymbal)) pads |= FourLanePad.YellowCymbal;
+            if (m_StateHandler.ReadKey(stateEvent, s_BlueCymbal)) pads |= FourLanePad.BlueCymbal;
+            if (m_StateHandler.ReadKey(stateEvent, s_GreenCymbal)) pads |= FourLanePad.GreenCymbal;
+            return pads;
+        }
+
+        protected unsafe void ReadVelocity_Shared(
+            StateEvent* stateEvent,
+            FourLanePad pads,
+            ref TranslatedFourLaneState translated
+        )
+        {
+            byte GetVelocity_Positive(short velocity)
+            {
+                return (byte)(255 - (byte)(velocity >> 7));
+            }
+
+            byte GetVelocity_Negative(short velocity)
+            {
+                return (byte)(255 - (byte)((~velocity) >> 7));
+            }
 
             // Pad+cymbal hits of the same color will put the cymbal hit's velocity onto the red velocity axis
-            FixCymbalVelocity(pads, FourLanePad.YellowPad | FourLanePad.YellowCymbal, ref redPad, ref yellowCymbal);
-            FixCymbalVelocity(pads, FourLanePad.BluePad | FourLanePad.BlueCymbal, ref redPad, ref blueCymbal);
-            FixCymbalVelocity(pads, FourLanePad.GreenPad | FourLanePad.GreenCymbal, ref redPad, ref greenCymbal);
-
-            translated.redPad = (pads & FourLanePad.RedPad) != 0 ? Math.Max(redPad, (byte)1) : (byte)0;
-            translated.yellowPad = (pads & FourLanePad.YellowPad) != 0 ? Math.Max(yellowPad, (byte)1) : (byte)0;
-            translated.bluePad = (pads & FourLanePad.BluePad) != 0 ? Math.Max(bluePad, (byte)1) : (byte)0;
-            translated.greenPad = (pads & FourLanePad.GreenPad) != 0 ? Math.Max(greenPad, (byte)1) : (byte)0;
-
-            translated.yellowCymbal = (pads & FourLanePad.YellowCymbal) != 0 ? Math.Max(yellowCymbal, (byte)1) : (byte)0;
-            translated.blueCymbal = (pads & FourLanePad.BlueCymbal) != 0 ? Math.Max(blueCymbal, (byte)1) : (byte)0;
-            translated.greenCymbal = (pads & FourLanePad.GreenCymbal) != 0 ? Math.Max(greenCymbal, (byte)1) : (byte)0;
-        }
-
-        private static void FixCymbalVelocity(FourLanePad pads, FourLanePad colorPads, ref byte redVelocity, ref byte cymbalVelocity)
-        {
-            if ((pads & colorPads) == colorPads)
+            void FixCymbalVelocity(FourLanePad readPads, FourLanePad colorPads, ref byte redVelocity, ref byte cymbalVelocity)
             {
-                cymbalVelocity = redVelocity;
-                redVelocity = 0;
+                if ((readPads & colorPads) == colorPads)
+                {
+                    cymbalVelocity = redVelocity;
+                    redVelocity = 0;
+                }
             }
+
+            byte redVel = GetVelocity_Positive((short)m_StateHandler.ReadAbs(stateEvent, s_RedVelocity));
+            byte yellowVel = GetVelocity_Negative((short)m_StateHandler.ReadAbs(stateEvent, s_YellowVelocity));
+            byte blueVel = GetVelocity_Positive((short)m_StateHandler.ReadAbs(stateEvent, s_BlueVelocity));
+            byte greenVel = GetVelocity_Negative((short)m_StateHandler.ReadAbs(stateEvent, s_GreenVelocity));
+
+            FixCymbalVelocity(pads, FourLanePad.YellowPad | FourLanePad.YellowCymbal, ref redVel, ref yellowVel);
+            FixCymbalVelocity(pads, FourLanePad.BluePad | FourLanePad.BlueCymbal, ref redVel, ref blueVel);
+            FixCymbalVelocity(pads, FourLanePad.GreenPad | FourLanePad.GreenCymbal, ref redVel, ref greenVel);
+
+            translated.redPad = (pads & FourLanePad.RedPad) != 0 ? Math.Max(redVel, (byte)1) : (byte)0;
+            translated.yellowPad = (pads & FourLanePad.YellowPad) != 0 ? Math.Max(yellowVel, (byte)1) : (byte)0;
+            translated.bluePad = (pads & FourLanePad.BluePad) != 0 ? Math.Max(blueVel, (byte)1) : (byte)0;
+            translated.greenPad = (pads & FourLanePad.GreenPad) != 0 ? Math.Max(greenVel, (byte)1) : (byte)0;
+
+            translated.yellowCymbal = (pads & FourLanePad.YellowCymbal) != 0 ? Math.Max(yellowVel, (byte)1) : (byte)0;
+            translated.blueCymbal = (pads & FourLanePad.BlueCymbal) != 0 ? Math.Max(blueVel, (byte)1) : (byte)0;
+            translated.greenCymbal = (pads & FourLanePad.GreenCymbal) != 0 ? Math.Max(greenVel, (byte)1) : (byte)0;
         }
 
-        protected virtual unsafe byte ReadRedVelocity(StateEvent* stateEvent) => byte.MaxValue;
-        protected virtual unsafe byte ReadYellowVelocity(StateEvent* stateEvent) => byte.MaxValue;
-        protected virtual unsafe byte ReadBlueVelocity(StateEvent* stateEvent) => byte.MaxValue;
-        protected virtual unsafe byte ReadGreenVelocity(StateEvent* stateEvent) => byte.MaxValue;
-
-        protected static byte GetVelocity_Positive(short velocity)
-            => (byte)(255 - (byte)(velocity >> 7));
-
-        protected static byte GetVelocity_Negative(short velocity)
+        protected unsafe void ReadVelocity_Individual(
+            StateEvent* stateEvent,
+            FourLanePad _pads,
+            ref TranslatedFourLaneState translated
+        )
         {
-            if (velocity == 0)
-                return 255;
-
-            return (byte)(255 - (byte)((~velocity) >> 7));
+            translated.redPad = (byte)m_StateHandler.ReadAbs(stateEvent, input_abs_code.ABS_Y);
+            translated.yellowPad = (byte)m_StateHandler.ReadAbs(stateEvent, input_abs_code.ABS_RX);
+            translated.bluePad = (byte)m_StateHandler.ReadAbs(stateEvent, input_abs_code.ABS_RY);
+            translated.greenPad = (byte)m_StateHandler.ReadAbs(stateEvent, input_abs_code.ABS_X);
+            translated.yellowCymbal = (byte)m_StateHandler.ReadAbs(stateEvent, input_abs_code.ABS_RZ);
+            translated.blueCymbal = (byte)m_StateHandler.ReadAbs(stateEvent, input_abs_code.ABS_THROTTLE);
+            translated.greenCymbal = (byte)m_StateHandler.ReadAbs(stateEvent, input_abs_code.ABS_Z);
         }
     }
 }

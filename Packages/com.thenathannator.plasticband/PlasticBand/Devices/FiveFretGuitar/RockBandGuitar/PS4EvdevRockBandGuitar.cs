@@ -9,30 +9,35 @@ namespace PlasticBand.Devices
     [InputControlLayout(stateType = typeof(TranslatedRockBandGuitarState), displayName = "Rock Band Guitar for PS4", hideInUI = true)]
     internal class PS4EvdevRockBandGuitar : EvdevRockBandGuitar<PS4EvdevRockBandGuitar>
     {
+        static PS4EvdevRockBandGuitar()
+        {
+            s_GreenFret = input_key_code.BTN_SOUTH;
+            s_RedFret = input_key_code.BTN_EAST;
+            s_YellowFret = input_key_code.BTN_NORTH;
+            s_BlueFret = input_key_code.BTN_WEST;
+            s_OrangeFret = input_key_code.BTN_TL;
+            s_SoloFlag = input_key_code.BTN_THUMB_L;
+
+            s_TiltAbs = input_abs_code.ABS_RZ;
+
+            s_Whammy = input_abs_code.ABS_Z;
+            s_PickupSwitch = default;
+        }
+
         internal new static void Initialize()
         {
-            m_GreenFret = input_key_code_alt.BTN_A;
-            m_RedFret = input_key_code_alt.BTN_B;
-            m_YellowFret = input_key_code_alt.BTN_X;
-            m_BlueFret = input_key_code_alt.BTN_Y;
-            m_OrangeFret = input_key_code.BTN_TL;
-            m_Solo = input_key_code.BTN_THUMB_L;
-
-            m_Whammy = input_abs_code.ABS_Z;
-            m_Tilt = input_abs_code.ABS_RZ;
-
             var mappings = new EvdevDeviceMapping()
                 .WithKey(input_key_code.BTN_START, "start")
                 .WithKey(input_key_code.BTN_SELECT, "select")
-                .WithKey(input_key_code_alt.BTN_A, "greenFret")
-                .WithKey(input_key_code_alt.BTN_B, "redFret")
-                .WithKey(input_key_code_alt.BTN_X, "yellowFret")
-                .WithKey(input_key_code_alt.BTN_Y, "blueFret")
-                .WithKey(input_key_code.BTN_TL, "orangeFret")
-                .WithKey(input_key_code.BTN_THUMB_L, "solo")
+                .WithKey(s_GreenFret, "greenFret")
+                .WithKey(s_RedFret, "redFret")
+                .WithKey(s_YellowFret, "yellowFret")
+                .WithKey(s_BlueFret, "blueFret")
+                .WithKey(s_OrangeFret, "orangeFret")
+                .WithKey(s_SoloFlag, "solo")
                 .WithHat(0, "dpad")
-                .WithAbs(input_abs_code.ABS_Z, "whammy", EvdevAxisOption.Unsigned)
-                .WithAbs(input_abs_code.ABS_RZ, "tilt", EvdevAxisOption.Unsigned);
+                .WithAbs(s_TiltAbs, "tilt")
+                .WithAbs(s_Whammy, "whammy");
 
             // PDP Riffmaster for PS4
             EvdevLayoutFinder.RegisterStaticLayout<PS4EvdevRockBandGuitar>(
@@ -67,10 +72,10 @@ namespace PlasticBand.Devices
         // frets or the pickup. solo is done flag-style for now until the driver exposes those inputs
 
         protected override unsafe byte ReadWhammy(StateEvent* stateEvent)
-            => (byte)m_StateHandler.ReadAbs(stateEvent, m_Whammy);
+            => (byte)m_StateHandler.ReadAbs(stateEvent, s_Whammy);
 
         protected override unsafe sbyte ReadTilt(StateEvent* stateEvent)
-            => (sbyte)((byte)m_StateHandler.ReadAbs(stateEvent, m_Tilt) >> 1);
+            => (sbyte)((byte)m_StateHandler.ReadAbs(stateEvent, s_TiltAbs) >> 1);
 
         protected override unsafe int ReadPickupSwitch(StateEvent* stateEvent) => 0;
     }

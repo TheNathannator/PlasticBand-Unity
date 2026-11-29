@@ -10,28 +10,38 @@ namespace PlasticBand.Devices
     [InputControlLayout(stateType = typeof(TranslatedFiveLaneState), displayName = "Guitar Hero Drumkit for Xbox 360", hideInUI = true)]
     internal class XpadEvdevFiveLaneDrumkit : EvdevFiveLaneDrumkit<XpadEvdevFiveLaneDrumkit>
     {
+        static XpadEvdevFiveLaneDrumkit()
+        {
+            s_RedPad = input_key_code_alt.BTN_B;
+            s_YellowCymbal = input_key_code_alt.BTN_Y;
+            s_BluePad = input_key_code_alt.BTN_X;
+            s_OrangeCymbal = input_key_code.BTN_TR;
+            s_GreenPad = input_key_code_alt.BTN_A;
+            s_Kick = input_key_code.BTN_TL;
+
+            s_PackedVelocity_GreenRed = input_abs_code.ABS_Y;
+            s_Packed_YellowBlue = input_abs_code.ABS_RX;
+            s_Packed_OrangeKick = input_abs_code.ABS_RY;
+
+            s_PackedVelocity_GreenRed_Options = EvdevAxisOption.Inverted;
+            s_Packed_OrangeKick_Options = EvdevAxisOption.Inverted;
+        }
+
         internal new static void Initialize()
         {
-            m_RedPad = input_key_code_alt.BTN_B;
-            m_YellowCymbal = input_key_code_alt.BTN_Y;
-            m_BluePad = input_key_code_alt.BTN_X;
-            m_OrangeCymbal = input_key_code.BTN_TR;
-            m_GreenPad = input_key_code_alt.BTN_A;
-            m_Kick = input_key_code.BTN_TL;
-
             var xpadMappings = new EvdevDeviceMapping()
                 .WithKey(input_key_code.BTN_START, "start")
                 .WithKey(input_key_code.BTN_SELECT, "select")
-                .WithKey(input_key_code_alt.BTN_B, "redPad")
-                .WithKey(input_key_code_alt.BTN_Y, "yellowCymbal")
-                .WithKey(input_key_code_alt.BTN_X, "bluePad")
-                .WithKey(input_key_code.BTN_TR, "orangeCymbal")
-                .WithKey(input_key_code_alt.BTN_A, "greenPad")
-                .WithKey(input_key_code.BTN_TL, "kick")
+                .WithKey(s_RedPad, "redPad")
+                .WithKey(s_YellowCymbal, "yellowCymbal")
+                .WithKey(s_BluePad, "bluePad")
+                .WithKey(s_OrangeCymbal, "orangeCymbal")
+                .WithKey(s_GreenPad, "greenPad")
+                .WithKey(s_Kick, "kick")
                 .WithHat(0, "dpad")
-                .WithAbs(input_abs_code.ABS_Y, "velocity1")
-                .WithAbs(input_abs_code.ABS_RX, "velocity2")
-                .WithAbs(input_abs_code.ABS_RY, "velocity3");
+                .WithAbs(s_PackedVelocity_GreenRed, "velocityGR")
+                .WithAbs(s_Packed_YellowBlue, "velocityYB")
+                .WithAbs(s_Packed_OrangeKick, "velocityOK");
 
             // RedOctane Guitar Hero 5, Band Hero, and Warriors of Rock Drumkit for Xbox 360
             EvdevLayoutFinder.RegisterStaticLayout<XpadEvdevFiveLaneDrumkit>(
@@ -55,17 +65,11 @@ namespace PlasticBand.Devices
             out UInt7 orange, out UInt7 green, out UInt7 kick
         )
         {
-            // Velocities are packed two at a time into the stick axes
-            int leftStickY = ~m_StateHandler.ReadAbs(stateEvent, input_abs_code.ABS_Y);
-            int rightStickX = m_StateHandler.ReadAbs(stateEvent, input_abs_code.ABS_RX);
-            int rightStickY = ~m_StateHandler.ReadAbs(stateEvent, input_abs_code.ABS_RY);
-
-            red = UInt7.Clamped((leftStickY >> 8) & 0xFF);
-            yellow = UInt7.Clamped(rightStickX & 0xFF);
-            blue = UInt7.Clamped((rightStickX >> 8) & 0xFF);
-            orange = UInt7.Clamped(rightStickY & 0xFF);
-            green = UInt7.Clamped(leftStickY & 0xFF);
-            kick = UInt7.Clamped((rightStickY >> 8) & 0xFF);
+            ReadPackedVelocities(
+                stateEvent,
+                out red, out yellow, out blue,
+                out orange, out green, out kick
+            );
         }
     }
 }

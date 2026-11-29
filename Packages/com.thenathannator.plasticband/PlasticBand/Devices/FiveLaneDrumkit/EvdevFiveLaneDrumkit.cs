@@ -12,12 +12,27 @@ namespace PlasticBand.Devices
         IStateTranslator<TranslatedFiveLaneState>
         where TSelf : EvdevFiveLaneDrumkit<TSelf>
     {
-        protected static input_key_code m_RedPad;
-        protected static input_key_code m_YellowCymbal;
-        protected static input_key_code m_BluePad;
-        protected static input_key_code m_OrangeCymbal;
-        protected static input_key_code m_GreenPad;
-        protected static input_key_code m_Kick;
+        protected static input_key_code s_RedPad;
+        protected static input_key_code s_YellowCymbal;
+        protected static input_key_code s_BluePad;
+        protected static input_key_code s_OrangeCymbal;
+        protected static input_key_code s_GreenPad;
+        protected static input_key_code s_Kick;
+
+        protected static input_abs_code s_RedPadVelocity;
+        protected static input_abs_code s_YellowCymbalVelocity;
+        protected static input_abs_code s_BluePadVelocity;
+        protected static input_abs_code s_OrangeCymbalVelocity;
+        protected static input_abs_code s_GreenPadVelocity;
+        protected static input_abs_code s_KickVelocity;
+
+        protected static input_abs_code s_PackedVelocity_GreenRed;
+        protected static input_abs_code s_Packed_YellowBlue;
+        protected static input_abs_code s_Packed_OrangeKick;
+
+        protected static EvdevAxisOption s_PackedVelocity_GreenRed_Options;
+        protected static EvdevAxisOption s_Packed_YellowBlue_Options;
+        protected static EvdevAxisOption s_Packed_OrangeKick_Options;
 
         protected EvdevStateHandler m_StateHandler;
 
@@ -87,12 +102,12 @@ namespace PlasticBand.Devices
         protected virtual unsafe FiveLanePad ReadHits(StateEvent* stateEvent)
         {
             var hits = FiveLanePad.None;
-            if (m_StateHandler.ReadKey(stateEvent, m_RedPad)) hits |= FiveLanePad.Red;
-            if (m_StateHandler.ReadKey(stateEvent, m_YellowCymbal)) hits |= FiveLanePad.Yellow;
-            if (m_StateHandler.ReadKey(stateEvent, m_BluePad)) hits |= FiveLanePad.Blue;
-            if (m_StateHandler.ReadKey(stateEvent, m_OrangeCymbal)) hits |= FiveLanePad.Orange;
-            if (m_StateHandler.ReadKey(stateEvent, m_GreenPad)) hits |= FiveLanePad.Green;
-            if (m_StateHandler.ReadKey(stateEvent, m_Kick)) hits |= FiveLanePad.Kick;
+            if (m_StateHandler.ReadKey(stateEvent, s_RedPad)) hits |= FiveLanePad.Red;
+            if (m_StateHandler.ReadKey(stateEvent, s_YellowCymbal)) hits |= FiveLanePad.Yellow;
+            if (m_StateHandler.ReadKey(stateEvent, s_BluePad)) hits |= FiveLanePad.Blue;
+            if (m_StateHandler.ReadKey(stateEvent, s_OrangeCymbal)) hits |= FiveLanePad.Orange;
+            if (m_StateHandler.ReadKey(stateEvent, s_GreenPad)) hits |= FiveLanePad.Green;
+            if (m_StateHandler.ReadKey(stateEvent, s_Kick)) hits |= FiveLanePad.Kick;
             return hits;
         }
 
@@ -104,6 +119,42 @@ namespace PlasticBand.Devices
         )
         {
             red = yellow = blue = orange = green = kick = UInt7.MaxValue;
+        }
+
+        protected unsafe void ReadIndividualVelocities(
+            StateEvent* stateEvent,
+            out UInt7 red, out UInt7 yellow, out UInt7 blue,
+            out UInt7 orange, out UInt7 green, out UInt7 kick
+        )
+        {
+            red = UInt7.Clamped(m_StateHandler.ReadAbs(stateEvent, s_RedPadVelocity));
+            yellow = UInt7.Clamped(m_StateHandler.ReadAbs(stateEvent, s_YellowCymbalVelocity));
+            blue = UInt7.Clamped(m_StateHandler.ReadAbs(stateEvent, s_BluePadVelocity));
+            orange = UInt7.Clamped(m_StateHandler.ReadAbs(stateEvent, s_OrangeCymbalVelocity));
+            green = UInt7.Clamped(m_StateHandler.ReadAbs(stateEvent, s_GreenPadVelocity));
+            kick = UInt7.Clamped(m_StateHandler.ReadAbs(stateEvent, s_KickVelocity));
+        }
+
+        protected unsafe void ReadPackedVelocities(
+            StateEvent* stateEvent,
+            out UInt7 red, out UInt7 yellow, out UInt7 blue,
+            out UInt7 orange, out UInt7 green, out UInt7 kick
+        )
+        {
+            int greenRed = m_StateHandler.ReadAbs(stateEvent, s_PackedVelocity_GreenRed);
+            int yellowBlue = m_StateHandler.ReadAbs(stateEvent, s_Packed_YellowBlue);
+            int orangeKick = m_StateHandler.ReadAbs(stateEvent, s_Packed_OrangeKick);
+
+            if ((s_PackedVelocity_GreenRed_Options & EvdevAxisOption.Inverted) != 0) greenRed = ~greenRed;
+            if ((s_Packed_YellowBlue_Options & EvdevAxisOption.Inverted) != 0) yellowBlue = ~yellowBlue;
+            if ((s_Packed_OrangeKick_Options & EvdevAxisOption.Inverted) != 0) orangeKick = ~orangeKick;
+
+            red = UInt7.Clamped((greenRed >> 8) & 0xFF);
+            yellow = UInt7.Clamped(yellowBlue & 0xFF);
+            blue = UInt7.Clamped((yellowBlue >> 8) & 0xFF);
+            orange = UInt7.Clamped(orangeKick & 0xFF);
+            green = UInt7.Clamped(greenRed & 0xFF);
+            kick = UInt7.Clamped((orangeKick >> 8) & 0xFF);
         }
     }
 }

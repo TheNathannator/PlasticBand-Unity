@@ -10,25 +10,28 @@ namespace PlasticBand.Devices
     [InputControlLayout(stateType = typeof(TranslatedTurntableState), displayName = "Santroller DJ Hero Turntable", hideInUI = true)]
     internal class SantrollerEvdevTurntable : EvdevTurntable<SantrollerEvdevTurntable>
     {
+        static SantrollerEvdevTurntable()
+        {
+            s_SouthButton = input_key_code_alt.BTN_A;
+            s_EastButton = input_key_code_alt.BTN_B;
+            s_WestButton = input_key_code_alt.BTN_X;
+            s_NorthButton = input_key_code_alt.BTN_Y;
+
+            s_LeftGreen = input_key_code.BTN_TR;
+            s_LeftRed = input_key_code.BTN_TL_2;
+            s_LeftBlue = input_key_code.BTN_TR_2;
+            s_RightGreen = input_key_code.BTN_C;
+            s_RightRed = input_key_code.BTN_Z;
+            s_RightBlue = input_key_code.BTN_TL;
+
+            s_LeftVelocity = input_abs_code.ABS_X;
+            s_RightVelocity = input_abs_code.ABS_Y;
+            s_Crossfader = input_abs_code.ABS_RY;
+            s_EffectsDial = input_abs_code.ABS_RX;
+        }
+
         internal new static void Initialize()
         {
-            m_SouthButton = input_key_code_alt.BTN_A;
-            m_EastButton = input_key_code_alt.BTN_B;
-            m_WestButton = input_key_code_alt.BTN_X;
-            m_NorthButton = input_key_code_alt.BTN_Y;
-
-            m_LeftGreen = input_key_code.BTN_TR;
-            m_LeftRed = input_key_code.BTN_TL_2;
-            m_LeftBlue = input_key_code.BTN_TR_2;
-            m_RightGreen = input_key_code.BTN_C;
-            m_RightRed = input_key_code.BTN_Z;
-            m_RightBlue = input_key_code.BTN_TL;
-
-            m_LeftVelocity = input_abs_code.ABS_X;
-            m_RightVelocity = input_abs_code.ABS_Y;
-            m_Crossfader = input_abs_code.ABS_RY;
-            m_EffectsDial = input_abs_code.ABS_RX;
-
             var mappings = new EvdevDeviceMapping()
                 .WithKey(input_key_code.BTN_START, "start")
                 .WithKey(input_key_code.BTN_SELECT, "select")
@@ -54,17 +57,25 @@ namespace PlasticBand.Devices
             );
         }
 
-        protected override unsafe sbyte ReadLeftVelocity(StateEvent* stateEvent)
-            => (sbyte)(m_StateHandler.ReadAbs(stateEvent, m_LeftVelocity) - 0x80);
-
-        protected override unsafe sbyte ReadRightVelocity(StateEvent* stateEvent)
-            => (sbyte)(m_StateHandler.ReadAbs(stateEvent, m_RightVelocity) - 0x80);
+        protected override unsafe void ReadTableVelocity(
+            StateEvent* stateEvent,
+            out sbyte leftVelocity,
+            out sbyte rightVelocity
+        )
+        {
+            leftVelocity = (sbyte)(m_StateHandler.ReadAbs(stateEvent, s_LeftVelocity) - 0x80);
+            rightVelocity = (sbyte)(m_StateHandler.ReadAbs(stateEvent, s_RightVelocity) - 0x80);
+        }
 
         protected override unsafe sbyte ReadCrossfader(StateEvent* stateEvent)
-            => (sbyte)(m_StateHandler.ReadAbs(stateEvent, m_Crossfader) - 0x80);
+        {
+            return (sbyte)(m_StateHandler.ReadAbs(stateEvent, s_Crossfader) - 0x80);
+        }
 
         protected override unsafe ushort ReadEffectsDial(StateEvent* stateEvent)
-            => (ushort)((m_StateHandler.ReadAbs(stateEvent, m_EffectsDial) & 0xFF) << 8);
+        {
+            return (ushort)((m_StateHandler.ReadAbs(stateEvent, s_EffectsDial) & 0xFF) << 8);
+        }
     }
 }
 #endif
