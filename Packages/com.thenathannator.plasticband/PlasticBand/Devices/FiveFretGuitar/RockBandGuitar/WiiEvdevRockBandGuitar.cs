@@ -11,18 +11,18 @@ namespace PlasticBand.Devices
         internal new static void Initialize()
         {
             var mappings = new EvdevDeviceMapping()
-                .WithKey(input_key_code.BTN_START, "start")
-                .WithKey(input_key_code.BTN_SELECT, "select")
-                .WithKey(input_key_code_alt.BTN_A, "greenFret")
-                .WithKey(input_key_code_alt.BTN_B, "redFret")
-                .WithKey(input_key_code_alt.BTN_X, "yellowFret")
-                .WithKey(input_key_code_alt.BTN_Y, "blueFret")
-                .WithKey(input_key_code.BTN_TL, "orangeFret")
-                .WithKey(input_key_code.BTN_TR, "tilt")
-                .WithKey(input_key_code.BTN_TL_2, "solo")
+                .WithKey(s_Start, "start")
+                .WithKey(s_Select, "select")
+                .WithKey(s_GreenFret, "greenFret")
+                .WithKey(s_RedFret, "redFret")
+                .WithKey(s_YellowFret, "yellowFret")
+                .WithKey(s_BlueFret, "blueFret")
+                .WithKey(s_OrangeFret, "orangeFret")
+                .WithKey(s_SoloFlag, "solo")
                 .WithHat(0, "dpad")
-                .WithAbs(input_abs_code.ABS_Z, "whammy", EvdevAxisOption.Unsigned)
-                .WithAbs(input_abs_code.ABS_RZ, "pickupSwitch", EvdevAxisOption.Unsigned);
+                .WithKey(s_TiltKey, "tilt")
+                .WithAbs(s_Whammy, "whammy")
+                .WithAbs(s_PickupSwitch, "pickupSwitch");
 
             // Harmonix Rock Band 1/2 guitars for Wii
             EvdevLayoutFinder.RegisterStaticLayout<WiiEvdevRockBandGuitar>(

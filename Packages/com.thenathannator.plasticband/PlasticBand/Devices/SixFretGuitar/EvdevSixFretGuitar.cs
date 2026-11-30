@@ -13,6 +13,7 @@ namespace PlasticBand.Devices
         IStateTranslator<TranslatedSixFretState>
         where TSelf : EvdevSixFretGuitar<TSelf>
     {
+        protected static input_key_code s_Start;
         protected static input_key_code s_Select;
 
         protected static input_key_code s_Black1;
@@ -85,7 +86,7 @@ namespace PlasticBand.Devices
             if ((hat & EvdevHatValue.Right) != 0) buttons |= TranslatedSixFretButtonMask.DpadRight;
 
             // Menu
-            if (m_StateHandler.ReadKey(stateEvent, input_key_code.BTN_START)) buttons |= TranslatedSixFretButtonMask.Start;
+            if (m_StateHandler.ReadKey(stateEvent, s_Start)) buttons |= TranslatedSixFretButtonMask.Start;
             if (m_StateHandler.ReadKey(stateEvent, s_Select)) buttons |= TranslatedSixFretButtonMask.Select;
 
             // Other

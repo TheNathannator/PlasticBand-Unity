@@ -12,6 +12,9 @@ namespace PlasticBand.Devices
         IStateTranslator<TranslatedFiveLaneState>
         where TSelf : EvdevFiveLaneDrumkit<TSelf>
     {
+        protected static input_key_code s_Start = input_key_code.BTN_START;
+        protected static input_key_code s_Select = input_key_code.BTN_SELECT;
+
         protected static input_key_code s_RedPad;
         protected static input_key_code s_YellowCymbal;
         protected static input_key_code s_BluePad;
@@ -88,8 +91,8 @@ namespace PlasticBand.Devices
             if ((hat & EvdevHatValue.Right) != 0) buttons |= TranslatedFiveLaneButtonMask.DpadRight;
 
             // Menu
-            if (m_StateHandler.ReadKey(stateEvent, input_key_code.BTN_START)) buttons |= TranslatedFiveLaneButtonMask.Start;
-            if (m_StateHandler.ReadKey(stateEvent, input_key_code.BTN_SELECT)) buttons |= TranslatedFiveLaneButtonMask.Select;
+            if (m_StateHandler.ReadKey(stateEvent, s_Start)) buttons |= TranslatedFiveLaneButtonMask.Start;
+            if (m_StateHandler.ReadKey(stateEvent, s_Select)) buttons |= TranslatedFiveLaneButtonMask.Select;
 
             translated.buttons = (ushort)buttons;
             return translated;

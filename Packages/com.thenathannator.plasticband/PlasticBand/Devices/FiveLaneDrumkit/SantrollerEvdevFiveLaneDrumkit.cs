@@ -30,8 +30,8 @@ namespace PlasticBand.Devices
         internal new static void Initialize()
         {
             var mappings = new EvdevDeviceMapping()
-                .WithKey(input_key_code.BTN_START, "start")
-                .WithKey(input_key_code.BTN_SELECT, "select")
+                .WithKey(s_Start, "start")
+                .WithKey(s_Select, "select")
                 .WithKey(s_RedPad, "redPad")
                 .WithKey(s_YellowCymbal, "yellowCymbal")
                 .WithKey(s_BluePad, "bluePad")

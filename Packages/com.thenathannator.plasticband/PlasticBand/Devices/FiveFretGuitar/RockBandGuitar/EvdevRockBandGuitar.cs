@@ -13,6 +13,9 @@ namespace PlasticBand.Devices
         IStateTranslator<TranslatedRockBandGuitarState>
         where TSelf : EvdevRockBandGuitar<TSelf>
     {
+        protected static input_key_code s_Start = input_key_code.BTN_START;
+        protected static input_key_code s_Select = input_key_code.BTN_SELECT;
+
         protected static input_key_code s_GreenFret;
         protected static input_key_code s_RedFret;
         protected static input_key_code s_YellowFret;
@@ -83,8 +86,8 @@ namespace PlasticBand.Devices
             if ((hat & EvdevHatValue.Right) != 0) buttons |= TranslatedRockBandGuitarButtonMask.DpadRight;
 
             // Menu
-            if (m_StateHandler.ReadKey(stateEvent, input_key_code.BTN_START)) buttons |= TranslatedRockBandGuitarButtonMask.Start;
-            if (m_StateHandler.ReadKey(stateEvent, input_key_code.BTN_SELECT)) buttons |= TranslatedRockBandGuitarButtonMask.Select;
+            if (m_StateHandler.ReadKey(stateEvent, s_Start)) buttons |= TranslatedRockBandGuitarButtonMask.Start;
+            if (m_StateHandler.ReadKey(stateEvent, s_Select)) buttons |= TranslatedRockBandGuitarButtonMask.Select;
 
             var frets = FiveFret.None;
             if (m_StateHandler.ReadKey(stateEvent, s_GreenFret)) frets |= FiveFret.Green;

@@ -13,6 +13,9 @@ namespace PlasticBand.Devices
         IStateTranslator<TranslatedFourLaneState>
         where TSelf : EvdevFourLaneDrumkit<TSelf>
     {
+        protected static input_key_code s_Start = input_key_code.BTN_START;
+        protected static input_key_code s_Select = input_key_code.BTN_SELECT;
+
         protected static input_key_code s_South;
         protected static input_key_code s_East;
         protected static input_key_code s_West;
@@ -99,8 +102,8 @@ namespace PlasticBand.Devices
             if ((hat & EvdevHatValue.Right) != 0) buttons |= TranslatedFourLaneButtonMask.DpadRight;
 
             // Menu
-            if (m_StateHandler.ReadKey(stateEvent, input_key_code.BTN_START)) buttons |= TranslatedFourLaneButtonMask.Start;
-            if (m_StateHandler.ReadKey(stateEvent, input_key_code.BTN_SELECT)) buttons |= TranslatedFourLaneButtonMask.Select;
+            if (m_StateHandler.ReadKey(stateEvent, s_Start)) buttons |= TranslatedFourLaneButtonMask.Start;
+            if (m_StateHandler.ReadKey(stateEvent, s_Select)) buttons |= TranslatedFourLaneButtonMask.Select;
 
             // Kicks
             if (m_StateHandler.ReadKey(stateEvent, s_Kick1)) buttons |= TranslatedFourLaneButtonMask.Kick1;
