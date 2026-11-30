@@ -77,7 +77,7 @@ namespace PlasticBand.Devices
         }
     }
 
-    [InputControlLayout(stateType = typeof(TranslatedGuitarHeroGuitarState), displayName = "PS3 Evdev Guitar Hero 5 Guitar", hideInUI = true)]
+    [InputControlLayout(stateType = typeof(TranslatedGuitarHeroGuitarState), displayName = "Guitar Hero Guitar for PS3", hideInUI = true)]
     internal class PS3EvdevGuitarHeroGuitar_GH5 : PS3EvdevGuitarHeroGuitar
     {
         protected override unsafe FiveFret ReadTouchFrets(StateEvent* stateEvent)
