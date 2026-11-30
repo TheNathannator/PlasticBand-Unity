@@ -293,10 +293,11 @@ namespace PlasticBand.Devices
         internal static void Initialize()
         {
             // CRKD multi-platform guitars in Android mode
-            // This is not matched as a guitar layout, as the hardware IDs do not be unique to CRKD
-            // ([PCILookup](https://pcilookup.com/?ven=20bc&dev=5500&action=submit) lists the vendor ID
-            // as `ShenZhen ShanWan Technology Co., Ltd.` and the product ID as `Frostbite controller`),
-            // and the inputs are specifically that of a gamepad.
+            // This is not matched as a guitar layout, as the hardware IDs are not unique to CRKD.
+            // On Linux, these hardware IDs are matched by hid-betopff
+            // (https://github.com/torvalds/linux/blob/fe6ff8d5d675c01793b9f051d16055dd4aa75244/drivers/hid/hid-betopff.c#L17),
+            // and the header comment for that driver states that these IDs may be used in a
+            // variety of adapters or game controllers.
             HidLayoutFinder.RegisterLayout<AndroidGamepad, AndroidGamepad_NoReportId>(0x20BC, 0x5500, reportIdDefault: true);
         }
     }
