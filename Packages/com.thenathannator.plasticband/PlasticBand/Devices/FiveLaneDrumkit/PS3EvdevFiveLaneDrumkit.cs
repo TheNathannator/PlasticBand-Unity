@@ -34,7 +34,9 @@ namespace PlasticBand.Devices
             // RedOctane Guitar Hero drumkit dongle for PS3
             EvdevLayoutFinder.RegisterStaticLayout<PS3EvdevFiveLaneDrumkit>(
                 mappings,
-                new EvdevDeviceMatcher().WithHardwareIds(0x12BA, 0x0120)
+                new EvdevDeviceMatcher()
+                    .WithDriver(EvdevDefinitions.DriverSony)
+                    .WithHardwareIds(0x12BA, 0x0120)
             );
         }
 

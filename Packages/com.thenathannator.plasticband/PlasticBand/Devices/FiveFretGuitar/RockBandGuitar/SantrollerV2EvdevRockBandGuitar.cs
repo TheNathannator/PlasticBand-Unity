@@ -46,7 +46,7 @@ namespace PlasticBand.Devices
 
             EvdevLayoutFinder.RegisterStaticLayout<SantrollerV2EvdevRockBandGuitar>(
                 mappings,
-                SantrollerLayoutFinder.GetEvdevMatcher(SantrollerDeviceType.RockBandGuitar)
+                SantrollerLayoutFinder.GetEvdevV2HidMatcher(SantrollerDeviceType.RockBandGuitar)
             );
         }
 

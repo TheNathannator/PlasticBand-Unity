@@ -15,13 +15,13 @@ namespace PlasticBand.Devices
             // Note that bluetooth gamepads don't expose the capabilities, so they will always assume the default layout
             EvdevLayoutFinder.RegisterLayout<SantrollerV2EvdevGamepad>(
                 GetMappings(EvdevStickOption.None),
-                SantrollerLayoutFinder.GetEvdevMatcher(SantrollerDeviceType.Gamepad)
+                SantrollerLayoutFinder.GetEvdevV2HidMatcher(SantrollerDeviceType.Gamepad)
             );
 
             // Follow the invert-y flag if it its available
             EvdevLayoutFinder.RegisterLayout<SantrollerV2EvdevGamepad_XInputYAxis>(
                 GetMappings(EvdevStickOption.InvertY),
-                SantrollerLayoutFinder.GetEvdevMatcher(SantrollerDeviceType.Gamepad),
+                SantrollerLayoutFinder.GetEvdevV2HidMatcher(SantrollerDeviceType.Gamepad),
                 (caps) => (caps.santrollerCapabilities & (byte)SantrollerCapabilities.YAxisInverted) != 0 ? 1 : -1
             );
         }

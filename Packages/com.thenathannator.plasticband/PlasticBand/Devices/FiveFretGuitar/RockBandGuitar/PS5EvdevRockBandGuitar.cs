@@ -1,6 +1,5 @@
 #if HIDROGEN_0_6_0_OR_LATER
 using HIDrogen.Devices.LowLevel;
-using HIDrogen.Imports.Linux;
 using UnityEngine.InputSystem.Layouts;
 
 namespace PlasticBand.Devices
@@ -26,17 +25,23 @@ namespace PlasticBand.Devices
             // PDP Riffmaster for PS5
             EvdevLayoutFinder.RegisterStaticLayout<PS5EvdevRockBandGuitar>(
                 mappings,
-                new EvdevDeviceMatcher().WithHardwareIds(0x0E6F, 0x0249)
+                new EvdevDeviceMatcher()
+                    .WithDriver(EvdevDefinitions.DriverSony)
+                    .WithHardwareIds(0x0E6F, 0x0249)
             );
 
             // CRKD Gibson SG for PS5 (wired and dongle)
             EvdevLayoutFinder.RegisterStaticLayout<PS5EvdevRockBandGuitar>(
                 mappings,
-                new EvdevDeviceMatcher().WithHardwareIds(0x3651, 0x1600)
+                new EvdevDeviceMatcher()
+                    .WithDriver(EvdevDefinitions.DriverSony)
+                    .WithHardwareIds(0x3651, 0x1600)
             );
             EvdevLayoutFinder.RegisterStaticLayout<PS5EvdevRockBandGuitar>(
                 mappings,
-                new EvdevDeviceMatcher().WithHardwareIds(0x3651, 0x5600)
+                new EvdevDeviceMatcher()
+                    .WithDriver(EvdevDefinitions.DriverSony)
+                    .WithHardwareIds(0x3651, 0x5600)
             );
         }
     }

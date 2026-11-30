@@ -27,11 +27,15 @@ namespace PlasticBand.Devices
             // Harmonix Rock Band 1/2 guitars for Wii
             EvdevLayoutFinder.RegisterStaticLayout<WiiEvdevRockBandGuitar>(
                 mappings,
-                new EvdevDeviceMatcher().WithHardwareIds(0x1BAD, 0x0004)
+                new EvdevDeviceMatcher()
+                    .WithDriver(EvdevDefinitions.DriverSony)
+                    .WithHardwareIds(0x1BAD, 0x0004)
             );
             EvdevLayoutFinder.RegisterStaticLayout<WiiEvdevRockBandGuitar>(
                 mappings,
-                new EvdevDeviceMatcher().WithHardwareIds(0x1BAD, 0x3010)
+                new EvdevDeviceMatcher()
+                    .WithDriver(EvdevDefinitions.DriverSony)
+                    .WithHardwareIds(0x1BAD, 0x3010)
             );
         }
     }

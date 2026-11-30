@@ -45,7 +45,7 @@ namespace PlasticBand.Devices
 
             EvdevLayoutFinder.RegisterStaticLayout<SantrollerV2EvdevTurntable>(
                 mappings,
-                SantrollerLayoutFinder.GetEvdevMatcher(SantrollerDeviceType.DjHeroTurntable)
+                SantrollerLayoutFinder.GetEvdevV2HidMatcher(SantrollerDeviceType.DjHeroTurntable)
             );
         }
 

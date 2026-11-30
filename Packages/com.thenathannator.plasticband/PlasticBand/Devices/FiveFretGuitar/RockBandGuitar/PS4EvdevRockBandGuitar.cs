@@ -42,29 +42,39 @@ namespace PlasticBand.Devices
             // PDP Riffmaster for PS4
             EvdevLayoutFinder.RegisterStaticLayout<PS4EvdevRockBandGuitar>(
                 mappings,
-                new EvdevDeviceMatcher().WithHardwareIds(0x0E6F, 0x024A)
+                new EvdevDeviceMatcher()
+                    .WithDriver(EvdevDefinitions.DriverSony)
+                    .WithHardwareIds(0x0E6F, 0x024A)
             );
 
             // PDP Jaguar for PS4 (Bluetooth)
             EvdevLayoutFinder.RegisterStaticLayout<PS4EvdevRockBandGuitar>(
                 mappings,
-                new EvdevDeviceMatcher().WithHardwareIds(0x0E6F, 0x0173)
+                new EvdevDeviceMatcher()
+                    .WithDriver(EvdevDefinitions.DriverSony)
+                    .WithHardwareIds(0x0E6F, 0x0173)
             );
 
             // MadCatz Stratocaster for PS4 (Bluetooth)
             EvdevLayoutFinder.RegisterStaticLayout<PS4EvdevRockBandGuitar>(
                 mappings,
-                new EvdevDeviceMatcher().WithHardwareIds(0x0738, 0x8261)
+                new EvdevDeviceMatcher()
+                    .WithDriver(EvdevDefinitions.DriverSony)
+                    .WithHardwareIds(0x0738, 0x8261)
             );
 
             // CRKD Gibson SG for PS4 (wired and dongle)
             EvdevLayoutFinder.RegisterStaticLayout<PS4EvdevRockBandGuitar>(
                 mappings,
-                new EvdevDeviceMatcher().WithHardwareIds(0x3651, 0x1500)
+                new EvdevDeviceMatcher()
+                    .WithDriver(EvdevDefinitions.DriverSony)
+                    .WithHardwareIds(0x3651, 0x1500)
             );
             EvdevLayoutFinder.RegisterStaticLayout<PS4EvdevRockBandGuitar>(
                 mappings,
-                new EvdevDeviceMatcher().WithHardwareIds(0x3651, 0x5500)
+                new EvdevDeviceMatcher()
+                    .WithDriver(EvdevDefinitions.DriverSony)
+                    .WithHardwareIds(0x3651, 0x5500)
             );
         }
 

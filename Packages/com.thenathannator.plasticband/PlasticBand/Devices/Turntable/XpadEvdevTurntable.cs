@@ -54,7 +54,7 @@ namespace PlasticBand.Devices
             // Santroller V1 devices in XInput mode
             EvdevLayoutFinder.RegisterStaticLayout<XpadEvdevTurntable>(
                 xpadMappings,
-                SantrollerLayoutFinder.GetEvdevXpadMatcher(XInputDeviceSubType.Turntable, SantrollerDeviceType.DjHeroTurntable)
+                SantrollerLayoutFinder.GetEvdevV1XpadMatcher(XInputDeviceSubType.Turntable, SantrollerDeviceType.DjHeroTurntable)
             );
         }
 

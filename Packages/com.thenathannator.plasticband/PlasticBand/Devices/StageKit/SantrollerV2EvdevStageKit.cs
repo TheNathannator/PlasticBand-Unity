@@ -30,7 +30,7 @@ namespace PlasticBand.Devices
 
             EvdevLayoutFinder.RegisterLayout<SantrollerV2EvdevStageKit>(
                 mapping,
-                SantrollerLayoutFinder.GetEvdevMatcher(SantrollerDeviceType.StageKit)
+                SantrollerLayoutFinder.GetEvdevV2HidMatcher(SantrollerDeviceType.StageKit)
             );
         }
     }

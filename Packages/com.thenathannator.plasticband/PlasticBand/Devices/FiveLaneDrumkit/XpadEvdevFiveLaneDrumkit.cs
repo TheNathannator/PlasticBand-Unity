@@ -55,7 +55,7 @@ namespace PlasticBand.Devices
             // Santroller V1 devices in XInput mode
             EvdevLayoutFinder.RegisterStaticLayout<XpadEvdevFiveLaneDrumkit>(
                 xpadMappings,
-                SantrollerLayoutFinder.GetEvdevXpadMatcher(XInputDeviceSubType.DrumKit, SantrollerDeviceType.GuitarHeroDrums)
+                SantrollerLayoutFinder.GetEvdevV1XpadMatcher(XInputDeviceSubType.DrumKit, SantrollerDeviceType.GuitarHeroDrums)
             );
         }
 

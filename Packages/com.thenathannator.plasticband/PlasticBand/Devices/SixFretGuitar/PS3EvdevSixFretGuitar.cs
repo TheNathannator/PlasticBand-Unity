@@ -48,7 +48,9 @@ namespace PlasticBand.Devices
             // Activision Guitar Hero Live dongle for PS3/Wii U
             EvdevLayoutFinder.RegisterStaticLayout<PS3EvdevSixFretGuitar>(
                 mappings,
-                new EvdevDeviceMatcher().WithHardwareIds(0x12BA, 0x074B)
+                new EvdevDeviceMatcher()
+                    .WithDriver(EvdevDefinitions.DriverSony)
+                    .WithHardwareIds(0x12BA, 0x074B)
             );
         }
 

@@ -44,7 +44,9 @@ namespace PlasticBand.Devices
             // RedOctane Guitar Hero Guitar for PS3 (all models)
             EvdevLayoutFinder.RegisterStaticLayout<PS3EvdevGuitarHeroGuitar>(
                 mappings,
-                new EvdevDeviceMatcher().WithHardwareIds(0x12BA, 0x0100)
+                new EvdevDeviceMatcher()
+                    .WithDriver(EvdevDefinitions.DriverSony)
+                    .WithHardwareIds(0x12BA, 0x0100)
             );
 
             // RedOctane Guitar Hero 5 Guitar for PS3
@@ -52,6 +54,7 @@ namespace PlasticBand.Devices
             EvdevLayoutFinder.RegisterStaticLayout<PS3EvdevGuitarHeroGuitar_GH5>(
                 mappings,
                 new EvdevDeviceMatcher()
+                    .WithDriver(EvdevDefinitions.DriverSony)
                     .WithHardwareIds(0x12BA, 0x0100)
                     .WithProduct("Guitar Hero5 for PlayStation (R) 3", supportRegex: false)
             );

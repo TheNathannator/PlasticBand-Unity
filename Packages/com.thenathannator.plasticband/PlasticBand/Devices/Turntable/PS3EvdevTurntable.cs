@@ -54,7 +54,9 @@ namespace PlasticBand.Devices
             // Activision DJ Hero turntable for PS3
             EvdevLayoutFinder.RegisterStaticLayout<PS3EvdevTurntable>(
                 mappings,
-                new EvdevDeviceMatcher().WithHardwareIds(0x12BA, 0x0140)
+                new EvdevDeviceMatcher()
+                    .WithDriver(EvdevDefinitions.DriverSony)
+                    .WithHardwareIds(0x12BA, 0x0140)
             );
         }
 

@@ -51,13 +51,17 @@ namespace PlasticBand.Devices
             // Harmonix Rock Band drumkit for PS3
             EvdevLayoutFinder.RegisterStaticLayout<PS3EvdevFourLaneDrumkit>(
                 mappings,
-                new EvdevDeviceMatcher().WithHardwareIds(0x12BA, 0x0210)
+                new EvdevDeviceMatcher()
+                    .WithDriver(EvdevDefinitions.DriverSony)
+                    .WithHardwareIds(0x12BA, 0x0210)
             );
 
             // MadCatz Rock Band 3 MIDI Pro Adapter for PS3 (drums mode)
             EvdevLayoutFinder.RegisterStaticLayout<PS3EvdevFourLaneDrumkit>(
                 mappings,
-                new EvdevDeviceMatcher().WithHardwareIds(0x12BA, 0x0218)
+                new EvdevDeviceMatcher()
+                    .WithDriver(EvdevDefinitions.DriverSony)
+                    .WithHardwareIds(0x12BA, 0x0218)
             );
         }
 

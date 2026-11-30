@@ -64,7 +64,7 @@ namespace PlasticBand.Devices
             // Santroller devices in XInput mode
             EvdevLayoutFinder.RegisterStaticLayout<XpadEvdevGuitarHeroGuitar_GH5>(
                 mappings,
-                SantrollerLayoutFinder.GetEvdevXpadMatcher(XInputDeviceSubType.GuitarAlternate, SantrollerDeviceType.GuitarHeroGuitar)
+                SantrollerLayoutFinder.GetEvdevV1XpadMatcher(XInputDeviceSubType.GuitarAlternate, SantrollerDeviceType.GuitarHeroGuitar)
             );
             EvdevLayoutFinder.RegisterStaticLayout<XpadEvdevGuitarHeroGuitar_GH5>(
                 mappings,

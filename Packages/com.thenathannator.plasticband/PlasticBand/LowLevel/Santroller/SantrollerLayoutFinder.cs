@@ -223,22 +223,24 @@ namespace PlasticBand.LowLevel
         }
 
 #if HIDROGEN_0_6_0_OR_LATER
-        internal static EvdevDeviceMatcher GetEvdevMatcher(SantrollerDeviceType type)
-        {
-            return new EvdevDeviceMatcher()
-                .WithHardwareIds(VendorID, ProductIDV2)
-                .WithSantrollerSubtype(type);
-        }
-
         internal static EvdevDeviceMatcher GetEvdevV1HidMatcher(SantrollerDeviceType type)
         {
             return new EvdevDeviceMatcher()
+                .WithDriver(EvdevDefinitions.DriverHidGeneric)
                 .WithHardwareIds(VendorID, ProductID)
                 .WithRevision((ushort)GetRevisionValue(type))
                 .WithXusbSubtype(0);
         }
 
-        internal static EvdevDeviceMatcher GetEvdevXpadMatcher(XInputDeviceSubType subType, SantrollerDeviceType type)
+        internal static EvdevDeviceMatcher GetEvdevV2HidMatcher(SantrollerDeviceType type)
+        {
+            return new EvdevDeviceMatcher()
+                .WithDriver(EvdevDefinitions.DriverHidGeneric)
+                .WithHardwareIds(VendorID, ProductIDV2)
+                .WithSantrollerSubtype(type);
+        }
+
+        internal static EvdevDeviceMatcher GetEvdevV1XpadMatcher(XInputDeviceSubType subType, SantrollerDeviceType type)
         {
             return new EvdevDeviceMatcher()
                 .WithDriver(EvdevDefinitions.DriverXpad)

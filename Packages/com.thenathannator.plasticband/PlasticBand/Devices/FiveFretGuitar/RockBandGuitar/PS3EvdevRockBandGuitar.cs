@@ -46,7 +46,9 @@ namespace PlasticBand.Devices
             // Harmonix Rock Band guitar for PS3
             EvdevLayoutFinder.RegisterStaticLayout<PS3EvdevRockBandGuitar>(
                 mappings,
-                new EvdevDeviceMatcher().WithHardwareIds(0x12BA, 0x0200)
+                new EvdevDeviceMatcher()
+                    .WithDriver(EvdevDefinitions.DriverSony)
+                    .WithHardwareIds(0x12BA, 0x0200)
             );
         }
 

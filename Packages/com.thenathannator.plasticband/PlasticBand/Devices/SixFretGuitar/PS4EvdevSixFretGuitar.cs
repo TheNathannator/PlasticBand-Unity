@@ -47,7 +47,9 @@ namespace PlasticBand.Devices
             // Activision Guitar Hero Live dongle for PS4
             EvdevLayoutFinder.RegisterStaticLayout<PS4EvdevSixFretGuitar>(
                 mappings,
-                new EvdevDeviceMatcher().WithHardwareIds(0x1430, 0x07BB)
+                new EvdevDeviceMatcher()
+                    .WithDriver(EvdevDefinitions.DriverSony)
+                    .WithHardwareIds(0x1430, 0x07BB)
             );
         }
 

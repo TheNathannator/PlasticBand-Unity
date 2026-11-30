@@ -25,6 +25,7 @@ namespace PlasticBand.LowLevel
             EvdevLayoutFinder.RegisterStaticLayout<TDevice>(
                 mappings,
                 new EvdevDeviceMatcher()
+                    .WithDriver(EvdevDefinitions.DriverWiimote)
                     .WithHardwareIds(VendorId, ProductId)
                     .WithProduct(product)
             );
@@ -33,6 +34,7 @@ namespace PlasticBand.LowLevel
             EvdevLayoutFinder.RegisterStaticLayout<TDevice>(
                 mappings,
                 new EvdevDeviceMatcher()
+                    .WithDriver(EvdevDefinitions.DriverWiimote)
                     .WithHardwareIds(VendorId, ProductId2)
                     .WithProduct(product)
             );

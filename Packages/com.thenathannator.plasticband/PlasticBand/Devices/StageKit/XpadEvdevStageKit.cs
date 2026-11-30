@@ -39,7 +39,7 @@ namespace PlasticBand.Devices
             // Santroller V1 devices in XInput mode
             EvdevLayoutFinder.RegisterLayout<XpadEvdevStageKit>(
                 mapping,
-                SantrollerLayoutFinder.GetEvdevXpadMatcher(XInputDeviceSubType.StageKit, SantrollerDeviceType.StageKit)
+                SantrollerLayoutFinder.GetEvdevV1XpadMatcher(XInputDeviceSubType.StageKit, SantrollerDeviceType.StageKit)
             );
         }
     }

@@ -55,7 +55,7 @@ namespace PlasticBand.Devices
 
             EvdevLayoutFinder.RegisterStaticLayout<SantrollerV2EvdevFourLaneDrumkit>(
                 mappings,
-                SantrollerLayoutFinder.GetEvdevMatcher(SantrollerDeviceType.RockBandDrums)
+                SantrollerLayoutFinder.GetEvdevV2HidMatcher(SantrollerDeviceType.RockBandDrums)
             );
         }
 

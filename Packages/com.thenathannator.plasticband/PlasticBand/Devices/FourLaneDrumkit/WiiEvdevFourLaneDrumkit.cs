@@ -46,17 +46,23 @@ namespace PlasticBand.Devices
             // Harmonix Rock Band 1/2 drumkits for Wii
             EvdevLayoutFinder.RegisterStaticLayout<WiiEvdevFourLaneDrumkit>(
                 mappings,
-                new EvdevDeviceMatcher().WithHardwareIds(0x1BAD, 0x0005)
+                new EvdevDeviceMatcher()
+                    .WithDriver(EvdevDefinitions.DriverSony)
+                    .WithHardwareIds(0x1BAD, 0x0005)
             );
             EvdevLayoutFinder.RegisterStaticLayout<WiiEvdevFourLaneDrumkit>(
                 mappings,
-                new EvdevDeviceMatcher().WithHardwareIds(0x1BAD, 0x3110)
+                new EvdevDeviceMatcher()
+                    .WithDriver(EvdevDefinitions.DriverSony)
+                    .WithHardwareIds(0x1BAD, 0x3110)
             );
 
             // MadCatz Rock Band 3 MIDI Pro Adapter for Wii (drums mode)
             EvdevLayoutFinder.RegisterStaticLayout<WiiEvdevFourLaneDrumkit>(
                 mappings,
-                new EvdevDeviceMatcher().WithHardwareIds(0x1BAD, 0x3138)
+                new EvdevDeviceMatcher()
+                    .WithDriver(EvdevDefinitions.DriverSony)
+                    .WithHardwareIds(0x1BAD, 0x3138)
             );
         }
 

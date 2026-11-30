@@ -55,13 +55,15 @@ namespace PlasticBand.Devices
             // MadCatz Stratocaster for Xbox One
             EvdevLayoutFinder.RegisterStaticLayout<XoneEvdevRockBandGuitar>(
                 stratocasterMappings,
-                new EvdevDeviceMatcher().WithDriver(EvdevDefinitions.DriverXoneMadCatzStratocaster)
+                new EvdevDeviceMatcher()
+                    .WithDriver(EvdevDefinitions.DriverXoneMadCatzStratocaster)
             );
 
             // PDP Jaguar for Xbox One
             EvdevLayoutFinder.RegisterStaticLayout<XoneEvdevRockBandGuitar>(
                 jaguarMappings,
-                new EvdevDeviceMatcher().WithDriver(EvdevDefinitions.DriverXonePdpJaguar)
+                new EvdevDeviceMatcher()
+                    .WithDriver(EvdevDefinitions.DriverXonePdpJaguar)
             );
         }
 

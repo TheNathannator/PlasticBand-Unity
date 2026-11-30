@@ -61,11 +61,11 @@ namespace PlasticBand.Devices
             // Santroller V1 devices in XInput mode
             EvdevLayoutFinder.RegisterStaticLayout<XpadEvdevRockBandGuitar>(
                 xpadMappings,
-                SantrollerLayoutFinder.GetEvdevXpadMatcher(XInputDeviceSubType.Guitar, SantrollerDeviceType.RockBandGuitar)
+                SantrollerLayoutFinder.GetEvdevV1XpadMatcher(XInputDeviceSubType.Guitar, SantrollerDeviceType.RockBandGuitar)
             );
             EvdevLayoutFinder.RegisterStaticLayout<XpadEvdevRockBandGuitar>(
                 xpadMappings,
-                SantrollerLayoutFinder.GetEvdevXpadMatcher(XInputDeviceSubType.GuitarBass, SantrollerDeviceType.RockBandGuitar)
+                SantrollerLayoutFinder.GetEvdevV1XpadMatcher(XInputDeviceSubType.GuitarBass, SantrollerDeviceType.RockBandGuitar)
             );
         }
 

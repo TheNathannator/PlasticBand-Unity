@@ -26,7 +26,9 @@ namespace PlasticBand.Devices
             // RedOctane Guitar Hero World Tour Guitar for PC
             EvdevLayoutFinder.RegisterStaticLayout<PCEvdevGuitarHeroGuitar>(
                 mappings,
-                new EvdevDeviceMatcher().WithHardwareIds(0x1430, 0x474C)
+                new EvdevDeviceMatcher()
+                    .WithDriver(EvdevDefinitions.DriverSony)
+                    .WithHardwareIds(0x1430, 0x474C)
             );
         }
     }

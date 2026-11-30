@@ -54,7 +54,8 @@ namespace PlasticBand.Devices
             // MadCatz Rock Band 4 drumkit for Xbox One
             EvdevLayoutFinder.RegisterStaticLayout<XoneEvdevFourLaneDrumkit>(
                 mappings,
-                new EvdevDeviceMatcher().WithDriver(EvdevDefinitions.DriverXoneMadCatzDrumkit)
+                new EvdevDeviceMatcher()
+                    .WithDriver(EvdevDefinitions.DriverXoneMadCatzDrumkit)
             );
         }
 
