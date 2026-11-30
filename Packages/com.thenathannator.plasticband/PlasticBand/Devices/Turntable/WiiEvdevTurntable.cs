@@ -1,6 +1,7 @@
 #if HIDROGEN_0_6_0_OR_LATER
 using HIDrogen.Devices.LowLevel;
 using HIDrogen.Imports.Linux;
+using PlasticBand.LowLevel;
 using UnityEngine.InputSystem.Layouts;
 using UnityEngine.InputSystem.LowLevel;
 
@@ -46,22 +47,9 @@ namespace PlasticBand.Devices
                 .WithAbs(s_Crossfader, "crossfader")
                 .WithAbs(s_EffectsDial, "effectsDial");
 
-            // All Wii Remote extensions share the Wii Remote's IDs, so they're told apart by hid-wiimote's device name
-
-            // Nintendo Wii Remote
-            EvdevLayoutFinder.RegisterStaticLayout<WiiEvdevTurntable>(
+            WiiLayoutFinder.RegisterEvdevExtension<WiiEvdevTurntable>(
                 mappings,
-                new EvdevDeviceMatcher()
-                    .WithHardwareIds(0x057E, 0x0306)
-                    .WithProduct("Nintendo Wii Remote Turntable")
-            );
-
-            // Nintendo Wii Remote (Wii MotionPlus Inside)
-            EvdevLayoutFinder.RegisterStaticLayout<WiiEvdevTurntable>(
-                mappings,
-                new EvdevDeviceMatcher()
-                    .WithHardwareIds(0x057E, 0x0330)
-                    .WithProduct("Nintendo Wii Remote Turntable")
+                "Nintendo Wii Remote Turntable"
             );
         }
 

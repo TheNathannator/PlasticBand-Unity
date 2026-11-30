@@ -2,6 +2,7 @@
 using System;
 using HIDrogen.Devices.LowLevel;
 using HIDrogen.Imports.Linux;
+using PlasticBand.LowLevel;
 using UnityEngine.InputSystem.Layouts;
 using UnityEngine.InputSystem.LowLevel;
 
@@ -38,22 +39,9 @@ namespace PlasticBand.Devices
                 .WithAbs(s_Whammy, "whammy")
                 .WithAbs(s_TouchFrets, "touchBar");
 
-            // All Wii Remote extensions share the Wii Remote's IDs, so they're told apart by hid-wiimote's device name
-
-            // Nintendo Wii Remote
-            EvdevLayoutFinder.RegisterStaticLayout<WiiEvdevGuitarHeroGuitar>(
+            WiiLayoutFinder.RegisterEvdevExtension<WiiEvdevGuitarHeroGuitar>(
                 mappings,
-                new EvdevDeviceMatcher()
-                    .WithHardwareIds(0x057E, 0x0306)
-                    .WithProduct("Nintendo Wii Remote Guitar")
-            );
-
-            // Nintendo Wii Remote (Wii MotionPlus Inside)
-            EvdevLayoutFinder.RegisterStaticLayout<WiiEvdevGuitarHeroGuitar>(
-                mappings,
-                new EvdevDeviceMatcher()
-                    .WithHardwareIds(0x057E, 0x0330)
-                    .WithProduct("Nintendo Wii Remote Guitar")
+                "Nintendo Wii Remote Guitar"
             );
         }
 

@@ -32,22 +32,9 @@ namespace PlasticBand.Devices
                 .WithAbs(kGreen, "greenPad")
                 .WithAbs(kKick, "kick");
 
-            // All Wii Remote extensions share the Wii Remote's IDs, so they're told apart by hid-wiimote's device name
-
-            // Nintendo Wii Remote
-            EvdevLayoutFinder.RegisterStaticLayout<WiiEvdevFiveLaneDrumkit>(
+            WiiLayoutFinder.RegisterEvdevExtension<WiiEvdevFiveLaneDrumkit>(
                 mappings,
-                new EvdevDeviceMatcher()
-                    .WithHardwareIds(0x057E, 0x0306)
-                    .WithProduct("Nintendo Wii Remote Drums")
-            );
-
-            // Nintendo Wii Remote (Wii MotionPlus Inside)
-            EvdevLayoutFinder.RegisterStaticLayout<WiiEvdevFiveLaneDrumkit>(
-                mappings,
-                new EvdevDeviceMatcher()
-                    .WithHardwareIds(0x057E, 0x0330)
-                    .WithProduct("Nintendo Wii Remote Drums")
+                "Nintendo Wii Remote Drums"
             );
         }
 
