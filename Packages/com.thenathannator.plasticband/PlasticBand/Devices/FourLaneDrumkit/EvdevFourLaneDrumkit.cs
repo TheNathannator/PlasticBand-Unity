@@ -172,19 +172,6 @@ namespace PlasticBand.Devices
             ref TranslatedFourLaneState translated
         )
         {
-            byte GetVelocity_Positive(short velocity)
-            {
-                return (byte)(255 - (byte)(velocity >> 7));
-            }
-
-            byte GetVelocity_Negative(short velocity)
-            {
-                if (velocity == 0)
-                    return 255;
-
-                return (byte)(255 - (byte)((~velocity) >> 7));
-            }
-
             // Reads the raw velocity axis value, applying inversion if necessary. Needed since xpad inverts the Y axis.
             int ReadVelocityAxis(input_abs_code abs, EvdevAxisOption options)
             {
@@ -202,10 +189,10 @@ namespace PlasticBand.Devices
                 }
             }
 
-            byte redVel = GetVelocity_Positive((short)m_StateHandler.ReadAbs(stateEvent, s_RedVelocity));
-            byte yellowVel = GetVelocity_Negative((short)ReadVelocityAxis(s_YellowVelocity, s_YellowVelocityOptions));
-            byte blueVel = GetVelocity_Positive((short)m_StateHandler.ReadAbs(stateEvent, s_BlueVelocity));
-            byte greenVel = GetVelocity_Negative((short)ReadVelocityAxis(s_GreenVelocity, s_GreenVelocityOptions));
+            byte redVel = XInputFourLaneDrumkitState.GetVelocity_Positive((short)m_StateHandler.ReadAbs(stateEvent, s_RedVelocity));
+            byte yellowVel = XInputFourLaneDrumkitState.GetVelocity_Negative((short)ReadVelocityAxis(s_YellowVelocity, s_YellowVelocityOptions));
+            byte blueVel = XInputFourLaneDrumkitState.GetVelocity_Positive((short)m_StateHandler.ReadAbs(stateEvent, s_BlueVelocity));
+            byte greenVel = XInputFourLaneDrumkitState.GetVelocity_Negative((short)ReadVelocityAxis(s_GreenVelocity, s_GreenVelocityOptions));
 
             FixCymbalVelocity(pads, FourLanePad.YellowPad | FourLanePad.YellowCymbal, ref redVel, ref yellowVel);
             FixCymbalVelocity(pads, FourLanePad.BluePad | FourLanePad.BlueCymbal, ref redVel, ref blueVel);

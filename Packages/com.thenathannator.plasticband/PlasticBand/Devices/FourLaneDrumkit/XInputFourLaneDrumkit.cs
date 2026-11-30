@@ -1,4 +1,5 @@
 using System.Runtime.InteropServices;
+using PlasticBand.Controls;
 using PlasticBand.LowLevel;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.Layouts;
@@ -134,22 +135,57 @@ namespace PlasticBand.Devices
             set => greenVelocity = SetVelocity_Negative(value);
         }
 
-        private static byte GetVelocity_Positive(short velocity)
-            => (byte)(255 - (byte)(velocity >> 7));
-
-        private static byte GetVelocity_Negative(short velocity)
+        internal static byte GetVelocity_Positive(short velocity)
         {
-            if (velocity == 0)
-                return 255;
-
-            return (byte)(255 - (byte)((~velocity) >> 7));
+            // Positive uses 0 for hardest hit, and 32767 for softest
+            return (byte)IntegerAxisControl.Convert(
+                velocity,
+                short.MaxValue, 0, short.MaxValue,
+                byte.MinValue, byte.MaxValue, 0
+            );
         }
 
-        private static short SetVelocity_Positive(byte value)
-            => (short)(32767 - ((value << 7) | (value >> 1)));
+        internal static byte GetVelocity_Negative(short velocity)
+        {
+            // Negative uses -1 for hardest hit, and -32768 for softest
+            return (byte)IntegerAxisControl.Convert(
+                velocity,
+                short.MinValue, -1, short.MinValue,
+                byte.MinValue, byte.MaxValue, 0
+            );
+        }
 
-        private static short SetVelocity_Negative(byte value)
-            => (short)(-32767 + ((value << 7) | (value >> 1)));
+        internal static short SetVelocity_Positive(byte value)
+        {
+            // For unit tests: pass through 0 so that a neutral state
+            // can be achieved by setting velocity to 0
+            if (value == 0)
+            {
+                return 0;
+            }
+
+            return (short)IntegerAxisControl.Convert(
+                value,
+                byte.MinValue, byte.MaxValue, 0,
+                short.MaxValue, 0, short.MaxValue
+            );
+        }
+
+        internal static short SetVelocity_Negative(byte value)
+        {
+            // For unit tests: pass through 0 so that a neutral state
+            // can be achieved by setting velocity to 0
+            if (value == 0)
+            {
+                return 0;
+            }
+
+            return (short)IntegerAxisControl.Convert(
+                value,
+                byte.MinValue, byte.MaxValue, 0,
+                short.MinValue, -1, short.MinValue
+            );
+        }
     }
 
     [StructLayout(LayoutKind.Sequential, Pack = 1)]

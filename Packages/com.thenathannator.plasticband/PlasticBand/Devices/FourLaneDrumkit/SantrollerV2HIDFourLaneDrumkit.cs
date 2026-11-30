@@ -116,44 +116,27 @@ namespace PlasticBand.Devices
 
         public byte redVelocity
         {
-            get => GetVelocity_Positive(leftStickX);
-            set => leftStickX = SetVelocity_Positive(value);
+            get => XInputFourLaneDrumkitState.GetVelocity_Positive(leftStickX);
+            set => leftStickX = XInputFourLaneDrumkitState.SetVelocity_Positive(value);
         }
 
         public byte yellowVelocity
         {
-            get => GetVelocity_Negative(leftStickY);
-            set => leftStickY = SetVelocity_Negative(value);
+            get => XInputFourLaneDrumkitState.GetVelocity_Negative(leftStickY);
+            set => leftStickY = XInputFourLaneDrumkitState.SetVelocity_Negative(value);
         }
 
         public byte blueVelocity
         {
-            get => GetVelocity_Positive(rightStickX);
-            set => rightStickX = SetVelocity_Positive(value);
+            get => XInputFourLaneDrumkitState.GetVelocity_Positive(rightStickX);
+            set => rightStickX = XInputFourLaneDrumkitState.SetVelocity_Positive(value);
         }
 
         public byte greenVelocity
         {
-            get => GetVelocity_Negative(rightStickY);
-            set => rightStickY = SetVelocity_Negative(value);
+            get => XInputFourLaneDrumkitState.GetVelocity_Negative(rightStickY);
+            set => rightStickY = XInputFourLaneDrumkitState.SetVelocity_Negative(value);
         }
-
-        private static byte GetVelocity_Positive(short velocity)
-            => (byte)(255 - (byte)(velocity >> 7));
-
-        private static byte GetVelocity_Negative(short velocity)
-        {
-            if (velocity == 0)
-                return 255;
-
-            return (byte)(255 - (byte)((~velocity) >> 7));
-        }
-
-        private static short SetVelocity_Positive(byte value)
-            => (short)(32767 - ((value << 7) | (value >> 1)));
-
-        private static short SetVelocity_Negative(byte value)
-            => (short)(-32767 + ((value << 7) | (value >> 1)));
     }
 
     [InputControlLayout(stateType = typeof(TranslatedFourLaneState), displayName = "Santroller V2 HID Rock Band Drumkit", hideInUI = true)]
