@@ -58,8 +58,10 @@ namespace PlasticBand
             XpadEvdevGuitarHeroGuitar.Initialize();
             SantrollerEvdevGuitarHeroGuitar.Initialize();
             SantrollerV2EvdevGuitarHeroGuitar.Initialize();
-            PS3EvdevGuitarHeroGuitar.Initialize();
-            PCEvdevGuitarHeroGuitar.Initialize();
+            PS3EvdevGuitarHeroGuitar_Sony.Initialize();
+            PS3EvdevGuitarHeroGuitar_Generic.Initialize();
+            PCEvdevGuitarHeroGuitar_Sony.Initialize();
+            PCEvdevGuitarHeroGuitar_Generic.Initialize();
             WiiEvdevGuitarHeroGuitar.Initialize();
 #endif
 
@@ -78,10 +80,14 @@ namespace PlasticBand
             XoneEvdevRockBandGuitar.Initialize();
             SantrollerEvdevRockBandGuitar.Initialize();
             SantrollerV2EvdevRockBandGuitar.Initialize();
-            PS3EvdevRockBandGuitar.Initialize();
-            PS4EvdevRockBandGuitar.Initialize();
-            PS5EvdevRockBandGuitar.Initialize();
-            WiiEvdevRockBandGuitar.Initialize();
+            PS3EvdevRockBandGuitar_Sony.Initialize();
+            PS3EvdevRockBandGuitar_Generic.Initialize();
+            PS4EvdevRockBandGuitar_Sony.Initialize();
+            PS4EvdevRockBandGuitar_Generic.Initialize();
+            PS5EvdevRockBandGuitar_Sony.Initialize();
+            PS5EvdevRockBandGuitar_Generic.Initialize();
+            WiiEvdevRockBandGuitar_Sony.Initialize();
+            WiiEvdevRockBandGuitar_Generic.Initialize();
 #endif
 
             // Riffmaster guitars
@@ -109,8 +115,10 @@ namespace PlasticBand
             XpadEvdevSixFretGuitar.Initialize();
             SantrollerEvdevSixFretGuitar.Initialize();
             SantrollerV2EvdevSixFretGuitar.Initialize();
-            PS3EvdevSixFretGuitar.Initialize();
-            PS4EvdevSixFretGuitar.Initialize();
+            PS3EvdevSixFretGuitar_Sony.Initialize();
+            PS3EvdevSixFretGuitar_Generic.Initialize();
+            PS4EvdevSixFretGuitar_Sony.Initialize();
+            PS4EvdevSixFretGuitar_Generic.Initialize();
 #endif
 
             // Pro Guitars
@@ -135,8 +143,10 @@ namespace PlasticBand
             XoneEvdevFourLaneDrumkit.Initialize();
             SantrollerEvdevFourLaneDrumkit.Initialize();
             SantrollerV2EvdevFourLaneDrumkit.Initialize();
-            PS3EvdevFourLaneDrumkit.Initialize();
-            WiiEvdevFourLaneDrumkit.Initialize();
+            PS3EvdevFourLaneDrumkit_Sony.Initialize();
+            PS3EvdevFourLaneDrumkit_Generic.Initialize();
+            WiiEvdevFourLaneDrumkit_Sony.Initialize();
+            WiiEvdevFourLaneDrumkit_Generic.Initialize();
 #endif
 
             // CRKD drumkits
@@ -156,7 +166,8 @@ namespace PlasticBand
             XpadEvdevFiveLaneDrumkit.Initialize();
             SantrollerEvdevFiveLaneDrumkit.Initialize();
             SantrollerV2EvdevFiveLaneDrumkit.Initialize();
-            PS3EvdevFiveLaneDrumkit.Initialize();
+            PS3EvdevFiveLaneDrumkit_Sony.Initialize();
+            PS3EvdevFiveLaneDrumkit_Generic.Initialize();
             WiiEvdevFiveLaneDrumkit.Initialize();
 #endif
 
