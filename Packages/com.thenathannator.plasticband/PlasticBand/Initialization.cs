@@ -1,3 +1,5 @@
+using System;
+using System.Collections.Generic;
 using PlasticBand.Controls;
 using PlasticBand.Devices;
 using PlasticBand.LowLevel;
@@ -8,19 +10,56 @@ namespace PlasticBand
     /// <summary>
     /// Handles initialization of the package.
     /// </summary>
+#if UNITY_EDITOR
+    [UnityEditor.InitializeOnLoad]
+#endif
     internal static class Initialization
     {
+        private static readonly List<Action> s_InitializationActions = new List<Action>();
+
 #if UNITY_EDITOR
-        [UnityEditor.InitializeOnLoadMethod]
-#else
-        [UnityEngine.RuntimeInitializeOnLoadMethod(UnityEngine.RuntimeInitializeLoadType.BeforeSplashScreen)]
-#endif
-        internal static void Initialize()
+        static Initialization()
         {
-#if UNITY_EDITOR
-            UnityEditor.AssemblyReloadEvents.beforeAssemblyReload += OnDomainReload;
+            UnityEditor.EditorApplication.delayCall += Initialize;
+            UnityEditor.AssemblyReloadEvents.beforeAssemblyReload += EditorUninitialize;
+        }
 #endif
 
+        public static void RegisterAction(Action initialize)
+        {
+            s_InitializationActions.Add(initialize);
+        }
+
+#if !UNITY_EDITOR
+        [UnityEngine.RuntimeInitializeOnLoadMethod(UnityEngine.RuntimeInitializeLoadType.BeforeSplashScreen)]
+#endif
+        public static void Initialize()
+        {
+            CoreInitialize();
+
+            foreach (var action in s_InitializationActions)
+            {
+                action?.Invoke();
+            }
+        }
+
+#if UNITY_EDITOR
+        private static void EditorUninitialize()
+        {
+            UnityEditor.AssemblyReloadEvents.beforeAssemblyReload -= EditorUninitialize;
+
+            // We need to be sure any VariantDevices remove their inner devices from the input system
+            // before a domain reload occurs, otherwise they persist beyond when they should
+            foreach (var device in InputSystem.devices)
+            {
+                if (device is IDomainReloadReceiver reloadable)
+                    reloadable.OnDomainReload();
+            }
+        }
+#endif
+
+        private static void CoreInitialize()
+        {
             // Layout finders
             HidLayoutFinder.Initialize();
             XInputLayoutFinder.Initialize();
@@ -209,18 +248,5 @@ namespace PlasticBand
             XboxOneWiredLegacyAdapter.Initialize();
             SantrollerHIDAdapter.Initialize();
         }
-
-#if UNITY_EDITOR
-        internal static void OnDomainReload()
-        {
-            // We need to be sure any VariantDevices remove their inner devices from the input system
-            // before a domain reload occurs, otherwise they persist beyond when they should
-            foreach (var device in InputSystem.devices)
-            {
-                if (device is IDomainReloadReceiver reloadable)
-                    reloadable.OnDomainReload();
-            }
-        }
-#endif
     }
 }
