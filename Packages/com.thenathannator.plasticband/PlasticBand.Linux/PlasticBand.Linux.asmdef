@@ -1,0 +1,28 @@
+{
+    "name": "PlasticBand.Linux",
+    "references": [
+        "PlasticBand",
+        "Unity.InputSystem",
+        "HIDrogen"
+    ],
+    "includePlatforms": [
+        "Editor",
+        "LinuxStandalone64"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": true,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [
+        "HIDROGEN_0_6_0_OR_LATER"
+    ],
+    "versionDefines": [
+        {
+            "name": "com.thenathannator.hidrogen",
+            "expression": "0.6.0",
+            "define": "HIDROGEN_0_6_0_OR_LATER"
+        }
+    ],
+    "noEngineReferences": false
+}

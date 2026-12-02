@@ -1,8 +1,5 @@
 using System;
 using System.Collections.Generic;
-#if HIDROGEN_0_6_0_OR_LATER
-using HIDrogen.Devices.LowLevel;
-#endif
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.Layouts;
@@ -221,41 +218,5 @@ namespace PlasticBand.LowLevel
             });
             return description;
         }
-
-#if HIDROGEN_0_6_0_OR_LATER
-        internal static EvdevDeviceMatcher GetEvdevV1HidMatcher(SantrollerDeviceType type)
-        {
-            return new EvdevDeviceMatcher()
-                .WithDriver(EvdevDefinitions.DriverHidGeneric)
-                .WithHardwareIds(VendorID, ProductID)
-                .WithRevision((ushort)GetRevisionValue(type))
-                .WithXusbSubtype(0);
-        }
-
-        internal static EvdevDeviceMatcher GetEvdevV2HidMatcher(SantrollerDeviceType type)
-        {
-            return new EvdevDeviceMatcher()
-                .WithDriver(EvdevDefinitions.DriverHidGeneric)
-                .WithHardwareIds(VendorID, ProductIDV2)
-                .WithSantrollerSubtype(type);
-        }
-
-        internal static EvdevDeviceMatcher GetEvdevV1XpadMatcher(XInputDeviceSubType subType, SantrollerDeviceType type)
-        {
-            return new EvdevDeviceMatcher()
-                .WithDriver(EvdevDefinitions.DriverXpad)
-                .WithHardwareIds(VendorID, ProductID)
-                .WithRevision((ushort)GetRevisionValue(type))
-                .WithXusbSubtype(subType);
-        }
-
-        internal static EvdevDeviceMatcher GetEvdevV2XpadMatcher(XInputDeviceSubType subType)
-        {
-            return new EvdevDeviceMatcher()
-                .WithDriver(EvdevDefinitions.DriverXpad)
-                .WithHardwareIds(VendorID, ProductIDV2)
-                .WithXusbSubtype(subType);
-        }
-#endif
     }
 }
