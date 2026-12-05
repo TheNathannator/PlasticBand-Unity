@@ -14,6 +14,9 @@ namespace PlasticBand.Devices
     {
         Guitar = 1,
         Drums = 2,
+
+        // Sent by santroller because we GameInput never receives device info or disconnect reports for empty slots.
+        Disconnected = 0xFF,
     }
 
     #region Input reports
@@ -124,7 +127,15 @@ namespace PlasticBand.Devices
                     return;
                 }
 
-                var device = m_RealDevices[state->userIndex];
+                // GameInput doesnt forward other packets for santroller, so we encode disconnect as a gamepad input for santroller
+                if (state->deviceType == XboxOneWirelessLegacyDeviceType.Disconnected)
+                {
+                    m_RealDevices[state->userIndex]?.Dispose();
+                    m_RealDevices[state->userIndex] = null;
+                    return;
+                }
+
+                var device = UpdateDevice(state->userIndex, state->deviceType);
                 if (device == null)
                 {
                     RequestDeviceInfo();
@@ -147,27 +158,14 @@ namespace PlasticBand.Devices
                     return;
                 }
 
-                // The report data following the wireless legacy header matches that of the instruments,
-                // so we create the corresponding layouts for those instruments
-                string layout;
-                switch (info->deviceType)
+                if (info->deviceType != XboxOneWirelessLegacyDeviceType.Guitar &&
+                    info->deviceType != XboxOneWirelessLegacyDeviceType.Drums)
                 {
-                    case XboxOneWirelessLegacyDeviceType.Guitar: layout = nameof(XboxOneRockBandGuitar); break;
-                    case XboxOneWirelessLegacyDeviceType.Drums: layout = nameof(XboxOneFourLaneDrumkit); break;
-                    default:
-                        Logging.Error($"Unexpected wireless legacy adapter device type {info->deviceType}!");
-                        return;
+                    Logging.Error($"Unexpected wireless legacy adapter device type {info->deviceType}!");
+                    return;
                 }
 
-                if (m_RealDevices[info->userIndex] != null)
-                {
-                    // Keep the device if it has not changed
-                    if (m_RealDevices[info->userIndex].device.layout == layout)
-                        return;
-                    m_RealDevices[info->userIndex].Dispose();
-                }
-
-                m_RealDevices[info->userIndex] = VariantRealDevice.Create(this, layout);
+                UpdateDevice(info->userIndex, info->deviceType);
             }
             else if (StateReader.ReadState(stateEvent, out XboxOneWirelessLegacyDeviceDisconnect* disconnect))
             {
@@ -180,6 +178,33 @@ namespace PlasticBand.Devices
                 m_RealDevices[disconnect->userIndex]?.Dispose();
                 m_RealDevices[disconnect->userIndex] = null;
             }
+        }
+
+        // Update the device at the given user index to match the given type. Creates a new device if necessary.
+        private VariantRealDevice UpdateDevice(byte userIndex, XboxOneWirelessLegacyDeviceType deviceType)
+        {
+            var existing = m_RealDevices[userIndex];
+
+            // The report data following the wireless legacy header matches that of the instruments,
+            // so we create the corresponding layouts for those instruments
+            string layout;
+            switch (deviceType)
+            {
+                case XboxOneWirelessLegacyDeviceType.Guitar: layout = nameof(XboxOneRockBandGuitar); break;
+                case XboxOneWirelessLegacyDeviceType.Drums: layout = nameof(XboxOneFourLaneDrumkit); break;
+                default: return existing;
+            }
+
+            if (existing != null)
+            {
+                // Keep the device if it has not changed
+                if (existing.device.layout == layout)
+                    return existing;
+                existing.Dispose();
+            }
+
+            m_RealDevices[userIndex] = VariantRealDevice.Create(this, layout);
+            return m_RealDevices[userIndex];
         }
 
         private void RequestDeviceInfo()
