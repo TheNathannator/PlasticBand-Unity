@@ -5,12 +5,14 @@ namespace PlasticBand.Linux
     /// <summary>
     /// Handles initialization of the package.
     /// </summary>
-#if UNITY_EDITOR
-    [UnityEditor.InitializeOnLoad]
-#endif
     internal static class Initialization
     {
-        static Initialization()
+#if UNITY_EDITOR
+        [UnityEditor.InitializeOnLoadMethod]
+#else
+        [UnityEngine.RuntimeInitializeOnLoadMethod(UnityEngine.RuntimeInitializeLoadType.AfterAssembliesLoaded)]
+#endif
+        private static void Register()
         {
             PlasticBand.Initialization.RegisterAction(Initialize);
         }
