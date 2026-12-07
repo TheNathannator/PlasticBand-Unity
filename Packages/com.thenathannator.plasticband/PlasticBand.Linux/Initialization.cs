@@ -22,7 +22,7 @@ namespace PlasticBand.Linux
             SantrollerV2EvdevGamepad.Initialize();
 
             // 5-fret guitars
-            // EvdevGuitarPraiseGuitar.Initialize();
+            EvdevGuitarPraiseGuitar.Initialize();
 
             // Guitar Hero guitars
             XpadEvdevGuitarHeroGuitar.Initialize();
