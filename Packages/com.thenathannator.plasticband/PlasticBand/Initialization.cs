@@ -71,8 +71,6 @@ namespace PlasticBand
             MaskButtonControl.Initialize();
 
             // Gamepads
-            XInputControllerUniversal.Initialize();
-            SwitchProControllerPatches.Initialize();
             AndroidGamepad.Initialize();
             SantrollerHIDGamepad.Initialize();
             SantrollerV2HIDGamepad.Initialize();

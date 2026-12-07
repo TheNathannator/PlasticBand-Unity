@@ -1,10 +1,8 @@
 using System.Collections.Generic;
 using System.Linq;
-using PlasticBand.Devices;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.Layouts;
 using UnityEngine.InputSystem.LowLevel;
-using UnityEngine.InputSystem.XInput;
 
 namespace PlasticBand.LowLevel
 {
@@ -33,10 +31,12 @@ namespace PlasticBand.LowLevel
             = new Dictionary<XInputDeviceSubType, List<XInputLayoutMatcher>>();
 
         private const string kDefaultLayout =
-#if UNITY_STANDALONE_WIN || UNITY_EDITOR_WIN || UNITY_WSA // See comment in XInputControllerUniversal.Initialize()
-            nameof(XInputControllerWindows);
+#if UNITY_STANDALONE_WIN || UNITY_EDITOR_WIN || UNITY_WSA
+            "XInputControllerWindows";
+#elif HIDROGEN_0_6_0_OR_LATER
+            "XInputControllerUniversal";
 #else
-            nameof(XInputControllerUniversal);
+            "";
 #endif
 
         internal static void Initialize()
