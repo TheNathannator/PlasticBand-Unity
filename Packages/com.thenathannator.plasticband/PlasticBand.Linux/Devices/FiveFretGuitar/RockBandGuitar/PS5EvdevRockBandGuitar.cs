@@ -30,18 +30,43 @@ namespace PlasticBand.Linux.Devices
                     .WithHardwareIds(0x0E6F, 0x0249)
             );
 
-            // CRKD Gibson SG for PS5 (wired and dongle)
+            // CRKD Gibson SG Guitar for PlayStation (PS5 mode)
+            // - Cherry model
+            // - Black model
             EvdevLayoutFinder.RegisterStaticLayout<PS5EvdevRockBandGuitar_Sony>(
                 mappings,
                 new EvdevDeviceMatcher()
                     .WithDriver(EvdevDefinitions.DriverSony)
-                    .WithHardwareIds(0x3651, 0x1600)
+                    .WithHardwareIds(0x3651, 0x1600) // Wired
             );
             EvdevLayoutFinder.RegisterStaticLayout<PS5EvdevRockBandGuitar_Sony>(
                 mappings,
                 new EvdevDeviceMatcher()
                     .WithDriver(EvdevDefinitions.DriverSony)
-                    .WithHardwareIds(0x3651, 0x5600)
+                    .WithHardwareIds(0x3651, 0x5600) // Wireless
+            );
+
+            // CRKD Gibson SG Guitar for PlayStation (PS5 mode)
+            // - Midnight Blue model
+            EvdevLayoutFinder.RegisterStaticLayout<PS5EvdevRockBandGuitar_Sony>(
+                mappings,
+                new EvdevDeviceMatcher()
+                    .WithDriver(EvdevDefinitions.DriverSony)
+                    .WithHardwareIds(0x3651, 0x8600) // Wired
+            );
+            EvdevLayoutFinder.RegisterStaticLayout<PS5EvdevRockBandGuitar_Sony>(
+                mappings,
+                new EvdevDeviceMatcher()
+                    .WithDriver(EvdevDefinitions.DriverSony)
+                    .WithHardwareIds(0x3651, 0x8610) // Wireless
+            );
+
+            // Stage Tour Gibson Kramer Guitar for PlayStation (PS5 mode)
+            EvdevLayoutFinder.RegisterStaticLayout<PS5EvdevRockBandGuitar_Sony>(
+                mappings,
+                new EvdevDeviceMatcher()
+                    .WithDriver(EvdevDefinitions.DriverSony)
+                    .WithHardwareIds(0x3958, 0x5600) // Wireless only
             );
         }
     }

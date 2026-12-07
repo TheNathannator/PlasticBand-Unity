@@ -39,12 +39,12 @@ namespace PlasticBand.Linux.Devices
                 .WithAbs(s_TiltAbs, "tilt")
                 .WithAbs(s_Whammy, "whammy");
 
-            // PDP Riffmaster for PS4
+            // MadCatz Stratocaster for PS4 (Bluetooth)
             EvdevLayoutFinder.RegisterStaticLayout<PS4EvdevRockBandGuitar_Sony>(
                 mappings,
                 new EvdevDeviceMatcher()
                     .WithDriver(EvdevDefinitions.DriverSony)
-                    .WithHardwareIds(0x0E6F, 0x024A)
+                    .WithHardwareIds(0x0738, 0x8261)
             );
 
             // PDP Jaguar for PS4 (Bluetooth)
@@ -55,26 +55,51 @@ namespace PlasticBand.Linux.Devices
                     .WithHardwareIds(0x0E6F, 0x0173)
             );
 
-            // MadCatz Stratocaster for PS4 (Bluetooth)
+            // PDP Riffmaster for PS4
             EvdevLayoutFinder.RegisterStaticLayout<PS4EvdevRockBandGuitar_Sony>(
                 mappings,
                 new EvdevDeviceMatcher()
                     .WithDriver(EvdevDefinitions.DriverSony)
-                    .WithHardwareIds(0x0738, 0x8261)
+                    .WithHardwareIds(0x0E6F, 0x024A)
             );
 
-            // CRKD Gibson SG for PS4 (wired and dongle)
-            EvdevLayoutFinder.RegisterStaticLayout<PS4EvdevRockBandGuitar_Sony>(
+            // CRKD Gibson SG Guitar for PlayStation (PS4 mode)
+            // - Cherry model
+            // - Black model
+            EvdevLayoutFinder.RegisterLayout<PS4EvdevRockBandGuitar_Sony>(
                 mappings,
                 new EvdevDeviceMatcher()
                     .WithDriver(EvdevDefinitions.DriverSony)
-                    .WithHardwareIds(0x3651, 0x1500)
+                    .WithHardwareIds(0x3651, 0x1500) // Wired
             );
-            EvdevLayoutFinder.RegisterStaticLayout<PS4EvdevRockBandGuitar_Sony>(
+            EvdevLayoutFinder.RegisterLayout<PS4EvdevRockBandGuitar_Sony>(
                 mappings,
                 new EvdevDeviceMatcher()
                     .WithDriver(EvdevDefinitions.DriverSony)
-                    .WithHardwareIds(0x3651, 0x5500)
+                    .WithHardwareIds(0x3651, 0x5500) // Wireless
+            );
+
+            // CRKD Gibson SG Guitar for PlayStation (PS4 mode)
+            // - Midnight Blue model
+            EvdevLayoutFinder.RegisterLayout<PS4EvdevRockBandGuitar_Sony>(
+                mappings,
+                new EvdevDeviceMatcher()
+                    .WithDriver(EvdevDefinitions.DriverSony)
+                    .WithHardwareIds(0x3651, 0x8500) // Wired
+            );
+            EvdevLayoutFinder.RegisterLayout<PS4EvdevRockBandGuitar_Sony>(
+                mappings,
+                new EvdevDeviceMatcher()
+                    .WithDriver(EvdevDefinitions.DriverSony)
+                    .WithHardwareIds(0x3651, 0x8510) // Wireless
+            );
+
+            // Stage Tour Gibson Kramer Guitar for PlayStation (PS4 mode)
+            EvdevLayoutFinder.RegisterLayout<PS4EvdevRockBandGuitar_Sony>(
+                mappings,
+                new EvdevDeviceMatcher()
+                    .WithDriver(EvdevDefinitions.DriverSony)
+                    .WithHardwareIds(0x3958, 0x5500) // Wireless only
             );
         }
 
