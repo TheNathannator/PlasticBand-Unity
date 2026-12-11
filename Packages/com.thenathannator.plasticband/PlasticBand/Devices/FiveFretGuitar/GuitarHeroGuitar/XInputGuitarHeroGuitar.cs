@@ -101,7 +101,7 @@ namespace PlasticBand.Devices
 
         public sbyte tilt
         {
-            get => XInputDefinitions.GetAxisX(m_Tilt);
+            get => XInputDefinitions.GetAxisY(m_Tilt);
             set => m_Tilt = XInputDefinitions.SetAxisY(value);
         }
 
