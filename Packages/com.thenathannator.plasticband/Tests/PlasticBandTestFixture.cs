@@ -198,6 +198,14 @@ namespace PlasticBand.Tests
         internal void AssertSantrollerHidMatch(SantrollerHIDProtocol protocol, SantrollerDeviceType deviceType,
             SantrollerCapabilities capabilities = SantrollerCapabilities.None)
         {
+            // V1 devices match their layouts directly, V2 devices are created through the adapter
+            if (protocol == SantrollerHIDProtocol.V1)
+            {
+                AssertHidMatch(SantrollerLayoutFinder.VendorID, SantrollerLayoutFinder.ProductID, false,
+                    revision: (ushort)SantrollerLayoutFinder.GetRevisionValue(deviceType));
+                return;
+            }
+
             AssertDescriptionMatches(SantrollerLayoutFinder.GetHIDDescription(new InputDeviceDescription(),
                 protocol, deviceType, capabilities));
         }

@@ -183,6 +183,13 @@ namespace PlasticBand.LowLevel
         internal static void RegisterHIDLayout<TDevice>(SantrollerHIDProtocol protocol, SantrollerDeviceType deviceType)
             where TDevice : InputDevice
         {
+            // V1 doesnt need the adapter, it can match by revision directly
+            if (protocol == SantrollerHIDProtocol.V1)
+            {
+                HidLayoutFinder.RegisterLayout<TDevice>(VendorID, ProductID, GetRevisionValue(deviceType));
+                return;
+            }
+
             InputSystem.RegisterLayout<TDevice>(matches: GetHIDMatcher(protocol, deviceType));
             RegisterHIDMatcher<TDevice>(protocol, deviceType, (_) => 0);
         }

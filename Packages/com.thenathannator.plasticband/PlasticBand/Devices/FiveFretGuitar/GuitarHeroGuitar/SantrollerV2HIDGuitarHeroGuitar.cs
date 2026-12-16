@@ -131,7 +131,7 @@ namespace PlasticBand.Devices
         protected override void FinishSetup()
         {
             base.FinishSetup();
-            m_Haptics = SantrollerFiveFretGuitarHaptics.Create(this, StageKitProtocol.SantrollerHID);
+            m_Haptics = SantrollerFiveFretGuitarHaptics.Create(this, StageKitProtocol.SantrollerHIDV2);
         }
 
         private SantrollerFiveFretGuitarHaptics m_Haptics;

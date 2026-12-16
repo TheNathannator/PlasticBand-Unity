@@ -6,12 +6,41 @@ using UnityEngine.InputSystem.Utilities;
 namespace PlasticBand.LowLevel
 {
     /// <summary>
+    /// Output report for V2 Santroller devices (rumble, LEDs and Santroller commands).
+    /// </summary>
+    [StructLayout(LayoutKind.Sequential, Pack = 1, Size = kSize)]
+    internal unsafe struct SantrollerV2OutputCommand : IInputDeviceCommandInfo
+    {
+        // Pad the report to the max output report size for V2 Santroller devices
+        internal const int kReportSize = 11;
+        internal const int kSize = InputDeviceCommand.BaseCommandSize + kReportSize;
+        internal const int kDataSize = kReportSize - sizeof(byte) * 2;
+        internal const byte kReportId = 0x01;
+
+        public FourCC typeStatic => HidDefinitions.OutputFormat;
+
+        public InputDeviceCommand baseCommand;
+        public byte reportId;
+        public byte commandId;
+        public fixed byte data[kDataSize];
+
+        public SantrollerV2OutputCommand(byte commandId)
+        {
+            baseCommand = new InputDeviceCommand(HidDefinitions.OutputFormat, kSize);
+
+            reportId = kReportId;
+            this.commandId = commandId;
+        }
+    }
+
+    /// <summary>
     /// Output report to request features/capabilities from a V2 Santroller device (Report ID 0x10).
     /// </summary>
     [StructLayout(LayoutKind.Sequential, Pack = 1, Size = kSize)]
     internal struct SantrollerRequestFeaturesCommand : IInputDeviceCommandInfo
     {
-        internal const int kSize = InputDeviceCommand.BaseCommandSize + sizeof(byte) * 2;
+        // Pad the report to the max output report size for V2 Santroller devices
+        internal const int kSize = InputDeviceCommand.BaseCommandSize + SantrollerV2OutputCommand.kReportSize;
         internal const byte kReportId = 0x10;
 
         public FourCC typeStatic => HidDefinitions.OutputFormat;
