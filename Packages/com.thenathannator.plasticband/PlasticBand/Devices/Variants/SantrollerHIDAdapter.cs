@@ -6,29 +6,23 @@ using UnityEngine.InputSystem.LowLevel;
 
 namespace PlasticBand.Devices
 {
-    using static HID;
-
     [InputControlLayout(stateType = typeof(VariantDeviceDummyState), hideInUI = true)]
     internal class SantrollerHIDAdapter : VariantSingleDevice
     {
         internal static void Initialize()
         {
-            InputSystem.RegisterLayout<SantrollerHIDAdapter>(matches: new InputDeviceMatcher()
-                .WithInterface(HidDefinitions.InterfaceName)
-                .WithCapability("vendorId", SantrollerLayoutFinder.VendorID)
-                .WithCapability("productId", SantrollerLayoutFinder.ProductID)
-            );
+            // Checking for generic desktop stops this matching the config interface
             InputSystem.RegisterLayout<SantrollerHIDAdapter>(matches: new InputDeviceMatcher()
                 .WithInterface(HidDefinitions.InterfaceName)
                 .WithCapability("vendorId", SantrollerLayoutFinder.VendorID)
                 .WithCapability("productId", SantrollerLayoutFinder.ProductIDV2)
+                .WithCapability("usagePage", (int)HID.UsagePage.GenericDesktop)
             );
         }
 
         private const double kRequestRetryInterval = 0.5; // seconds
         private const int kMaxRequestAttempts = 8;
 
-        private bool m_IsV2;
         private bool m_FeaturesRequested;
         private SantrollerCapabilities m_Capabilities;
 
@@ -39,25 +33,7 @@ namespace PlasticBand.Devices
         {
             base.OnAdded();
 
-            var _desc = description;
-            var hidDescriptor = HidLayoutFinder.GetDeviceDescriptor(ref _desc, ExecuteCommand);
-            m_IsV2 = IsV2Descriptor(hidDescriptor);
-
-            if (m_IsV2)
-            {
-                Logging.Verbose($"[SantrollerHIDAdapter] Santroller V2 device detected. Waiting for update tick to request capabilities...");
-            }
-            else
-            {
-                if (!int.TryParse(description.version, out int version))
-                {
-                    version = 0;
-                }
-
-                var subType = (SantrollerDeviceType)(version >> 8);
-                CreateRealDevice(SantrollerHIDProtocol.V1, subType, SantrollerCapabilities.None,
-                    $"revision 0x{version:X4}");
-            }
+            Logging.Verbose($"[SantrollerHIDAdapter] Santroller V2 device detected. Waiting for update tick to request capabilities...");
         }
 
         protected override void OnNextUpdate()
@@ -66,42 +42,9 @@ namespace PlasticBand.Devices
             TryRequestFeatures();
         }
 
-        private bool IsV2Descriptor(HIDDeviceDescriptor descriptor)
-        {
-            // Santroller V2 report descriptors include a vendor-defined usage of FF00:2882 and/or a report ID of 0x10
-
-            if (descriptor.elements != null)
-            {
-                foreach (var element in descriptor.elements)
-                {
-                    if ((element.usagePage == UsagePage.VendorDefined && element.usage == SantrollerLayoutFinder.ProductID) ||
-                        element.reportId == 0x10)
-                    {
-                        Logging.Verbose($"[SantrollerHIDAdapter] Found Santroller V2 via descriptor elements");
-                        return true;
-                    }
-                }
-            }
-
-            if (descriptor.collections != null)
-            {
-                foreach (var collection in descriptor.collections)
-                {
-                    if (collection.usagePage == UsagePage.VendorDefined && collection.usage == SantrollerLayoutFinder.ProductID)
-                    {
-                        Logging.Verbose($"[SantrollerHIDAdapter] Found Santroller V2 via descriptor collections");
-                        return true;
-                    }
-                }
-            }
-
-            Logging.Verbose($"[SantrollerHIDAdapter] Could not find Santroller V2 in descriptor, assuming legacy firmware.");
-            return false;
-        }
-
         private void TryRequestFeatures()
         {
-            if (!m_IsV2 || m_RealDevice != null)
+            if (m_RealDevice != null)
             {
                 return;
             }
@@ -137,7 +80,7 @@ namespace PlasticBand.Devices
             var stateEvent = StateEvent.From(eventPtr);
 
             // V2 Features response report (ID 0x10)
-            if (m_IsV2 && StateReader.ReadState(stateEvent, out SantrollerFeaturesResponse* features))
+            if (StateReader.ReadState(stateEvent, out SantrollerFeaturesResponse* features))
             {
                 m_Capabilities = features->capabilities;
 
@@ -148,10 +91,7 @@ namespace PlasticBand.Devices
 
             if (m_RealDevice == null)
             {
-                if (m_IsV2)
-                {
-                    TryRequestFeatures();
-                }
+                TryRequestFeatures();
                 return;
             }
 

@@ -1,5 +1,6 @@
 using System;
 using PlasticBand.Devices.LowLevel;
+using PlasticBand.LowLevel;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.Haptics;
 
@@ -98,6 +99,7 @@ namespace PlasticBand.Haptics
     {
         XInput,
         SantrollerHID,
+        SantrollerHIDV2,
     }
 
     /// <summary>
@@ -308,6 +310,18 @@ namespace PlasticBand.Haptics
                 case StageKitProtocol.SantrollerHID:
                 {
                     var command = new PS3OutputCommand(1, 0x5A);
+                    unsafe
+                    {
+                        command.data[0] = parameter;
+                        command.data[1] = commandId;
+                    }
+
+                    m_Device.LoggedExecuteCommand(ref command);
+                    break;
+                }
+                case StageKitProtocol.SantrollerHIDV2:
+                {
+                    var command = new SantrollerV2OutputCommand(0x5A);
                     unsafe
                     {
                         command.data[0] = parameter;

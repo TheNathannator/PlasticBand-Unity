@@ -16,7 +16,7 @@ namespace PlasticBand.Devices
         protected override void FinishSetup()
         {
             base.FinishSetup();
-            m_Haptics = SantrollerHaptics.Create(this, StageKitProtocol.SantrollerHID);
+            m_Haptics = SantrollerHaptics.Create(this, StageKitProtocol.SantrollerHIDV2);
         }
 
         private SantrollerHaptics m_Haptics;
